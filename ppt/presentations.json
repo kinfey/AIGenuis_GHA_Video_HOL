@@ -1,0 +1,77 @@
+{
+  "template": "AIGenius-ShipWithAI.pptx",
+  "templateSha256": "0d9fac2c2b0b05a5bfdbf65321dfce5e21b229195bd433c77a633119bdd10dc2",
+  "method": "Local python-pptx; original template unchanged",
+  "publication": "User-directed release of generated decks; original template and classification metadata retained",
+  "decks": [
+    {
+      "language": "en",
+      "file": "moonshot.en.pptx",
+      "slides": 31,
+      "sha256": "f672ce23a660cfefa0298cb36015bc56b74258418fccfc43918d1a0702f54ff4",
+      "templateThemesPreserved": true,
+      "classificationMetadataPreserved": true,
+      "contentMaster": "Original AI Genius DARK MODE",
+      "templateMarkAspectAndCropPreserved": true,
+      "chineseFont": null,
+      "nativeCharts": 2,
+      "editableDiagrams": 5,
+      "experimentScreenshots": 6,
+      "layout": "Three insight cards; dedicated screenshot column; compact technical summaries",
+      "screenshotTextOverlap": false,
+      "officialProductMarks": [
+        "GitHub Copilot",
+        "Google Gemini",
+        "Hyperframes",
+        "FFmpeg"
+      ],
+      "nativeFadeTransitions": 31
+    },
+    {
+      "language": "zh-CN",
+      "file": "moonshot.zh-CN.pptx",
+      "slides": 31,
+      "sha256": "075957f820a3a5caf31ee2a4a718898c45aeca90c6f9850cb7b18e696b8f4021",
+      "templateThemesPreserved": true,
+      "classificationMetadataPreserved": true,
+      "contentMaster": "Original AI Genius DARK MODE",
+      "templateMarkAspectAndCropPreserved": true,
+      "chineseFont": "Microsoft YaHei",
+      "nativeCharts": 2,
+      "editableDiagrams": 5,
+      "experimentScreenshots": 6,
+      "layout": "Three insight cards; dedicated screenshot column; compact technical summaries",
+      "screenshotTextOverlap": false,
+      "officialProductMarks": [
+        "GitHub Copilot",
+        "Google Gemini",
+        "Hyperframes",
+        "FFmpeg"
+      ],
+      "nativeFadeTransitions": 31
+    },
+    {
+      "language": "zh-TW",
+      "file": "moonshot.zh-TW.pptx",
+      "slides": 31,
+      "sha256": "c95a452bcaf22dcacae8cd9a58486903ccc299a8884545fd768649affe8de33a",
+      "templateThemesPreserved": true,
+      "classificationMetadataPreserved": true,
+      "contentMaster": "Original AI Genius DARK MODE",
+      "templateMarkAspectAndCropPreserved": true,
+      "chineseFont": "Microsoft YaHei",
+      "nativeCharts": 2,
+      "editableDiagrams": 5,
+      "experimentScreenshots": 6,
+      "layout": "Three insight cards; dedicated screenshot column; compact technical summaries",
+      "screenshotTextOverlap": false,
+      "officialProductMarks": [
+        "GitHub Copilot",
+        "Google Gemini",
+        "Hyperframes",
+        "FFmpeg"
+      ],
+      "nativeFadeTransitions": 31
+    }
+  ]
+}

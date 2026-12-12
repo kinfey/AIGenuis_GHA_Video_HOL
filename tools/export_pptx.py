@@ -3,14 +3,16 @@ import argparse
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
-from PIL import Image
+from PIL import Image, ImageFont
+from functools import lru_cache
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.text import MSO_ANCHOR
+from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.oxml.xmlchemy import OxmlElement
@@ -24,14 +26,70 @@ PAGES = "https://kinfey.github.io/AIGenuis_GHA_Video_HOL/"
 REPO = "https://github.com/kinfey/AIGenuis_GHA_Video_HOL"
 PURPLE = "C3B1E1"
 INK = "EDF4F8"
+BRANDS = ROOT / "docs/assets/brands"
+
+
+@lru_cache(maxsize=16)
+def measure_font(size):
+    return ImageFont.truetype(str(ROOT / "engine/assets/NotoSansCJKsc-Regular.otf"), round(size * 4))
+
+
+def wrap_text(value, width, size):
+    font = measure_font(size)
+    limit = width * 72 * .91
+    tokens = re.findall(
+        r"GitHub Copilot App|Copilot SDK|Gemini 4 Neon|[A-Za-z0-9_.,:/+×\\()'-]+|"
+        r"\s+|[^\x00-\x7F][，。；：！？、）】》”’]?|.", value)
+    lines, line = [], ""
+    for token in tokens:
+        candidate = line + token
+        if line.strip() and font.getlength(candidate) / 4 > limit:
+            lines.append(line.rstrip())
+            line = token.lstrip()
+        else:
+            line = candidate
+    if line.strip():
+        lines.append(line.rstrip())
+    return "\n".join(lines)
+
+
+def product_mark(slide, product, x, y, w, h):
+    path = BRANDS / f"{product}.png"
+    if not path.exists():
+        raise ValueError("Official product assets missing; run node tools/render_brand_assets.mjs")
+    with Image.open(path) as image:
+        ratio = min(w / image.width, h / image.height)
+        width, height = image.width * ratio, image.height * ratio
+    shape = slide.shapes.add_picture(str(path), Inches(x), Inches(y + (h - height) / 2),
+                                     width=Inches(width), height=Inches(height))
+    shape.name = f"Official {product} mark"
+    return shape
+
+
+def emphasize(shape):
+    terms = re.compile(r"(GitHub Copilot App|Copilot SDK|Hyperframes|EdgeTTS|FFmpeg|Gemini 4 Neon|"
+                       r"540×960|384,400 km|24 fps|H\.264|AAC|hf-seek|2046|30 seconds|30 秒|720)")
+    for paragraph in shape.text_frame.paragraphs:
+        value = paragraph.text
+        paragraph.clear()
+        for part in terms.split(value):
+            if not part:
+                continue
+            run = paragraph.add_run()
+            run.text = part
+            if terms.fullmatch(part):
+                run.font.bold = True
+                run.font.color.rgb = RGBColor.from_string("B9DBD0")
 
 
 def text(slide, value, x, y, w, h, size=24, color=INK, bold=False):
     shape = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     frame = shape.text_frame
     frame.word_wrap = True
-    frame.margin_left = frame.margin_right = Inches(0.02)
-    frame.margin_top = frame.margin_bottom = Inches(0.02)
+    frame.auto_size = MSO_AUTO_SIZE.NONE
+    frame.vertical_anchor = MSO_ANCHOR.TOP
+    frame.margin_left = frame.margin_right = 0
+    frame.margin_top = frame.margin_bottom = 0
     for i, line in enumerate(value.split("\n")):
         paragraph = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
         paragraph.text = line
@@ -40,6 +98,7 @@ def text(slide, value, x, y, w, h, size=24, color=INK, bold=False):
         paragraph.font.size = Pt(size)
         paragraph.font.bold = bold
         paragraph.font.color.rgb = RGBColor.from_string(color)
+        paragraph.line_spacing = 1.16
     return shape
 
 
@@ -49,23 +108,96 @@ def fit_image(slide, path, x, y, w, h, placeholder=None):
         width, height = image.width * scale, image.height * scale
     left, top = Inches(x + (w - width) / 2), Inches(y + (h - height) / 2)
     if placeholder is not None:
-        placeholder.left, placeholder.top = left, top
-        placeholder.width, placeholder.height = Inches(width), Inches(height)
-        placeholder.insert_picture(str(path))
+        # Insertion replaces the placeholder and otherwise re-inherits its full-page geometry.
+        picture = placeholder.insert_picture(str(path))
+        picture.left, picture.top = left, top
+        picture.width, picture.height = Inches(width), Inches(height)
+        picture.crop_left = picture.crop_right = picture.crop_top = picture.crop_bottom = 0
     else:
-        slide.shapes.add_picture(str(path), left, top,
-                                 width=Inches(width), height=Inches(height))
+        picture = slide.shapes.add_picture(str(path), left, top,
+                                          width=Inches(width), height=Inches(height))
+    picture.name = "Experiment screenshot"
+    tree = slide.shapes._spTree
+    tree.remove(picture._element)
+    tree.insert_element_before(picture._element, "p:extLst")
+    return picture
 
 
 def add_template_mark(slide, source):
     width = Inches(2.1)
     height = round(width * source.height / source.width)
     mark = slide.shapes.add_picture(io.BytesIO(source.image.blob), Inches(10.55),
-                                    Inches(.67), width=width, height=height)
+                                    Inches(.4), width=width, height=height)
     mark.name = "AI Genius template mark"
     mark.crop_left, mark.crop_top = source.crop_left, source.crop_top
     mark.crop_right, mark.crop_bottom = source.crop_right, source.crop_bottom
     return mark
+
+
+def panel(slide, x, y, w, h, name):
+    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y),
+                                   Inches(w), Inches(h))
+    shape.name = name
+    shape.adjustments[0] = .035
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = RGBColor.from_string("102A39")
+    shape.line.color.rgb = RGBColor.from_string("294652")
+    shape.line.width = Pt(.75)
+    return shape
+
+
+def insights(slide, items, screenshot=False):
+    if screenshot:
+        y = 2.13
+        for size in (18, 17.5, 17):
+            wrapped = [wrap_text(item, 4.99, size) for item in items]
+            heights = [(size * 1.45 + (item.count("\n")) * size * 1.1) / 72 + .26
+                       for item in wrapped]
+            spare = 4.4 - .28 - sum(heights)
+            if spare >= 0:
+                heights = [height + spare / 3 for height in heights]
+                break
+        else:
+            raise ValueError("Screenshot-column text exceeds the readable layout budget")
+        for i, (item, height) in enumerate(zip(wrapped, heights), 1):
+            panel(slide, .64, y, 5.88, height, f"Insight {i:02} panel")
+            text(slide, f"{i:02}", .82, y + .14, .43, .35, 14, "B9DBD0", True).name = f"Insight {i:02} number"
+            body = text(slide, item, 1.34, y + .13, 4.99, height - .22, size)
+            body.name = f"Insight {i:02} text"
+            for p in body.text_frame.paragraphs:
+                p.line_spacing = 1.1
+                p.space_after = Pt(0)
+            emphasize(body)
+            y += height + .14
+    else:
+        width, gap = 3.83, .28
+        for i, item in enumerate(items, 1):
+            x = .64 + (i - 1) * (width + gap)
+            panel(slide, x, 2.18, width, 4.12, f"Insight {i:02} panel")
+            text(slide, f"{i:02}", x + .25, 2.47, .65, .43, 23, "B9DBD0", True).name = f"Insight {i:02} number"
+            body = text(slide, wrap_text(item, width - .5, 20), x + .25, 3.04,
+                        width - .5, 3.03, 20)
+            body.name = f"Insight {i:02} text"
+            for p in body.text_frame.paragraphs:
+                p.line_spacing = 1.18
+                p.space_after = Pt(0)
+            emphasize(body)
+
+
+def validate_layout(prs):
+    for number, slide in enumerate(prs.slides, 1):
+        pictures = [shape for shape in slide.shapes if shape.name == "Experiment screenshot"]
+        for picture in pictures:
+            if (picture.left < 0 or picture.top < 0 or picture.left + picture.width > prs.slide_width
+                    or picture.top + picture.height > prs.slide_height):
+                raise ValueError(f"Screenshot outside slide {number}")
+            for shape in slide.shapes:
+                if not shape.has_text_frame or not shape.text.strip():
+                    continue
+                overlap_w = min(shape.left + shape.width, picture.left + picture.width) - max(shape.left, picture.left)
+                overlap_h = min(shape.top + shape.height, picture.top + picture.height) - max(shape.top, picture.top)
+                if overlap_w > 0 and overlap_h > 0:
+                    raise ValueError(f"Screenshot overlaps {shape.name} on slide {number}")
 
 
 def diagram(slide, labels):
@@ -97,7 +229,7 @@ def architecture(slide):
              (5.8, 4.42, 2.48, .92, "Hyperframes\nCanvas frames"),
              (5.8, 5.62, 2.48, .92, "EdgeTTS\nVoice clips"),
              (9.12, 5.0, 3.0, 1.05, "FFmpeg\nMP4 + captions")]
-    for x, y, w, h, label in nodes:
+    for index, (x, y, w, h, label) in enumerate(nodes):
         box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y),
                                      Inches(w), Inches(h))
         box.fill.solid()
@@ -105,10 +237,21 @@ def architecture(slide):
         box.line.color.rgb = RGBColor.from_string(PURPLE)
         box.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
         box.text_frame.word_wrap = True
-        box.text = label
-        for p in box.text_frame.paragraphs:
-            p.font.size = Pt(16)
-            p.font.color.rgb = RGBColor.from_string(INK)
+        if index in (1, 2, 4):
+            product = {1: "copilot", 2: "hyperframes", 4: "ffmpeg"}[index]
+            if product == "hyperframes":
+                product_mark(slide, product, x + .18, y + .12, w - .36, .22)
+                text(slide, "Canvas frames", x + .18, y + .5, w - .36, .3, 14)
+            else:
+                product_mark(slide, product, x + .16, y + .13, .3, .3)
+                title, detail = label.split("\n")
+                text(slide, title, x + .57, y + .17, w - .72, .3, 14, INK, True)
+                text(slide, detail, x + .18, y + .56, w - .36, .3, 14)
+        else:
+            box.text = label
+            for p in box.text_frame.paragraphs:
+                p.font.size = Pt(16)
+                p.font.color.rgb = RGBColor.from_string(INK)
     for x1, y1, x2, y2 in [(2.74, 5.525, 3.05, 5.525), (5.15, 5.525, 5.8, 4.88),
                            (5.15, 5.525, 5.8, 6.08), (8.28, 4.88, 9.12, 5.525),
                            (8.28, 6.08, 9.12, 5.525)]:
@@ -135,6 +278,8 @@ def duration_chart(slide, categories, values, unit, y):
     chart.value_axis.tick_labels.font.size = Pt(12)
     chart.category_axis.tick_labels.font.color.rgb = RGBColor.from_string(INK)
     chart.value_axis.tick_labels.font.color.rgb = RGBColor.from_string(INK)
+    chart.value_axis.major_gridlines.format.line.color.rgb = RGBColor.from_string("38515E")
+    chart.value_axis.major_gridlines.format.line.width = Pt(.6)
     chart.plots[0].has_data_labels = True
     labels = chart.plots[0].data_labels
     labels.position = XL_LABEL_POSITION.OUTSIDE_END
@@ -155,7 +300,7 @@ def duration_chart(slide, categories, values, unit, y):
         chart._chartSpace.insert(chart._chartSpace.index(external[0]), properties)
     else:
         chart._chartSpace.append(properties)
-    text(slide, unit, .85, y - .3, 10, .25, 12, PURPLE)
+    text(slide, unit, .85, y - .33, 10, .25, 12, "B9DBD0").name = "Chart unit"
 
 
 def export(template, out, portrait):
@@ -226,8 +371,12 @@ def export(template, out, portrait):
                     p.font.color.rgb = RGBColor(255, 255, 255)
                 text(slide, "AI Genius · 60 min · 5 labs · 3 languages", .64, 5.65,
                      6.2, .4, 16, "C3B1E1")
-                text(slide, "Gemini 4 Neon / Hyperframes / EdgeTTS / Copilot SDK",
-                     .64, 6.13, 6.6, .6, 15, "B9DBD0")
+                product_mark(slide, "gemini", .64, 6.18, .27, .27)
+                text(slide, "Gemini 4 Neon", 1.0, 6.22, 1.4, .24, 11, "B9DBD0")
+                product_mark(slide, "hyperframes", 2.56, 6.17, 1.55, .27)
+                text(slide, "EdgeTTS", 4.26, 6.22, .8, .24, 11, "B9DBD0")
+                product_mark(slide, "copilot", 5.16, 6.18, .27, .27)
+                text(slide, "Copilot SDK", 5.56, 6.22, 1.2, .24, 11, "B9DBD0")
                 with Image.open(portrait) as image:
                     stream = io.BytesIO()
                     image.save(stream, format="PNG")
@@ -237,29 +386,46 @@ def export(template, out, portrait):
                 slide.placeholders[14].text = "MOONSHOT · GitHub Copilot App workshop"
             else:
                 heading = slide.shapes.title
-                heading.left, heading.top = Inches(.64), Inches(.58)
-                heading.width, heading.height = Inches(9.35), Inches(1.12)
+                heading.left, heading.top = Inches(.64), Inches(.86)
+                heading.width, heading.height = Inches(9.35), Inches(.92)
                 heading.text_frame.word_wrap = True
+                heading.text_frame.auto_size = MSO_AUTO_SIZE.NONE
+                heading.text_frame.margin_left = heading.text_frame.margin_right = 0
+                heading.text_frame.margin_top = heading.text_frame.margin_bottom = 0
                 heading.text_frame.vertical_anchor = MSO_ANCHOR.TOP
                 heading.text = title
                 p = heading.text_frame.paragraphs[0]
-                p.font.name, p.font.size, p.font.bold = "Segoe UI Semibold", Pt(30), True
+                p.font.name, p.font.size, p.font.bold = "Segoe UI Semibold", Pt(27), True
                 p.font.color.rgb = RGBColor.from_string(PURPLE)
+                p.line_spacing = 1.08
+                p.space_after = Pt(0)
                 add_template_mark(slide, brand)
-                text(slide, "AI GENIUS  /  MOONSHOT", .64, 1.52, 10, .32, 12, PURPLE)
+                product = {12: "gemini", 13: "gemini", 19: "hyperframes"}.get(number, "copilot")
+                product_mark(slide, product, .64, .35, .47 if product != "hyperframes" else 1.25, .36)
+                label_x = 1.23 if product != "hyperframes" else 2.08
+                label = {"gemini": "GEMINI  /  STORY DRAFTING",
+                         "hyperframes": "DETERMINISTIC FRAME ENGINE",
+                         "copilot": "GITHUB COPILOT APP  /  VIDEO PRODUCTION LAB"}[product]
+                text(slide, label, label_x, .43, 9.9 - label_x,
+                     .23, 10, "B9DBD0").name = "Section label"
+                rule = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(.64), Inches(1.91),
+                                                  Inches(12.69), Inches(1.91))
+                rule.name = "Header rule"
+                rule.line.color.rgb = RGBColor.from_string("294652")
+                rule.line.width = Pt(.75)
                 lines = "\n".join("• " + item for item in bullets.split("|"))
                 if has_diagram or has_chart:
-                    text(slide, lines, .64, 2.06, 11.4, 2.32, 21)
+                    summary = text(slide, lines, .72, 2.15, 11.8, 1.6, 18.5)
+                    summary.name = "Technical summary"
+                    for p in summary.text_frame.paragraphs:
+                        p.line_spacing = 1.12
+                        p.space_after = Pt(7)
+                    emphasize(summary)
                 else:
-                    body = slide.placeholders[15]
-                    body.left, body.top = Inches(.64), Inches(2.06)
-                    body.width, body.height = Inches(6.2 if screenshot else 11.4), Inches(4.46)
-                    body.text_frame.word_wrap = True
-                    body.text = lines
-                    for p in body.text_frame.paragraphs:
-                        p.font.size = Pt(21 if screenshot else 25)
-                        p.font.color.rgb = RGBColor.from_string(INK)
-                        p.space_after = Pt(16)
+                    insights(slide, bullets.split("|"), screenshot=bool(screenshot))
+                    if number in (3, 18, 19):
+                        product_mark(slide, "hyperframes" if number == 19 else "copilot",
+                                     1.9, 2.43, 2.15 if number == 19 else .53, .43)
                 if number in (7, 15, 26):
                     architecture(slide)
                 elif number == 27:
@@ -275,8 +441,13 @@ def export(template, out, portrait):
                     duration_chart(slide, [f"{i:02}" for i in range(1, 7)],
                                    [5] * 6, "Scene duration / s · 120 frames per scene", 4.08)
                 if screenshot:
+                    panel(slide, 6.94, 2.13, 5.75, 4.4, "Screenshot frame")
                     fit_image(slide, ROOT / f"docs/assets/screenshots/lab-{screenshot:02}.{lang}.png",
-                              7.05, 2.1, 5.52, 4.6, placeholder=slide.placeholders[19])
+                              7.1, 2.28, 5.43, 4.08, placeholder=slide.placeholders[19])
+                    caption = {"en": f"LAB {screenshot:02}  /  REAL OUTPUT INSPECTION",
+                               "zh-CN": f"实验 {screenshot:02}  /  真实产物检查",
+                               "zh-TW": f"實驗 {screenshot:02}  /  真實產物檢查"}[lang]
+                    text(slide, caption, 7.1, 6.64, 5.43, .24, 11, "B9DBD0").name = "Screenshot caption"
                 footer = text(slide, "AI Genius  ·  GitHub Copilot App", .64, 7.05,
                               10, .24, 11, PURPLE)
                 footer.text_frame.paragraphs[0].runs[0].hyperlink.address = PAGES + lang + "/"
@@ -310,6 +481,7 @@ def export(template, out, portrait):
             slide.notes_slide.notes_text_frame.text = (
                 notes + f"\n\nWorkshop: {PAGES}{lang}/\nRepository: {REPO}\n"
                 "AI Genius template: original masters, layouts, themes and classification metadata retained."
+                "\nProduct mark sources: docs/assets/brands/SOURCES.md; no endorsement is implied."
             )
             for paragraph in slide.notes_slide.notes_text_frame.paragraphs:
                 paragraph.font.name = "Segoe UI" if lang == "en" else "Microsoft YaHei"
@@ -318,6 +490,7 @@ def export(template, out, portrait):
             transition.set("advClick", "1")
             transition.append(OxmlElement("p:fade"))
             slide._element.append(transition)
+        validate_layout(prs)
         target = out / f"moonshot.{lang}.pptx"
         prs.save(target)
         with ZipFile(target) as package:
@@ -347,12 +520,15 @@ def export(template, out, portrait):
                         "chineseFont": "Microsoft YaHei" if lang != "en" else None,
                         "nativeCharts": len(charts), "editableDiagrams": 5,
                         "experimentScreenshots": len(SCREENSHOTS),
+                        "layout": "Three insight cards; dedicated screenshot column; compact technical summaries",
+                        "screenshotTextOverlap": False,
+                        "officialProductMarks": ["GitHub Copilot", "Google Gemini", "Hyperframes", "FFmpeg"],
                         "nativeFadeTransitions": len(prs.slides)})
     if hashlib.sha256(template.read_bytes()).hexdigest() != template_hash:
         raise ValueError("Original template changed")
     evidence = {"template": template.name, "templateSha256": template_hash,
                 "method": "Local python-pptx; original template unchanged",
-                "publication": "Requires confirmation of the supplied template's classification and publication permissions",
+                "publication": "User-directed release of generated decks; original template and classification metadata retained",
                 "decks": records}
     (out / "presentations.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print(json.dumps(evidence, indent=2))

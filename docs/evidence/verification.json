@@ -7,6 +7,122 @@
   "expectedVideos": 12,
   "checks": [
     {
+      "check": "zh-CN canonical and Pages PPTX downloads exist",
+      "passed": true
+    },
+    {
+      "check": "zh-CN Pages PPTX matches the canonical file",
+      "passed": true
+    },
+    {
+      "check": "zh-CN PPTX matches its provenance manifest",
+      "passed": true
+    },
+    {
+      "check": "zh-CN PPTX ZIP integrity",
+      "passed": true
+    },
+    {
+      "check": "zh-CN PPTX has 31 slides",
+      "passed": true
+    },
+    {
+      "check": "zh-CN PPTX has 31 presenter-note pages",
+      "passed": true
+    },
+    {
+      "check": "zh-CN PPTX has two editable native charts",
+      "passed": true
+    },
+    {
+      "check": "zh-CN all 31 PPTX slides have native fade transitions",
+      "passed": true
+    },
+    {
+      "check": "zh-CN PPTX includes six real experiment screenshots",
+      "passed": true
+    },
+    {
+      "check": "zh-CN all PPTX slides explicitly specify Microsoft YaHei",
+      "passed": true
+    },
+    {
+      "check": "zh-TW canonical and Pages PPTX downloads exist",
+      "passed": true
+    },
+    {
+      "check": "zh-TW Pages PPTX matches the canonical file",
+      "passed": true
+    },
+    {
+      "check": "zh-TW PPTX matches its provenance manifest",
+      "passed": true
+    },
+    {
+      "check": "zh-TW PPTX ZIP integrity",
+      "passed": true
+    },
+    {
+      "check": "zh-TW PPTX has 31 slides",
+      "passed": true
+    },
+    {
+      "check": "zh-TW PPTX has 31 presenter-note pages",
+      "passed": true
+    },
+    {
+      "check": "zh-TW PPTX has two editable native charts",
+      "passed": true
+    },
+    {
+      "check": "zh-TW all 31 PPTX slides have native fade transitions",
+      "passed": true
+    },
+    {
+      "check": "zh-TW PPTX includes six real experiment screenshots",
+      "passed": true
+    },
+    {
+      "check": "zh-TW all PPTX slides explicitly specify Microsoft YaHei",
+      "passed": true
+    },
+    {
+      "check": "en canonical and Pages PPTX downloads exist",
+      "passed": true
+    },
+    {
+      "check": "en Pages PPTX matches the canonical file",
+      "passed": true
+    },
+    {
+      "check": "en PPTX matches its provenance manifest",
+      "passed": true
+    },
+    {
+      "check": "en PPTX ZIP integrity",
+      "passed": true
+    },
+    {
+      "check": "en PPTX has 31 slides",
+      "passed": true
+    },
+    {
+      "check": "en PPTX has 31 presenter-note pages",
+      "passed": true
+    },
+    {
+      "check": "en PPTX has two editable native charts",
+      "passed": true
+    },
+    {
+      "check": "en all 31 PPTX slides have native fade transitions",
+      "passed": true
+    },
+    {
+      "check": "en PPTX includes six real experiment screenshots",
+      "passed": true
+    },
+    {
       "check": "baseline.zh-CN.mp4 exists and is nonempty",
       "passed": true
     },
@@ -807,6 +923,10 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../ppt/moonshot.zh-TW.pptx",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: slides/moonshot.zh-CN.html → ../assets/fonts.css",
       "passed": true
     },
@@ -839,6 +959,10 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../ppt/moonshot.zh-CN.pptx",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: slides/moonshot.en.html → ../assets/fonts.css",
       "passed": true
     },
@@ -868,6 +992,10 @@
     },
     {
       "check": "Local link resolves: slides/moonshot.en.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../ppt/moonshot.en.pptx",
       "passed": true
     },
     {
@@ -1324,6 +1452,18 @@
     },
     {
       "check": "Local link resolves: zh-CN/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../ppt/moonshot.en.pptx",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../ppt/moonshot.zh-CN.pptx",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../ppt/moonshot.zh-TW.pptx",
       "passed": true
     },
     {
@@ -2323,6 +2463,18 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: zh-TW/index.html → ../ppt/moonshot.en.pptx",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../ppt/moonshot.zh-CN.pptx",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../ppt/moonshot.zh-TW.pptx",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: zh-TW/index.html → ../slides/moonshot.zh-TW.html",
       "passed": true
     },
@@ -3316,6 +3468,18 @@
     },
     {
       "check": "Local link resolves: en/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../ppt/moonshot.en.pptx",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../ppt/moonshot.zh-CN.pptx",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../ppt/moonshot.zh-TW.pptx",
       "passed": true
     },
     {

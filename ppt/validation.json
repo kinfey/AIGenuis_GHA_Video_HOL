@@ -1,0 +1,26 @@
+{
+  "en": {
+    "slides": 31,
+    "textOutsideFrames": [],
+    "screenshotTextOverlap": false,
+    "missingTeachingText": [],
+    "customizedCoverVerified": true,
+    "previewMethod": "Local LibreOffice rendering; existing CJK fallback for unavailable YaHei"
+  },
+  "zh-TW": {
+    "slides": 31,
+    "textOutsideFrames": [],
+    "screenshotTextOverlap": false,
+    "missingTeachingText": [],
+    "customizedCoverVerified": true,
+    "previewMethod": "Local LibreOffice rendering; existing CJK fallback for unavailable YaHei"
+  },
+  "zh-CN": {
+    "slides": 31,
+    "textOutsideFrames": [],
+    "screenshotTextOverlap": false,
+    "missingTeachingText": [],
+    "customizedCoverVerified": true,
+    "previewMethod": "Local LibreOffice rendering; existing CJK fallback for unavailable YaHei"
+  }
+}

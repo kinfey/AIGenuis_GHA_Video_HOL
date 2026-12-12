@@ -1,0 +1,45 @@
+{
+  "purpose": "Identify referenced products; no endorsement implied",
+  "sources": [
+    {
+      "id": "copilot",
+      "product": "GitHub Copilot",
+      "type": "svg",
+      "license": "MIT; GitHub trademark",
+      "url": "https://raw.githubusercontent.com/primer/octicons/main/icons/copilot-24.svg",
+      "sourceSha256": "eeafb3c2f333e04ccf7d031ae215f7adafaed4c6352556b0bf79496e048bcdd7",
+      "renderedSha256": "35a7c972cae286a91c1fdca0b79e3968066d37a9e9c9c9f52058fdc422a87ae7",
+      "rendering": "Chrome SVG rasterization, original geometry retained"
+    },
+    {
+      "id": "gemini",
+      "product": "Google Gemini",
+      "type": "png",
+      "license": "Google trademark; product identification only",
+      "url": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+      "sourceSha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+      "renderedSha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+      "rendering": "Original first-party PNG"
+    },
+    {
+      "id": "hyperframes",
+      "product": "Hyperframes",
+      "type": "svg",
+      "license": "Apache-2.0 project; owner trademark",
+      "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/docs/logo/dark.svg",
+      "sourceSha256": "2501965bacf385b44fa3083791aed9c8c0ad2eb0e6e564036ed22976aeaf1ed7",
+      "renderedSha256": "d27f8298fc6a0f5e24088d2863419c8b6054c5293229f2274d95b1c3d332159c",
+      "rendering": "Chrome SVG rasterization, original geometry retained"
+    },
+    {
+      "id": "ffmpeg",
+      "product": "FFmpeg",
+      "type": "png",
+      "license": "FFmpeg project mark; product identification only",
+      "url": "https://ffmpeg.org/img/ffmpeg3d_white.png",
+      "sourceSha256": "72945c128bf3659ba1b1c58da29290601bcdccba401856318df0b7003e9b02e2",
+      "renderedSha256": "72945c128bf3659ba1b1c58da29290601bcdccba401856318df0b7003e9b02e2",
+      "rendering": "Original first-party PNG"
+    }
+  ]
+}

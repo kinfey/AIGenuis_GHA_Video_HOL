@@ -8,6 +8,7 @@ const languages = ["en", "zh-CN", "zh-TW"];
 const widths = [320, 375, 390, 430];
 const errors = [];
 const results = [];
+const downloads = [];
 let browser;
 try {
   for (let attempt = 0; attempt < 30; attempt++) {
@@ -45,8 +46,17 @@ try {
           const targets = await page.locator(".language a").evaluateAll(nodes =>
             nodes.every(node => node.getBoundingClientRect().height >= 44));
           if (!targets) throw new Error("Language switch does not have 44px touch targets");
-          if (width === 390)
+          if (width === 390) {
             await page.screenshot({ path: `docs/assets/screenshots/mobile.${lang}.png` });
+            if (await page.locator(".pptx-link").count() !== 3)
+              throw new Error(`Expected three public PowerPoint links: ${lang}`);
+            const pending = page.waitForEvent("download");
+            await page.locator(`.pptx-link[href$="moonshot.${lang}.pptx"]`).click();
+            const download = await pending;
+            if (download.suggestedFilename() !== `moonshot.${lang}.pptx` || await download.failure())
+              throw new Error(`PowerPoint download failed: ${lang}`);
+            downloads.push({ language: lang, filename: download.suggestedFilename(), passed: true });
+          }
         }
         if (path.includes("/slides/") && await page.locator(".slide").count() !== 31)
           throw new Error(`Expected 31 browser slides: ${lang}`);
@@ -59,7 +69,7 @@ try {
   await writeFile("docs/evidence/mobile.json", JSON.stringify({
     defaultLanguage: "en", rootRedirectVerified: true, widths,
     pagesChecked: results.length, device: "Chrome touch viewport emulation, not a physical-device claim",
-    publicPowerPointDownloads: "Withheld pending template publication permission",
+    publicPowerPointDownloads: downloads,
     checks: results, passed: true,
   }, null, 2) + "\n");
   console.log(`English root and ${results.length} mobile page/viewport checks passed.`);

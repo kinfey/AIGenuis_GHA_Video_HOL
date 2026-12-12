@@ -9,7 +9,23 @@
   ],
   "pagesChecked": 144,
   "device": "Chrome touch viewport emulation, not a physical-device claim",
-  "publicPowerPointDownloads": "Withheld pending template publication permission",
+  "publicPowerPointDownloads": [
+    {
+      "language": "en",
+      "filename": "moonshot.en.pptx",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "filename": "moonshot.zh-CN.pptx",
+      "passed": true
+    },
+    {
+      "language": "zh-TW",
+      "filename": "moonshot.zh-TW.pptx",
+      "passed": true
+    }
+  ],
   "checks": [
     {
       "language": "en",

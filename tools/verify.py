@@ -7,6 +7,8 @@ import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -37,6 +39,36 @@ def verify(static=False):
         report["checks"].append({"check": message, "passed": bool(condition)})
         if not condition:
             failures.append(message)
+
+    manifest = ROOT / "ppt/presentations.json"
+    entries = {row["language"]: row for row in json.loads(manifest.read_text())["decks"]} if manifest.exists() else {}
+    ns = {"p": "http://schemas.openxmlformats.org/presentationml/2006/main"}
+    for lang in LANGS:
+        source = ROOT / "ppt" / f"moonshot.{lang}.pptx"
+        staged = DOCS / "ppt" / source.name
+        check(source.exists() and staged.exists(), f"{lang} canonical and Pages PPTX downloads exist")
+        if not source.exists() or not staged.exists():
+            continue
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        check(digest == hashlib.sha256(staged.read_bytes()).hexdigest(), f"{lang} Pages PPTX matches the canonical file")
+        check(digest == entries.get(lang, {}).get("sha256"), f"{lang} PPTX matches its provenance manifest")
+        with ZipFile(source) as package:
+            check(package.testzip() is None, f"{lang} PPTX ZIP integrity")
+            names = package.namelist()
+            slides = [name for name in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
+            check(len(slides) == 31, f"{lang} PPTX has 31 slides")
+            check(sum(bool(re.fullmatch(r"ppt/notesSlides/notesSlide\d+\.xml", name)) for name in names) == 31,
+                  f"{lang} PPTX has 31 presenter-note pages")
+            check(sum(bool(re.fullmatch(r"ppt/charts/chart\d+\.xml", name)) for name in names) == 2,
+                  f"{lang} PPTX has two editable native charts")
+            roots = [ET.fromstring(package.read(name)) for name in slides]
+            check(all(root.find("p:transition/p:fade", ns) is not None for root in roots),
+                  f"{lang} all 31 PPTX slides have native fade transitions")
+            check(sum(len(root.findall(".//p:pic/p:nvPicPr/p:cNvPr[@name='Experiment screenshot']", ns))
+                      for root in roots) == 6, f"{lang} PPTX includes six real experiment screenshots")
+            if lang != "en":
+                check(all(b"Microsoft YaHei" in package.read(name) for name in slides),
+                      f"{lang} all PPTX slides explicitly specify Microsoft YaHei")
 
     for project in PROJECTS:
         for lang in LANGS:

@@ -18,6 +18,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Stage canonical PowerPoints for Pages
+        run: |
+          mkdir -p docs/ppt
+          cp ppt/moonshot.*.pptx docs/ppt/
       - name: Verify committed site and deliverables
         run: python3 tools/verify.py --static
       - uses: actions/configure-pages@v5

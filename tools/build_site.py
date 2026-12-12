@@ -34,7 +34,7 @@ LABELS = {
   "reftext":"NASA's Artemis II animation is our linked discussion reference. Artemis II flies around the Moon; our landing is fictional. We do not claim a shot-by-shot or musical analysis we could not perform.",
   "refitems":[("REFERENCE","NASA / Artemis II to the Moon: Launch to Splashdown"),("OUR ART DIRECTION","Mission chapters, a cool HUD, quiet coasting, and room at arrival."),("OUR SOUND","Original procedural ambient score. No extracted soundtrack."),("OUR BOUNDARY","No NASA insignia, copied footage or implied endorsement.")],
   "refbutton":"Open NASA reference", "resources":"Take the studio with you", "restext":"Step-by-step guides, editable storyboards, teaching-slide sources and production evidence.",
-  "guides":"Five lab guides", "source":"Teaching presentations", "evidence":"Production evidence", "view":"Open", "slidesstatus":"31 slides per language with a technical appendix. Local AI Genius PPTX decks include charts, diagrams, real lab screenshots and fade transitions; public downloads await template publication permission.",
+  "guides":"Five lab guides", "source":"Teaching presentations", "evidence":"Production evidence", "view":"Open", "slidesstatus":"Download the redesigned AI Genius PowerPoints: 31 slides per language, official product marks, editable charts and diagrams, real lab screenshots and fade transitions.",
   "progress":"Your mission log", "reset":"Reset local progress", "privacy":"Progress is saved only in this browser.",
   "footer":"Independent educational workshop. Not affiliated with or endorsed by NASA. Model availability and App controls may vary. All visuals are illustrations; time and geometry are simplified.",
   "complete":"Mark mission complete", "back":"Mission overview", "inspector":"Production inspection", "capture":"REAL OUTPUT / NOT COPILOT APP UI", "storyboard":"Reviewed storyboard", "metadata":"Actual delivery metadata", "doctor":"Recorded environment check",
@@ -56,7 +56,7 @@ LABELS = {
   "reftext":"NASA 的 Artemis II 任務動畫是連結參考。Artemis II 繞月而不登月，本實驗的登月是假想情節。不把未完成的逐鏡或聽覺分析當成已完成。",
   "refitems":[("參考","NASA / Artemis II to the Moon: Launch to Splashdown"),("我們的美術方向","任務章節、冷色 HUD、寧靜滑行、抵達後留白。"),("我們的聲音","原創程序合成氛圍配樂，不擷取原片音軌。"),("我們的界線","不用 NASA 標誌、不複製原片、不暗示官方背書。")],
   "refbutton":"開啟 NASA 參考片", "resources":"把整間工作室帶走", "restext":"逐步教材、可編輯分鏡、簡報講義與真實製作證據。",
-  "guides":"五站完整教材", "source":"教學簡報", "evidence":"製作檢查證據", "view":"開啟", "slidesstatus":"每種語言 31 頁，含技術附錄。本機 AI Genius PPTX 含圖表、架構圖、真實實驗截圖與淡入過場；公開下載待確認模板發佈權限。",
+  "guides":"五站完整教材", "source":"教學簡報", "evidence":"製作檢查證據", "view":"開啟", "slidesstatus":"下載新版 AI Genius 三語 PPTX：各 31 頁，含官方產品標誌、可編輯圖表、真實實驗截圖與淡入過場。",
   "progress":"你的任務紀錄", "reset":"清除本機進度", "privacy":"進度只存在此瀏覽器。",
   "footer":"獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。",
   "complete":"標記本關完成", "back":"任務總覽", "inspector":"製作檢查台", "capture":"真實產物 / 非 COPILOT APP 介面", "storyboard":"已審核分鏡", "metadata":"實際交付資料", "doctor":"已執行的環境檢查",
@@ -78,7 +78,7 @@ LABELS = {
   "reftext":"NASA 的 Artemis II 动画是链接参考。Artemis II 绕月不登月，本实验登月为虚构。不把未完成的逐镜或听觉分析说成已完成。",
   "refitems":[("参考","NASA / Artemis II to the Moon: Launch to Splashdown"),("我们的美术方向","任务章节、冷色 HUD、安静滑行、抵达后留白。"),("我们的声音","原创程序合成氛围配乐，不提取原片音轨。"),("我们的边界","不用 NASA 标志、不复制原片、不暗示官方背书。")],
   "refbutton":"打开 NASA 参考片", "resources":"把整间工作室带走", "restext":"逐步教材、可编辑分镜、课件讲义与真实制作证据。",
-  "guides":"五站完整教材", "source":"教学课件", "evidence":"制作检查证据", "view":"打开", "slidesstatus":"每种语言 31 页，含技术附录。本机 AI Genius PPTX 含图表、架构图、真实实验截图与淡入过场；公开下载待确认模板发布权限。",
+  "guides":"五站完整教材", "source":"教学课件", "evidence":"制作检查证据", "view":"打开", "slidesstatus":"下载新版 AI Genius 三语 PPTX：各 31 页，含官方产品标志、可编辑图表、真实实验截图与淡入过场。",
   "progress":"你的任务记录", "reset":"清除本机进度", "privacy":"进度只存在此浏览器。",
   "footer":"独立教育工作坊，与 NASA 无隶属或背书关系。模型供应和 App 界面因账号与版本而异。画面为插画示意，时间与几何经过简化。",
   "complete":"标记本关完成", "back":"任务总览", "inspector":"制作检查台", "capture":"真实产物 / 非 COPILOT APP 界面", "storyboard":"已审核分镜", "metadata":"实际交付数据", "doctor":"已执行的环境检查",
@@ -146,9 +146,9 @@ def homepage(lang):
     stats = "".join(f'<div class="stat"><strong>{value}</strong><span>{esc(label)}</span></div>'
                     for value, label in zip(("60","05","03","30"),l["stats"]))
     pptx_links = "".join(
-        f'<a class="pptx-link" href="../slides/moonshot.{key}.pptx" download="moonshot.{key}.pptx">'
+        f'<a class="pptx-link" href="../ppt/moonshot.{key}.pptx" download="moonshot.{key}.pptx">'
         f'<span>{LANGS[key]["name"]}</span><span>PPTX ↓</span></a>' for key in FILES
-        if (DOCS / f"slides/moonshot.{key}.pptx").exists())
+        if (ROOT / f"ppt/moonshot.{key}.pptx").exists())
     return shell(lang, c["title"], f"""<main id="main"><div class="wrap">
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span>{l['eyebrow']}</div>
 <h1 class="display">MOONSHOT.</h1><h2>{l['hero']}</h2><p>{l['description']}</p>
@@ -220,6 +220,10 @@ def main():
     assets.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "engine/assets/NotoSansCJKsc-Regular.otf", assets)
     shutil.copy(ROOT / "engine/assets/OFL.txt", assets / "OFL.txt")
+    presentations = DOCS / "ppt"
+    presentations.mkdir(exist_ok=True)
+    for path in (ROOT / "ppt").glob("moonshot.*.pptx"):
+        shutil.copy2(path, presentations / path.name)
     for kind in ("plans", "drafts"):
         target = DOCS / "data" / kind
         target.mkdir(parents=True, exist_ok=True)

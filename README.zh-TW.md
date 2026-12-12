@@ -10,18 +10,19 @@
 
 ## AI Genius PowerPoint / 三語簡報 / 三语课件
 
-Each browser presentation contains 31 slides. AI Genius `.pptx` decks have been created
-locally, but public downloads await confirmation of the supplied template's sensitivity
-label and publication permissions. No label or protection has been removed.
+Each presentation contains 31 slides. The generated AI Genius PowerPoints are in
+[`ppt/`](ppt/README.md), with editable technical diagrams, first-party product marks,
+real experiment screenshots, presenter notes and native fade transitions.
+The original template and classification metadata are retained.
 
-每種語言 31 頁；AI Genius PPTX 已在本機製作，公開下載待確認模板標籤與發佈權限。
-每种语言 31 页；AI Genius PPTX 已在本机制作，公开下载待确认模板标签与发布权限。
+每種語言 31 頁；新版 AI Genius PPTX 位於 `ppt/`，包含官方產品標誌、圖表與實驗截圖。
+每种语言 31 页；新版 AI Genius PPTX 位于 `ppt/`，包含官方产品标志、图表与实验截图。
 
 | Language | Download PowerPoint | Browser presentation |
 |---|---|---|
-| English | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.en.html) |
-| 简体中文 | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-CN.html) |
-| 繁體中文 | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-TW.html) |
+| English | [PPTX](ppt/moonshot.en.pptx?raw=true) | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.en.html) |
+| 简体中文 | [PPTX](ppt/moonshot.zh-CN.pptx?raw=true) | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-CN.html) |
+| 繁體中文 | [PPTX](ppt/moonshot.zh-TW.pptx?raw=true) | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-TW.html) |
 
 ## 開課前與一小時界線
 
@@ -93,3 +94,4 @@ Windows: `python3` → `py -3`; `.venv/bin/python` → `.venv\Scripts\python.exe
 Original code, teaching text, illustrations and procedural score: [MIT](LICENSE).
 Noto subset: SIL OFL, see `engine/assets/OFL.txt`. Dependencies retain their own licenses.
 NASA and GitHub names identify referenced products/agencies; no endorsement is implied.
+Official product marks retain their owners' rights; see [product-mark sources](docs/assets/brands/SOURCES.md).
