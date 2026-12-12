@@ -33,6 +33,10 @@ try {
           const video = document.querySelector("video");
           return !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - 17.5) < .1;
         });
+        await page.locator("video").evaluate(async video => { video.muted = true; await video.play(); });
+        await page.waitForFunction(() => document.querySelector("video").currentTime > 17.65);
+        await page.locator("video").evaluate(video => { video.pause(); video.muted = false; });
+        await page.waitForTimeout(400);
       }
       await page.screenshot({ path: `${out}/lab-0${lab}.${lang}.png` });
     }
@@ -41,16 +45,18 @@ try {
     await page.screenshot({ path: `${out}/home.${lang}.png`, fullPage: true });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     if (overflow) throw new Error(`Desktop horizontal overflow: ${lang}`);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({ path: `${out}/mobile.${lang}.png` });
-    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
+    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await mobile.goto(`http://127.0.0.1:8765/${lang}/`);
+    await mobile.evaluate(() => document.fonts.ready);
+    await mobile.screenshot({ path: `${out}/mobile.${lang}.png` });
+    if (await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth))
       throw new Error(`Mobile horizontal overflow: ${lang}`);
-    const titleFits = await page.locator("h1.display").evaluate(title => {
+    const titleFits = await mobile.locator("h1.display").evaluate(title => {
       const range = document.createRange(); range.selectNodeContents(title);
       return range.getBoundingClientRect().right <= innerWidth;
     });
     if (!titleFits) throw new Error(`Mobile title clipping: ${lang}`);
-    await page.setViewportSize({ width: 1440, height: 1100 });
+    await mobile.close();
   }
   await page.goto("http://127.0.0.1:8765/en/");
   await page.selectOption("#film-language", "zh-CN");
