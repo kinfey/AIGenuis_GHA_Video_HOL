@@ -1,12 +1,27 @@
 # MOONSHOT：用 GitHub Copilot App 组建 AI 视频制作团队
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 > 从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。
 
 你是 Moonshot 视频工作室的制片。导演、科学编辑、动效设计师、配音师与质检员，今天由你和 Copilot 一起协作。目标不是学会每行代码，而是把想法变成能验收的作品。
 
 **[GitHub Pages](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/zh-CN/)** · **[GitHub](https://github.com/kinfey/AIGenuis_GHA_Video_HOL)** · **[Slides](docs/slides/README.md)** · **[Evidence](docs/evidence/production.json)**
+
+## AI Genius PowerPoint / 三語簡報 / 三语课件
+
+Each browser presentation contains 31 slides. AI Genius `.pptx` decks have been created
+locally, but public downloads await confirmation of the supplied template's sensitivity
+label and publication permissions. No label or protection has been removed.
+
+每種語言 31 頁；AI Genius PPTX 已在本機製作，公開下載待確認模板標籤與發佈權限。
+每种语言 31 页；AI Genius PPTX 已在本机制作，公开下载待确认模板标签与发布权限。
+
+| Language | Download PowerPoint | Browser presentation |
+|---|---|---|
+| English | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.en.html) |
+| 简体中文 | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-CN.html) |
+| 繁體中文 | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-TW.html) |
 
 ## 开课前与一小时边界
 
@@ -38,12 +53,12 @@
 
 [直接打开示范，不需要本机工具](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/zh-CN/#screening)
 
-| Cut | zh-CN | zh-TW | English |
+| Cut | English | zh-CN | zh-TW |
 |---|---|---|---|
-| baseline | [MP4](docs/media/baseline.zh-TW.mp4) | [MP4](docs/media/baseline.zh-CN.mp4) | [MP4](docs/media/baseline.en.mp4) |
-| science | [MP4](docs/media/science.zh-TW.mp4) | [MP4](docs/media/science.zh-CN.mp4) | [MP4](docs/media/science.en.mp4) |
-| cinematic | [MP4](docs/media/cinematic.zh-TW.mp4) | [MP4](docs/media/cinematic.zh-CN.mp4) | [MP4](docs/media/cinematic.en.mp4) |
-| future | [MP4](docs/media/future.zh-TW.mp4) | [MP4](docs/media/future.zh-CN.mp4) | [MP4](docs/media/future.en.mp4) |
+| baseline | [MP4](docs/media/baseline.en.mp4) | [MP4](docs/media/baseline.zh-CN.mp4) | [MP4](docs/media/baseline.zh-TW.mp4) |
+| science | [MP4](docs/media/science.en.mp4) | [MP4](docs/media/science.zh-CN.mp4) | [MP4](docs/media/science.zh-TW.mp4) |
+| cinematic | [MP4](docs/media/cinematic.en.mp4) | [MP4](docs/media/cinematic.zh-CN.mp4) | [MP4](docs/media/cinematic.zh-TW.mp4) |
+| future | [MP4](docs/media/future.en.mp4) | [MP4](docs/media/future.zh-CN.mp4) | [MP4](docs/media/future.zh-TW.mp4) |
 
 ## Rebuild
 

@@ -1,6 +1,6 @@
 # 05 · 2046: life beyond Earth
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [Back to overview](../../README.en.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
 
 **10 minutes · Writer / final acceptance**
 
@@ -56,4 +56,4 @@ Too much story? Keep one joke and six short sentences rather than extending shot
 
 ---
 
-[Back to overview](../../README.en.md)
+[Back to overview](../../README.md)

@@ -1,6 +1,6 @@
 # 01 · Mission control: get ready
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [Back to overview](../../README.en.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
 
 **10 minutes · Producer / environment**
 
@@ -52,4 +52,4 @@ ffmpeg missing from PATH: restart the App after installation. npm 404: the regis
 
 ---
 
-[Next mission](../02-first-launch/README.en.md)
+[Next mission](../02-first-launch/README.md)

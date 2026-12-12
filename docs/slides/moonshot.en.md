@@ -248,7 +248,57 @@
 
 ---
 
-# 26 · Mission complete / take the studio home.
+# 26 · Architecture / from brief to encoded file.
+
+- Copilot SDK returns a draft; a human approves the scientific story.
+- Hyperframes renders Canvas frames; EdgeTTS synthesizes narration separately.
+- FFmpeg joins frames, voice and original music; verification inspects the actual MP4.
+
+**Presenter notes / 講師備註 / 讲师备注:** Trace engine/director.mjs → engine/render.py → engine/player.js. The model does not directly generate video pixels.
+
+---
+
+# 27 · SDK contract / fail before rendering.
+
+- Require six scenes, each with title, narration, caption and duration=5.
+- Model discovery and JSON validation fail explicitly; no silent model fallback.
+- Record the requested model and draft provenance, then review the story.
+
+**Presenter notes / 講師備註 / 讲师备注:** Explain listModels, createSession, sendAndWait and disconnect. Draft-session tools are disabled; JSON structure is not a science guarantee.
+
+---
+
+# 28 · Deterministic timing / 720 frames.
+
+- 30 seconds × 24 fps = 720 frames; each five-second shot contains 120 frames.
+- The hf-seek event determines Canvas state from timeline time, not wall-clock timers.
+- A repeatable timeline lets reviewers seek, compare and rerender exact frames.
+
+**Presenter notes / 講師備註 / 讲师备注:** The chart shows the specified six equal shot durations, not fabricated measured performance. Inspect player.js and the paused GSAP timeline.
+
+---
+
+# 29 · Audio graph / align without cutting words.
+
+- EdgeTTS generates one clip per scene in the selected language at +15%.
+- Reject required atempo speed above 1.4; shorten copy, then pad each clip to five seconds.
+- Mix the project's original score with narration, and encode AAC.
+
+**Presenter notes / 講師備註 / 讲师备注:** Explain voice selection, duration inspection, atempo and apad. Network speech failure is an explicit error, not silent audio.
+
+---
+
+# 30 · Delivery proof / inspect the real artifact.
+
+- ffprobe checks 30 seconds, 540×960, 24 fps, H.264 and AAC.
+- Compare the six SRT/VTT cues, narration and burned-in captions in every language.
+- Store storyboard/video SHA-256 hashes; human playback still checks scientific accuracy.
+
+**Presenter notes / 講師備註 / 讲师备注:** Use the real science inspection screenshot and docs/evidence/verification.json. Hash equality proves provenance, not artistic or scientific quality.
+
+---
+
+# 31 · Mission complete / take the studio home.
 
 - Deliver videos, captions, reviewed storyboards and provenance.
 - Use the three-language guides and website to reproduce the pipeline.

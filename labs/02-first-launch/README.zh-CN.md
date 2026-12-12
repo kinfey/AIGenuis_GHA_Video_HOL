@@ -1,6 +1,6 @@
 # 02 · 第一次发射：一个 Prompt
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [返回总览](../../README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [返回总览](../../README.zh-CN.md)
 
 **8 分钟 · 导演／模型协作**
 

@@ -1,6 +1,6 @@
 # 04 · A cinematic mission: learning from NASA
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [Back to overview](../../README.en.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
 
 **15 minutes · Art director / score / editing**
 
@@ -57,4 +57,4 @@ YouTube unavailable? Use verified metadata, official mission facts and independe
 
 ---
 
-[Next mission](../05-space-life-2046/README.en.md)
+[Next mission](../05-space-life-2046/README.md)

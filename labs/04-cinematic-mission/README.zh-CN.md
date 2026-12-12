@@ -1,6 +1,6 @@
 # 04 · 电影感任务：借鉴 NASA
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [返回总览](../../README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [返回总览](../../README.zh-CN.md)
 
 **15 分钟 · 美术指导／音乐／剪辑**
 

@@ -1,57 +1,57 @@
-# 02 · 第一次發射：一個 Prompt
+# 02 · First launch: one prompt
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [返回總覽](../../README.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
 
-**8 分鐘 · 導演／模型協作**
+**8 minutes · Director / model collaboration**
 
-## 任務目標
+## Mission objective
 
-保留第一次低約束嘗試，判斷模型到底交付了影片、程式碼，還是只給出文字。
+Preserve a low-constraint first attempt and distinguish a real video from code or advice.
 
-## 逐步操作
+## Step by step
 
-1. **0–1 分鐘｜選導演。** 在 App 的模型選擇器選 **Gemini 4 Neon**；有些帳號需先開啟模型權限。找不到時停止本次模型呼叫，保留原因。
-2. **1–3 分鐘｜只給創意。** 逐字貼下方原始 Prompt，不先加入科學、字幕或音樂限制。觀察回覆：模型可能產生程式碼、建議或可執行計畫；只有實際存在且能播放的 MP4 才算影片。
-3. **3–5 分鐘｜讓第一版落地。** 若模型沒有執行，追問：「請在本專案實際製作 MP4，不要只給程式碼；允許使用本機程式動畫，儲存到 work/first-attempt，不要聲稱是原生影片模型。」若時間不足，讓 App 執行下方確定性基準配方；網站的 baseline 是此配方產物，不冒充原始 Prompt 的原生生成結果。
-4. **5–7 分鐘｜留證據。** 在 App 內開啟輸出影片，檢查 30 秒、9:16、第一人稱舷窗視角。保留實際回覆與模型名稱；用「觀察／假設／待查證」三欄記下聲音、飛行時間、軌道、登月問題。
-5. **7–8 分鐘｜導演評片。** 比較第一版與 science 預製片。提出下一版製作需求：可信科普、旁白、字幕、三語、可重製。不是只說「更好看」。
+1. **Minutes 0–1 | Choose the director.** Select **Gemini 4 Neon** in the App model picker. If the account lacks access, stop that model request and record the reason.
+2. **Minutes 1–3 | Give only the idea.** Paste the exact original prompt below, without adding science, captions, or music constraints. Observe whether you receive code, advice, or an executable plan. Only an existing, playable MP4 counts as video.
+3. **Minutes 3–5 | Make it real.** If the agent has not executed anything, say: “Actually create an MP4 in this project, not just code. Local programmatic animation is acceptable. Save to work/first-attempt and do not call it native video generation.” If time is short, use the deterministic baseline recipe. The website baseline comes from that recipe; it is not misrepresented as native video from the raw prompt.
+4. **Minutes 5–7 | Keep evidence.** Play the output inside the App. Check 30 seconds, 9:16, and the first-person cockpit window. Preserve the actual response/model name. Record sound, journey time, orbit and landing issues under “observed / assumed / to verify.”
+5. **Minutes 7–8 | Review the cut.** Compare with the science example. Specify the next production brief: accurate public science, voice, captions, three languages, reproducibility. “Make it better” is not an acceptance criterion.
 
 ```bash
-.venv/bin/python engine/render.py --project baseline --lang zh-TW
+.venv/bin/python engine/render.py --project baseline --lang en
 ```
 
-英文或簡中學員將 `--lang` 換成 `en` 或 `zh-CN`。第一次原始 Prompt 依要求保留原文；本頁其餘指示與後續改寫 Prompt 已本地化。
+Use `zh-CN` or `zh-TW` for other languages. The original Chinese prompt is preserved verbatim as requested. English equivalent: “Create a 30-second, first-person animated rocket journey to a lunar landing in 9:16.”
 
 
-## 貼到 Copilot App 的 Prompt
+## Paste into Copilot App
 
 ```text
 生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻
 ```
 
-## 關鍵步驟截圖
+## Key-step screenshot
 
-![第一次發射：一個 Prompt](../../docs/assets/screenshots/lab-02.zh-TW.png)
+![First launch: one prompt](../../docs/assets/screenshots/lab-02.en.png)
 
-下圖是本工作坊實際產物與檢查頁的瀏覽器截圖，不是模擬的 Copilot App 介面。App 的按鈕位置會隨版本變動；以官方入門文件與本機介面為準。
+This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.
 
-## 驗收清單
+## Acceptance checklist
 
-- [ ] 能指出 MP4 的真實路徑，而非只看聊天裡的成功描述。
-- [ ] 確實是 30 秒、9:16、第一人稱；保留生成方式標籤。
-- [ ] 列出至少兩個要修正的科學／敘事問題。
+- [ ] Identify the real MP4 path, not only a success message.
+- [ ] Verify 30 seconds, 9:16, first person, and an honest generation label.
+- [ ] Identify at least two scientific or storytelling improvements.
 
-## 卡關時
+## If you get stuck
 
-沒有影片輸出：要求代理實際執行渲染並用 ffprobe 驗證。模型不可用或等待超過兩分鐘：播放 baseline 預製版，將此次嘗試註記為未完成，不捏造模型生成紀錄。
+Only code? Ask the agent to execute rendering and inspect with ffprobe. Model unavailable or waiting over two minutes? Play the baseline, label the live attempt incomplete, and never fabricate a model record.
 
-## 可播放交付物
+## Playable deliverables
 
-[MP4](../../docs/media/baseline.zh-TW.mp4) · [SRT](../../docs/media/baseline.zh-TW.srt) · [VTT](../../docs/media/baseline.zh-TW.vtt) · [Metadata](../../docs/media/baseline.zh-TW.json) · [Storyboard](../../content/plans/baseline.zh-TW.json)
+[MP4](../../docs/media/baseline.en.mp4) · [SRT](../../docs/media/baseline.en.srt) · [VTT](../../docs/media/baseline.en.vtt) · [Metadata](../../docs/media/baseline.en.json) · [Storyboard](../../content/plans/baseline.en.json)
 
-<video controls playsinline preload="none" width="270" poster="../../docs/media/baseline.zh-TW.jpg" src="../../docs/media/baseline.zh-TW.mp4"></video>
+<video controls playsinline preload="none" width="270" poster="../../docs/media/baseline.en.jpg" src="../../docs/media/baseline.en.mp4"></video>
 
 
 ---
 
-[下一個實驗](../03-science-engine/README.md)
+[Next mission](../03-science-engine/README.md)

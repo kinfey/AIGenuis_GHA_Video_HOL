@@ -1,7 +1,4 @@
-"""Build 26-page localized slide sources and self-contained HTML presentations.
-
-PowerPoint export is intentionally not attempted without the user's route choice.
-"""
+"""Build localized teaching slides with a technical deep-dive appendix."""
 import html
 import json
 from pathlib import Path
@@ -93,14 +90,40 @@ DECKS = {
   ("任务完成／把工作室带走。","交付影片、字幕、已审分镜和来源。|用三语教材和网站重制流程。|人的判断让生成素材成为负责任的故事。","每队说明仍需真人审核的风险；课后延伸不属于一小时必做。"),
  ]
 }
-SCREENSHOTS = {9: 1, 12: 2, 16: 3, 22: 4, 25: 5}
+TECHNICAL = {
+ "en": [
+  ("Architecture / from brief to encoded file.","Copilot SDK returns a draft; a human approves the scientific story.|Hyperframes renders Canvas frames; EdgeTTS synthesizes narration separately.|FFmpeg joins frames, voice and original music; verification inspects the actual MP4.","Trace engine/director.mjs → engine/render.py → engine/player.js. The model does not directly generate video pixels."),
+  ("SDK contract / fail before rendering.","Require six scenes, each with title, narration, caption and duration=5.|Model discovery and JSON validation fail explicitly; no silent model fallback.|Record the requested model and draft provenance, then review the story.","Explain listModels, createSession, sendAndWait and disconnect. Draft-session tools are disabled; JSON structure is not a science guarantee."),
+  ("Deterministic timing / 720 frames.","30 seconds × 24 fps = 720 frames; each five-second shot contains 120 frames.|The hf-seek event determines Canvas state from timeline time, not wall-clock timers.|A repeatable timeline lets reviewers seek, compare and rerender exact frames.","The chart shows the specified six equal shot durations, not fabricated measured performance. Inspect player.js and the paused GSAP timeline."),
+  ("Audio graph / align without cutting words.","EdgeTTS generates one clip per scene in the selected language at +15%.|Reject required atempo speed above 1.4; shorten copy, then pad each clip to five seconds.|Mix the project's original score with narration, and encode AAC.","Explain voice selection, duration inspection, atempo and apad. Network speech failure is an explicit error, not silent audio."),
+  ("Delivery proof / inspect the real artifact.","ffprobe checks 30 seconds, 540×960, 24 fps, H.264 and AAC.|Compare the six SRT/VTT cues, narration and burned-in captions in every language.|Store storyboard/video SHA-256 hashes; human playback still checks scientific accuracy.","Use the real science inspection screenshot and docs/evidence/verification.json. Hash equality proves provenance, not artistic or scientific quality."),
+ ],
+ "zh-CN": [
+  ("技术架构／从需求到实际视频。","Copilot SDK 返回草稿，由人审核科学内容。|Hyperframes 渲染 Canvas 画格；EdgeTTS 独立生成旁白。|FFmpeg 合并画格、配音与原创音乐；验证实际 MP4。","追踪 director.mjs → render.py → player.js。模型没有直接生成视频像素。"),
+  ("SDK 契约／渲染之前明确失败。","必须六镜，每镜包含 title、narration、caption、duration=5。|模型发现与 JSON 检查明确失败，不静默替换模型。|记录请求模型与草稿来源，再由人审稿。","解释 listModels、createSession、sendAndWait、disconnect。草稿阶段关闭工具；结构正确不等于科学正确。"),
+  ("确定性时间轴／720 帧。","30 秒 × 24 fps = 720 帧；每个五秒镜头有 120 帧。|hf-seek 根据时间轴时间决定 Canvas 状态，不使用真实时钟。|可重复时间轴允许定位、比较、重制同一帧。","图表展示规定的六段等长镜头，不是虚构的性能测量。查看 player.js 与暂停的 GSAP 时间轴。"),
+  ("音频流程／对齐而不切断词句。","EdgeTTS 按所选语言、+15% 语速逐镜生成语音。|需要 atempo 超过 1.4 就报错并缩短文本；每段补齐五秒。|将项目原创配乐与旁白混合，最后编码 AAC。","解释 voice、时长检测、atempo、apad。网络合成失败必须显式报错，不能用静音伪装成功。"),
+  ("交付证据／检查真实文件。","ffprobe 检查 30 秒、540×960、24 fps、H.264 和 AAC。|逐语检查六段 SRT/VTT、旁白与烧录字幕是否一致。|保存分镜和视频 SHA-256；人仍要检查科学内容。","展示科学版真实检查截图与 verification.json。哈希只能确认来源，不保证科学或艺术质量。"),
+ ],
+ "zh-TW": [
+  ("技術架構／從需求到實際影片。","Copilot SDK 回傳草稿，由人審核科學內容。|Hyperframes 渲染 Canvas 畫格；EdgeTTS 獨立生成旁白。|FFmpeg 合併畫格、配音與原創音樂；驗證實際 MP4。","追蹤 director.mjs → render.py → player.js。模型沒有直接生成影片像素。"),
+  ("SDK 契約／渲染之前明確失敗。","必須六鏡，每鏡包含 title、narration、caption、duration=5。|模型探索與 JSON 檢查明確失敗，不默默替換模型。|記錄請求模型與草稿來源，再由人審稿。","解釋 listModels、createSession、sendAndWait、disconnect。草稿階段關閉工具；結構正確不等於科學正確。"),
+  ("確定性時間軸／720 幀。","30 秒 × 24 fps = 720 幀；每個五秒鏡頭有 120 幀。|hf-seek 根據時間軸時間決定 Canvas 狀態，不使用真實時鐘。|可重複時間軸允許定位、比較、重製同一幀。","圖表展示規定的六段等長鏡頭，不是虛構效能量測。查看 player.js 與暫停的 GSAP 時間軸。"),
+  ("音訊流程／對齊而不切斷詞句。","EdgeTTS 按所選語言、+15% 語速逐鏡生成語音。|需要 atempo 超過 1.4 就報錯並縮短文字；每段補齊五秒。|將專案原創配樂與旁白混合，最後編碼 AAC。","解釋 voice、時長檢查、atempo、apad。網路合成失敗必須明確報錯，不能用靜音偽裝成功。"),
+  ("交付證據／檢查真實檔案。","ffprobe 檢查 30 秒、540×960、24 fps、H.264 和 AAC。|逐語檢查六段 SRT/VTT、旁白與燒錄字幕是否一致。|保存分鏡和影片 SHA-256；人仍要檢查科學內容。","展示科學版真實檢查截圖與 verification.json。雜湊只能確認來源，不保證科學或藝術品質。"),
+ ],
+}
+for language in DECKS:
+    DECKS[language] = DECKS[language][:-1] + TECHNICAL[language] + DECKS[language][-1:]
+SCREENSHOTS = {9: 1, 12: 2, 16: 3, 22: 4, 25: 5, 30: 3}
 
 
 def main():
     out = ROOT / "docs/slides"
     out.mkdir(parents=True, exist_ok=True)
     for lang, rows in DECKS.items():
-        assert len(rows) == 26
+        count = len(rows)
+        assert count == 31
         pages, source = [], []
         for i, (title, raw, notes) in enumerate(rows, 1):
             bullets = raw.split("|")
@@ -110,14 +133,14 @@ def main():
             if i in SCREENSHOTS:
                 image = f'<img src="../assets/screenshots/lab-{SCREENSHOTS[i]:02}.{lang}.png" alt="Real workshop output inspection screenshot">'
             pages.append(f"""<section class="slide {'visual' if image else ''}" id="slide-{i}">
-<div class="top">MOONSHOT / GITHUB COPILOT APP <span>{lang.upper()} / {i:02}—26</span></div>
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>{lang.upper()} / {i:02}—{count}</span></div>
 <div class="content"><div><div class="kicker">MISSION BRIEFING / {i:02}</div><h1>{html.escape(title)}</h1>
 <ul>{''.join('<li>'+html.escape(b)+'</li>' for b in bullets)}</ul></div>{image}</div>
 <details><summary>Presenter notes / 講師備註 / 讲师备注</summary>{html.escape(notes)}</details>
 <div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>{i:02}</span></div></section>""")
         (out / f"moonshot.{lang}.md").write_text("\n---\n\n".join(source))
         (out / f"moonshot.{lang}.html").write_text(f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>MOONSHOT / {lang} / 26 slides</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MOONSHOT / {lang} / {count} slides</title>
 <link rel="stylesheet" href="../assets/fonts.css"><style>
 *{{box-sizing:border-box}}html{{scroll-snap-type:y mandatory;background:#050910;color:#f2f1e9}}
 body{{margin:0;font-family:LabSans,Arial,sans-serif}}.slide{{min-height:100vh;padding:4vh 6vw;scroll-snap-align:start;display:flex;flex-direction:column;border-bottom:1px solid #293847}}
@@ -130,32 +153,50 @@ img{{width:100%;border:1px solid #344450}}details{{font-size:12px;color:#91acbd;
 @media print{{html{{scroll-snap-type:none}}.slide{{height:190mm;min-height:190mm;page-break-after:always}}.controls,details{{display:none}}@page{{size:A4 landscape;margin:5mm}}}}
 </style></head><body>{''.join(pages)}<nav class="controls" aria-label="Slide controls">
 <a class="home" href="../{lang}/index.html">HOME</a><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav>
-<script>let n=1;function go(d){{n=Math.min(26,Math.max(1,n+d));document.getElementById('slide-'+n).scrollIntoView();}}
+<script>let n=1;function go(d){{n=Math.min({count},Math.max(1,n+d));document.getElementById('slide-'+n).scrollIntoView();}}
 document.querySelector('#prev').onclick=()=>go(-1);document.querySelector('#next').onclick=()=>go(1);
 document.addEventListener('keydown',e=>{{if(['ArrowRight','PageDown'].includes(e.key)){{e.preventDefault();go(1);}}if(['ArrowLeft','PageUp'].includes(e.key)){{e.preventDefault();go(-1);}}}});
 const observer=new IntersectionObserver(entries=>{{for(const e of entries)if(e.isIntersecting)n=Number(e.target.id.split('-')[1]);}},{{threshold:.6}});
 document.querySelectorAll('.slide').forEach(s=>observer.observe(s));</script></body></html>""")
     (out / "README.md").write_text("""# MOONSHOT teaching decks / 三語教學簡報
 
-Each language contains **26 fully written slides and presenter notes**, not just an outline.
-每種語言均有 26 頁完整內容與講師備註。每种语言均有 26 页完整内容与讲师备注。
+Each language contains **31 fully written slides and presenter notes**, including a technical appendix.
+每種語言均有 31 頁完整內容與技術附錄。每种语言均有 31 页完整内容与技术附录。
 
 | Language | Browser presentation | Editable source |
 |---|---|---|
-| 繁體中文 | [26 slides](moonshot.zh-TW.html) | [Markdown](moonshot.zh-TW.md) |
-| 简体中文 | [26 slides](moonshot.zh-CN.html) | [Markdown](moonshot.zh-CN.md) |
-| English | [26 slides](moonshot.en.html) | [Markdown](moonshot.en.md) |
+| English (default) | [31 slides](moonshot.en.html) | [Markdown](moonshot.en.md) |
+| 简体中文 | [31 slides](moonshot.zh-CN.html) | [Markdown](moonshot.zh-CN.md) |
+| 繁體中文 | [31 slides](moonshot.zh-TW.html) | [Markdown](moonshot.zh-TW.md) |
 
 Use the arrow keys or on-screen controls. The HTML decks can be printed from a browser.
-**PowerPoint `.pptx` export is pending**: Microsoft sign-in was not completed and
-an explicit choice of the local export route has not yet been received.
-No `.pptx` is claimed to exist. The available local exporter is `python-pptx`;
-using it needs confirmation of that route, not Microsoft credentials.
+**AI Genius PowerPoints have been created locally**, with 31 slides, editable technical diagrams,
+native duration charts, six real experiment screenshots and native fade transitions,
+speaker notes, the requested Kinfey Lo / Solution Engineer cover and the supplied photo.
+The original template, masters, themes and classification metadata are preserved.
+Content pages use the template's original **DARK MODE** text/image layouts and AI Genius artwork,
+not a separate plain-white design. Both Chinese PPTX decks explicitly use **Microsoft YaHei**
+for slide text, chart labels and presenter notes. The local Mac preview substitutes an existing
+CJK font when YaHei is unavailable; no system font software has been installed.
+**Public PPTX downloads are pending template publication permission**: the supplied
+template has an active sensitivity label whose classification could not be identified.
+Neither the private template nor the speaker photo is committed to this repository.
 
-PowerPoint 匯出尚待 Microsoft 登入，或確認改用本機 python-pptx。
-PowerPoint 导出仍待 Microsoft 登录，或确认改用本机 python-pptx。
+AI Genius 三語 PPTX 已於本機完成，包含主講人資訊與提供的照片；公開下載待確認模板標籤與發佈權限。
+AI Genius 三语 PPTX 已在本机完成，包含主讲人信息与提供的照片；公开下载待确认模板标签与发布权限。
+
+## Local rebuild
+
+Use an authorized local template and speaker photo. No Microsoft sign-in or upload is required.
+
+```bash
+.venv/bin/python tools/export_pptx.py --template /path/to/AIGenius-ShipWithAI.pptx \\
+  --portrait /path/to/speaker.jpg --output /path/to/private-output
+```
+
+Only publish the generated decks after confirming the template's publication permissions.
 """)
-    print("Built 3 × 26-slide source/HTML presentations. No PowerPoint mutation performed.")
+    print("Built 3 × 31-slide source/HTML presentations.")
 
 
 if __name__ == "__main__":

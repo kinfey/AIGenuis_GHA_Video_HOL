@@ -1,6 +1,6 @@
 # 01 · 任务控制室：准备工作
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [返回总览](../../README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [返回总览](../../README.zh-CN.md)
 
 **10 分钟 · 制片／环境管理**
 

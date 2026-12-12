@@ -68,7 +68,7 @@ try {
   if (await page.locator("[data-complete]").getAttribute("aria-pressed") !== "true")
     throw new Error("Completion progress did not persist");
   await page.goto("http://127.0.0.1:8765/slides/moonshot.en.html");
-  if (await page.locator(".slide").count() !== 26) throw new Error("Slide count is not 26");
+  if (await page.locator(".slide").count() !== 31) throw new Error("Slide count is not 31");
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(200);
   if (await page.evaluate(() => scrollY) < 100) throw new Error("Slide keyboard navigation failed");

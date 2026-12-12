@@ -3,9 +3,9 @@
   "minutes": 17,
   "project": "science",
   "languages": [
-    "zh-TW",
+    "en",
     "zh-CN",
-    "en"
+    "zh-TW"
   ],
   "mediaDirectory": "../../docs/media/",
   "evidence": "../../docs/evidence/production.json",

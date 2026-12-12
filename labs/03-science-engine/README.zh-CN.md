@@ -1,6 +1,6 @@
 # 03 · 让科学上船：三语视频引擎
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [返回总览](../../README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [返回总览](../../README.zh-CN.md)
 
 **17 分钟 · 科学编辑／工程师／配音**
 

@@ -99,11 +99,19 @@ def verify(static=False):
             local = (path.parent / unquote(parts.path)).resolve()
             check(local.is_relative_to(DOCS.resolve()) and local.exists(),
                   f"Local link resolves: {path.relative_to(DOCS)} → {url}")
-    for lang, filename in (("zh-TW","README.md"),("zh-CN","README.zh-CN.md"),("en","README.en.md")):
+    for lang, filename in (("en","README.md"),("zh-CN","README.zh-CN.md"),("zh-TW","README.zh-TW.md")):
         check((ROOT / filename).exists(), f"{lang} root README exists")
         for folder in (ROOT / "labs").iterdir():
             if folder.is_dir():
                 check((folder / filename).exists(), f"{lang} guide exists in {folder.name}")
+    check((ROOT / "README.md").read_text() == (ROOT / "README.en.md").read_text(),
+          "GitHub README defaults to English and its alias matches")
+    check('<html lang="en">' in (DOCS / "index.html").read_text()
+          and '0;url=en/' in (DOCS / "index.html").read_text(), "Pages root defaults to English")
+    for folder in (ROOT / "labs").iterdir():
+        if folder.is_dir():
+            check((folder / "README.md").read_text() == (folder / "README.en.md").read_text(),
+                  f"Default guide in {folder.name} is English")
     check(sum((10, 8, 17, 15, 10)) == 60, "Five documented timeboxes sum to sixty minutes")
     report["passed"] = not failures
     report["failures"] = failures

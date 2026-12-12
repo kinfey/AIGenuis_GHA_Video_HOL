@@ -1,12 +1,27 @@
 # MOONSHOT: Build an AI video team with GitHub Copilot App
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 > From one prompt to a reproducible, explainable multimedia application.
 
 You are the producer of Moonshot Studio. Work with Copilot as director, science editor, motion designer, voice producer, and quality engineer. You do not need to understand every line of code: you do need to define and inspect a real deliverable.
 
 **[GitHub Pages](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/en/)** · **[GitHub](https://github.com/kinfey/AIGenuis_GHA_Video_HOL)** · **[Slides](docs/slides/README.md)** · **[Evidence](docs/evidence/production.json)**
+
+## AI Genius PowerPoint / 三語簡報 / 三语课件
+
+Each browser presentation contains 31 slides. AI Genius `.pptx` decks have been created
+locally, but public downloads await confirmation of the supplied template's sensitivity
+label and publication permissions. No label or protection has been removed.
+
+每種語言 31 頁；AI Genius PPTX 已在本機製作，公開下載待確認模板標籤與發佈權限。
+每种语言 31 页；AI Genius PPTX 已在本机制作，公开下载待确认模板标签与发布权限。
+
+| Language | Download PowerPoint | Browser presentation |
+|---|---|---|
+| English | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.en.html) |
+| 简体中文 | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-CN.html) |
+| 繁體中文 | Awaiting template publication permission | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-TW.html) |
 
 ## Before class and the one-hour boundary
 
@@ -19,11 +34,11 @@ The five stations total **60 minutes (10 + 8 + 17 + 15 + 10)**. Station 1 includ
 
 | # | Lab | min | Role |
 |---|---|---:|---|
-| 01 | [Mission control: get ready](labs/01-mission-control/README.en.md) | 10 | Producer / environment |
-| 02 | [First launch: one prompt](labs/02-first-launch/README.en.md) | 8 | Director / model collaboration |
-| 03 | [Science aboard: the video engine](labs/03-science-engine/README.en.md) | 17 | Science editor / engineer / voice |
-| 04 | [A cinematic mission: learning from NASA](labs/04-cinematic-mission/README.en.md) | 15 | Art director / score / editing |
-| 05 | [2046: life beyond Earth](labs/05-space-life-2046/README.en.md) | 10 | Writer / final acceptance |
+| 01 | [Mission control: get ready](labs/01-mission-control/README.md) | 10 | Producer / environment |
+| 02 | [First launch: one prompt](labs/02-first-launch/README.md) | 8 | Director / model collaboration |
+| 03 | [Science aboard: the video engine](labs/03-science-engine/README.md) | 17 | Science editor / engineer / voice |
+| 04 | [A cinematic mission: learning from NASA](labs/04-cinematic-mission/README.md) | 15 | Art director / score / editing |
+| 05 | [2046: life beyond Earth](labs/05-space-life-2046/README.md) | 10 | Writer / final acceptance |
 
 ## Deliverables and capability boundaries
 
@@ -38,12 +53,12 @@ The five stations total **60 minutes (10 + 8 + 17 + 15 + 10)**. Station 1 includ
 
 [Open the completed example without local tools](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/en/#screening)
 
-| Cut | zh-CN | zh-TW | English |
+| Cut | English | zh-CN | zh-TW |
 |---|---|---|---|
-| baseline | [MP4](docs/media/baseline.zh-TW.mp4) | [MP4](docs/media/baseline.zh-CN.mp4) | [MP4](docs/media/baseline.en.mp4) |
-| science | [MP4](docs/media/science.zh-TW.mp4) | [MP4](docs/media/science.zh-CN.mp4) | [MP4](docs/media/science.en.mp4) |
-| cinematic | [MP4](docs/media/cinematic.zh-TW.mp4) | [MP4](docs/media/cinematic.zh-CN.mp4) | [MP4](docs/media/cinematic.en.mp4) |
-| future | [MP4](docs/media/future.zh-TW.mp4) | [MP4](docs/media/future.zh-CN.mp4) | [MP4](docs/media/future.en.mp4) |
+| baseline | [MP4](docs/media/baseline.en.mp4) | [MP4](docs/media/baseline.zh-CN.mp4) | [MP4](docs/media/baseline.zh-TW.mp4) |
+| science | [MP4](docs/media/science.en.mp4) | [MP4](docs/media/science.zh-CN.mp4) | [MP4](docs/media/science.zh-TW.mp4) |
+| cinematic | [MP4](docs/media/cinematic.en.mp4) | [MP4](docs/media/cinematic.zh-CN.mp4) | [MP4](docs/media/cinematic.zh-TW.mp4) |
+| future | [MP4](docs/media/future.en.mp4) | [MP4](docs/media/future.zh-CN.mp4) | [MP4](docs/media/future.zh-TW.mp4) |
 
 ## Rebuild
 

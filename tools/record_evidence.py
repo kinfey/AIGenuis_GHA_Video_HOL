@@ -45,7 +45,7 @@ production = {
         "rights": "All animation and procedural score are original. Noto font uses SIL OFL."
     },
     "speech": "Actual EdgeTTS 7.4.2 synthesis. Updating the maintained client resolved the older client's 403; no endpoint bypass or silent substitute.",
-    "presentationStatus": "Three 26-slide HTML/Markdown decks complete; PowerPoint export awaits user's Office/local route choice.",
+    "presentationStatus": "Three 31-slide HTML/Markdown decks published. Local AI Genius PPTX decks contain editable technical diagrams, duration charts, six experiment screenshots and native fade transitions; public downloads await template publication permission.",
     "screenshots": "Real browser screenshots of rendered workshop output/inspection pages, not fabricated Copilot App UI.",
     "sources": [
         "https://docs.github.com/en/copilot/get-started/quickstart-copilot-app",

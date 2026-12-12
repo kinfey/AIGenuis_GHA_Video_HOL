@@ -3,9 +3,9 @@
   "minutes": 10,
   "project": null,
   "languages": [
-    "zh-TW",
+    "en",
     "zh-CN",
-    "en"
+    "zh-TW"
   ],
   "mediaDirectory": "../../docs/media/",
   "evidence": "../../docs/evidence/production.json",

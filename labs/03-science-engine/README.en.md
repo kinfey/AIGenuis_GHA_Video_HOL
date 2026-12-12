@@ -1,6 +1,6 @@
 # 03 · Science aboard: the video engine
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [Back to overview](../../README.en.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
 
 **17 minutes · Science editor / engineer / voice**
 
@@ -55,4 +55,4 @@ EdgeTTS 403: confirm the verified 7.4.2 dependency and connectivity; do not bypa
 
 ---
 
-[Next mission](../04-cinematic-mission/README.en.md)
+[Next mission](../04-cinematic-mission/README.md)

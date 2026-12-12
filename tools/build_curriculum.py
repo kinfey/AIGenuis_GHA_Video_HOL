@@ -8,7 +8,7 @@ PAGES = "https://kinfey.github.io/AIGenuis_GHA_Video_HOL/"
 FOLDERS = ["01-mission-control", "02-first-launch", "03-science-engine", "04-cinematic-mission", "05-space-life-2046"]
 MINUTES = [10, 8, 17, 15, 10]
 PROJECTS = [None, "baseline", "science", "cinematic", "future"]
-FILES = {"zh-TW": "README.md", "zh-CN": "README.zh-CN.md", "en": "README.en.md"}
+FILES = {"en": "README.md", "zh-CN": "README.zh-CN.md", "zh-TW": "README.zh-TW.md"}
 COPY = {
  "zh-TW": {
   "name": "繁體中文", "title": "MOONSHOT：用 GitHub Copilot App 組建 AI 影片製作團隊",
@@ -394,11 +394,19 @@ def language_links(prefix=""):
 def main():
     (ROOT / "content").mkdir(exist_ok=True)
     (ROOT / "content/workshop.json").write_text(json.dumps({
-        "languages": COPY, "folders": FOLDERS, "minutes": MINUTES, "projects": PROJECTS
+        "languages": {lang: COPY[lang] for lang in FILES},
+        "defaultLanguage": "en", "folders": FOLDERS, "minutes": MINUTES, "projects": PROJECTS
     }, ensure_ascii=False, indent=2) + "\n")
     for lang, c in COPY.items():
         rows = "\n".join(f"| {i+1:02} | [{c['titles'][i]}](labs/{folder}/{FILES[lang]}) | {MINUTES[i]} | {c['roles'][i]} |"
                          for i, folder in enumerate(FOLDERS))
+        presentations = "\n".join(
+            f"| {COPY[key]['name']} | "
+            + (f"[PPTX](docs/slides/moonshot.{key}.pptx?raw=true)"
+               if (ROOT / f"docs/slides/moonshot.{key}.pptx").exists()
+               else "Awaiting template publication permission")
+            + f" | [31 slides]({PAGES}slides/moonshot.{key}.html) |"
+            for key in FILES)
         readme = f"""# {c['title']}
 
 {language_links()}
@@ -408,6 +416,19 @@ def main():
 {c['intro']}
 
 **[GitHub Pages]({PAGES}{lang}/)** · **[GitHub]({REPO})** · **[Slides](docs/slides/README.md)** · **[Evidence](docs/evidence/production.json)**
+
+## AI Genius PowerPoint / 三語簡報 / 三语课件
+
+Each browser presentation contains 31 slides. AI Genius `.pptx` decks have been created
+locally, but public downloads await confirmation of the supplied template's sensitivity
+label and publication permissions. No label or protection has been removed.
+
+每種語言 31 頁；AI Genius PPTX 已在本機製作，公開下載待確認模板標籤與發佈權限。
+每种语言 31 页；AI Genius PPTX 已在本机制作，公开下载待确认模板标签与发布权限。
+
+| Language | Download PowerPoint | Browser presentation |
+|---|---|---|
+{presentations}
 
 {c['setup']}
 
@@ -421,7 +442,7 @@ def main():
 
 [{c['browse']}]({PAGES}{lang}/#screening)
 
-| Cut | zh-CN | zh-TW | English |
+| Cut | English | zh-CN | zh-TW |
 |---|---|---|---|
 """ + "\n".join(f"| {p} | " + " | ".join(f"[MP4](docs/media/{p}.{l}.mp4)" for l in FILES) + " |"
                for p in PROJECTS[1:]) + f"""
@@ -453,6 +474,8 @@ Noto subset: SIL OFL, see `engine/assets/OFL.txt`. Dependencies retain their own
 NASA and GitHub names identify referenced products/agencies; no endorsement is implied.
 """
         (ROOT / FILES[lang]).write_text(readme, encoding="utf-8")
+        if lang == "en":
+            (ROOT / "README.en.md").write_text(readme, encoding="utf-8")
         for i, folder in enumerate(FOLDERS):
             lab = c["labs"][i]
             directory = ROOT / "labs" / folder
@@ -510,6 +533,8 @@ NASA and GitHub names identify referenced products/agencies; no endorsement is i
 {following}
 """
             (directory / FILES[lang]).write_text(body, encoding="utf-8")
+            if lang == "en":
+                (directory / "README.en.md").write_text(body, encoding="utf-8")
             (directory / f"prompt.{lang}.txt").write_text(lab["prompt"] + "\n")
     for i, folder in enumerate(FOLDERS):
         project = PROJECTS[i]

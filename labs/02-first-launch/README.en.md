@@ -1,6 +1,6 @@
 # 02 · First launch: one prompt
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [Back to overview](../../README.en.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
 
 **8 minutes · Director / model collaboration**
 
@@ -54,4 +54,4 @@ Only code? Ask the agent to execute rendering and inspect with ffprobe. Model un
 
 ---
 
-[Next mission](../03-science-engine/README.en.md)
+[Next mission](../03-science-engine/README.md)

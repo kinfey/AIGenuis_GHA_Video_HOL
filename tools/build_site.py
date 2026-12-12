@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 DATA = json.loads((ROOT / "content/workshop.json").read_text())
 LANGS = DATA["languages"]
-FILES = {"zh-TW": "README.md", "zh-CN": "README.zh-CN.md", "en": "README.en.md"}
+FILES = {"en": "README.md", "zh-CN": "README.zh-CN.md", "zh-TW": "README.zh-TW.md"}
 REPO = "https://github.com/kinfey/AIGenuis_GHA_Video_HOL"
 LABELS = {
  "en": {
@@ -34,7 +34,7 @@ LABELS = {
   "reftext":"NASA's Artemis II animation is our linked discussion reference. Artemis II flies around the Moon; our landing is fictional. We do not claim a shot-by-shot or musical analysis we could not perform.",
   "refitems":[("REFERENCE","NASA / Artemis II to the Moon: Launch to Splashdown"),("OUR ART DIRECTION","Mission chapters, a cool HUD, quiet coasting, and room at arrival."),("OUR SOUND","Original procedural ambient score. No extracted soundtrack."),("OUR BOUNDARY","No NASA insignia, copied footage or implied endorsement.")],
   "refbutton":"Open NASA reference", "resources":"Take the studio with you", "restext":"Step-by-step guides, editable storyboards, teaching-slide sources and production evidence.",
-  "guides":"Five lab guides", "source":"Teaching slides / source", "evidence":"Production evidence", "view":"Open", "slidesstatus":"26 slides per language. PowerPoint export awaits a local/Office route decision.",
+  "guides":"Five lab guides", "source":"Teaching presentations", "evidence":"Production evidence", "view":"Open", "slidesstatus":"31 slides per language with a technical appendix. Local AI Genius PPTX decks include charts, diagrams, real lab screenshots and fade transitions; public downloads await template publication permission.",
   "progress":"Your mission log", "reset":"Reset local progress", "privacy":"Progress is saved only in this browser.",
   "footer":"Independent educational workshop. Not affiliated with or endorsed by NASA. Model availability and App controls may vary. All visuals are illustrations; time and geometry are simplified.",
   "complete":"Mark mission complete", "back":"Mission overview", "inspector":"Production inspection", "capture":"REAL OUTPUT / NOT COPILOT APP UI", "storyboard":"Reviewed storyboard", "metadata":"Actual delivery metadata", "doctor":"Recorded environment check",
@@ -56,7 +56,7 @@ LABELS = {
   "reftext":"NASA 的 Artemis II 任務動畫是連結參考。Artemis II 繞月而不登月，本實驗的登月是假想情節。不把未完成的逐鏡或聽覺分析當成已完成。",
   "refitems":[("參考","NASA / Artemis II to the Moon: Launch to Splashdown"),("我們的美術方向","任務章節、冷色 HUD、寧靜滑行、抵達後留白。"),("我們的聲音","原創程序合成氛圍配樂，不擷取原片音軌。"),("我們的界線","不用 NASA 標誌、不複製原片、不暗示官方背書。")],
   "refbutton":"開啟 NASA 參考片", "resources":"把整間工作室帶走", "restext":"逐步教材、可編輯分鏡、簡報講義與真實製作證據。",
-  "guides":"五站完整教材", "source":"教學簡報／原始講義", "evidence":"製作檢查證據", "view":"開啟", "slidesstatus":"每種語言 26 頁；PowerPoint 匯出等待本機／Office 方式確認。",
+  "guides":"五站完整教材", "source":"教學簡報", "evidence":"製作檢查證據", "view":"開啟", "slidesstatus":"每種語言 31 頁，含技術附錄。本機 AI Genius PPTX 含圖表、架構圖、真實實驗截圖與淡入過場；公開下載待確認模板發佈權限。",
   "progress":"你的任務紀錄", "reset":"清除本機進度", "privacy":"進度只存在此瀏覽器。",
   "footer":"獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。",
   "complete":"標記本關完成", "back":"任務總覽", "inspector":"製作檢查台", "capture":"真實產物 / 非 COPILOT APP 介面", "storyboard":"已審核分鏡", "metadata":"實際交付資料", "doctor":"已執行的環境檢查",
@@ -78,7 +78,7 @@ LABELS = {
   "reftext":"NASA 的 Artemis II 动画是链接参考。Artemis II 绕月不登月，本实验登月为虚构。不把未完成的逐镜或听觉分析说成已完成。",
   "refitems":[("参考","NASA / Artemis II to the Moon: Launch to Splashdown"),("我们的美术方向","任务章节、冷色 HUD、安静滑行、抵达后留白。"),("我们的声音","原创程序合成氛围配乐，不提取原片音轨。"),("我们的边界","不用 NASA 标志、不复制原片、不暗示官方背书。")],
   "refbutton":"打开 NASA 参考片", "resources":"把整间工作室带走", "restext":"逐步教材、可编辑分镜、课件讲义与真实制作证据。",
-  "guides":"五站完整教材", "source":"教学课件／原始讲义", "evidence":"制作检查证据", "view":"打开", "slidesstatus":"每种语言 26 页；PowerPoint 导出等待本机／Office 方式确认。",
+  "guides":"五站完整教材", "source":"教学课件", "evidence":"制作检查证据", "view":"打开", "slidesstatus":"每种语言 31 页，含技术附录。本机 AI Genius PPTX 含图表、架构图、真实实验截图与淡入过场；公开下载待确认模板发布权限。",
   "progress":"你的任务记录", "reset":"清除本机进度", "privacy":"进度只存在此浏览器。",
   "footer":"独立教育工作坊，与 NASA 无隶属或背书关系。模型供应和 App 界面因账号与版本而异。画面为插画示意，时间与几何经过简化。",
   "complete":"标记本关完成", "back":"任务总览", "inspector":"制作检查台", "capture":"真实产物 / 非 COPILOT APP 界面", "storyboard":"已审核分镜", "metadata":"实际交付数据", "doctor":"已执行的环境检查",
@@ -94,7 +94,7 @@ def esc(text):
 def language_nav(lang, page):
     return '<div class="language" aria-label="Language">' + "".join(
         f'<a href="../{key}/{page}" lang="{key}" {"""aria-current="page" """ if key == lang else ""}>{name}</a>'
-        for key, name in (("zh-TW","繁"),("zh-CN","简"),("en","EN"))) + "</div>"
+        for key, name in (("en","EN"),("zh-CN","简"),("zh-TW","繁"))) + "</div>"
 
 
 def shell(lang, title, body, page="index.html"):
@@ -145,6 +145,10 @@ def homepage(lang):
                       for key, value in LANGS.items())
     stats = "".join(f'<div class="stat"><strong>{value}</strong><span>{esc(label)}</span></div>'
                     for value, label in zip(("60","05","03","30"),l["stats"]))
+    pptx_links = "".join(
+        f'<a class="pptx-link" href="../slides/moonshot.{key}.pptx" download="moonshot.{key}.pptx">'
+        f'<span>{LANGS[key]["name"]}</span><span>PPTX ↓</span></a>' for key in FILES
+        if (DOCS / f"slides/moonshot.{key}.pptx").exists())
     return shell(lang, c["title"], f"""<main id="main"><div class="wrap">
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span>{l['eyebrow']}</div>
 <h1 class="display">MOONSHOT.</h1><h2>{l['hero']}</h2><p>{l['description']}</p>
@@ -164,7 +168,8 @@ def homepage(lang):
 <a class="button" href="https://www.youtube.com/watch?v=Ke6XX8FHOHM" target="_blank" rel="noopener noreferrer">{l['refbutton']} ↗</a></div><dl>{ref}</dl></div></section>
 <section class="block" id="resources"><div class="section-head"><div><span class="section-index">05 / MISSION ASSETS</span><h2>{l['resources']}</h2></div><p>{l['restext']}</p></div>
 <div class="download-grid"><article class="download-card"><h3>{l['guides']}</h3><a href="lab-01.html">{l['view']} ↗</a> · <a href="{REPO}/blob/main/{FILES[lang]}">README ↗</a></article>
-<article class="download-card"><h3>{l['source']}</h3><a href="../slides/moonshot.{lang}.html">26 SLIDES ↗</a> · <a href="../slides/moonshot.{lang}.md">MARKDOWN ↓</a><p style="font-size:11px;color:var(--muted)">{l['slidesstatus']}</p></article>
+<article class="download-card"><h3>{l['source']}</h3><div class="pptx-downloads">{pptx_links}</div>
+<a href="../slides/moonshot.{lang}.html">31 SLIDES ↗</a> · <a href="../slides/moonshot.{lang}.md">MARKDOWN ↓</a><p style="font-size:11px;color:var(--muted)">{l['slidesstatus']}</p></article>
 <article class="download-card"><h3>{l['evidence']}</h3><a href="studio-03.html">{l['view']} ↗</a> · <a href="../evidence/production.json">JSON ↓</a></article></div></section>
 </div></main>""")
 
@@ -227,7 +232,7 @@ def main():
         for index in range(5):
             (folder / f"lab-{index+1:02}.html").write_text(localized_lesson(lang,index))
             (folder / f"studio-{index+1:02}.html").write_text(studio(lang,index))
-    (DOCS / "index.html").write_text("""<!doctype html><html lang="zh-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=zh-TW/"><title>MOONSHOT / Language</title><body style="background:#070b10;color:#fff;font:20px sans-serif;padding:50px"><h1>MOONSHOT.</h1><a style="color:#9edfd0" href="zh-TW/">繁體中文</a> · <a style="color:#9edfd0" href="zh-CN/">简体中文</a> · <a style="color:#9edfd0" href="en/">English</a></body></html>""")
+    (DOCS / "index.html").write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=en/"><title>MOONSHOT / Video production workshop</title><body style="background:#070b10;color:#fff;font:20px sans-serif;padding:30px"><h1>MOONSHOT.</h1><p>Opening the English workshop…</p><a style="color:#9edfd0" href="en/">English</a> · <a style="color:#9edfd0" href="zh-CN/">简体中文</a> · <a style="color:#9edfd0" href="zh-TW/">繁體中文</a></body></html>""")
     (DOCS / ".nojekyll").touch()
     print("Built three homepages, fifteen lab guides and fifteen inspection pages.")
 
