@@ -57,6 +57,17 @@ def fit_image(slide, path, x, y, w, h, placeholder=None):
                                  width=Inches(width), height=Inches(height))
 
 
+def add_template_mark(slide, source):
+    width = Inches(2.1)
+    height = round(width * source.height / source.width)
+    mark = slide.shapes.add_picture(io.BytesIO(source.image.blob), Inches(10.55),
+                                    Inches(.67), width=width, height=height)
+    mark.name = "AI Genius template mark"
+    mark.crop_left, mark.crop_top = source.crop_left, source.crop_top
+    mark.crop_right, mark.crop_bottom = source.crop_right, source.crop_bottom
+    return mark
+
+
 def diagram(slide, labels):
     step = 12 / len(labels)
     for i, label in enumerate(labels):
@@ -234,8 +245,7 @@ def export(template, out, portrait):
                 p = heading.text_frame.paragraphs[0]
                 p.font.name, p.font.size, p.font.bold = "Segoe UI Semibold", Pt(30), True
                 p.font.color.rgb = RGBColor.from_string(PURPLE)
-                slide.shapes.add_picture(io.BytesIO(brand.image.blob), Inches(10.55),
-                                         Inches(.67), width=Inches(2.1), height=Inches(.52))
+                add_template_mark(slide, brand)
                 text(slide, "AI GENIUS  /  MOONSHOT", .64, 1.52, 10, .32, 12, PURPLE)
                 lines = "\n".join("• " + item for item in bullets.split("|"))
                 if has_diagram or has_chart:
@@ -322,10 +332,18 @@ def export(template, out, portrait):
                 raise ValueError(f"Expected two editable native charts: {target.name}")
             if any(not slide._element.xpath("./p:transition/p:fade") for slide in prs.slides):
                 raise ValueError(f"Native fade transition missing: {target.name}")
+            for slide in list(prs.slides)[1:]:
+                mark = next(shape for shape in slide.shapes if shape.name == "AI Genius template mark")
+                if abs(mark.width / mark.height - brand.width / brand.height) > .00001:
+                    raise ValueError(f"Template logo aspect ratio changed: {target.name}")
+                if (mark.crop_left, mark.crop_top, mark.crop_right, mark.crop_bottom) != (
+                        brand.crop_left, brand.crop_top, brand.crop_right, brand.crop_bottom):
+                    raise ValueError(f"Template logo crop changed: {target.name}")
         records.append({"language": lang, "file": target.name, "slides": len(prs.slides),
                         "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                         "templateThemesPreserved": True, "classificationMetadataPreserved": bool(labels),
                         "contentMaster": "Original AI Genius DARK MODE",
+                        "templateMarkAspectAndCropPreserved": True,
                         "chineseFont": "Microsoft YaHei" if lang != "en" else None,
                         "nativeCharts": len(charts), "editableDiagrams": 5,
                         "experimentScreenshots": len(SCREENSHOTS),
