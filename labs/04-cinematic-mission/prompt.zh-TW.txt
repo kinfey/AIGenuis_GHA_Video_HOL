@@ -1,0 +1,1 @@
+參考 NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM 的任務動畫方向，使用 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 重新製作三語 9:16 假想登月影片。先確認能否實際觀看並聆聽；不能就明說，不要編造分析。將可觀察的章節、節奏、鏡頭、留白轉成獨立的 style brief，別逐鏡複製。使用本專案原創配樂，不能擷取或複製原片音樂。Artemis II 是繞月，不是登月。輸出三語影片及音樂來源。

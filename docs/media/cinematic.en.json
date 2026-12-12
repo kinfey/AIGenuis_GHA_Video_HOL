@@ -1,0 +1,25 @@
+{
+  "project": "cinematic",
+  "language": "en",
+  "duration": 30,
+  "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+  "voice": "EdgeTTS 7.4.2 / en-US-AriaNeural",
+  "music": "Original procedural score by this workshop",
+  "visuals": "Original deterministic illustrated animation; not native model video",
+  "planSha256": "196fca93769585deaa79e4872e7df1639a3e8b0d0d911640cc87042b93733d5a",
+  "videoSha256": "4b9d5bc01bd024701cd10664c069c2f1c07e73fbdace044b5e0878ae35a2071d",
+  "streams": [
+    {
+      "codec": "h264",
+      "type": "video",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "codec": "aac",
+      "type": "audio",
+      "width": null,
+      "height": null
+    }
+  ]
+}

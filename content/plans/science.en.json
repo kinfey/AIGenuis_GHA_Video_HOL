@@ -1,0 +1,42 @@
+{
+  "project": "science",
+  "lang": "en",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "THRUST, NOT MAGIC",
+      "narration": "Exhaust moves backward. The rocket gains forward momentum.",
+      "caption": "PROPULSION / CONSERVATION OF MOMENTUM"
+    },
+    {
+      "duration": 5,
+      "title": "ORBIT IS FALLING",
+      "narration": "With enough sideways speed, we keep falling around Earth.",
+      "caption": "ORBIT REQUIRES SIDEWAYS VELOCITY"
+    },
+    {
+      "duration": 5,
+      "title": "LET GRAVITY GUIDE US",
+      "narration": "After a burn, a spacecraft can coast for long stretches.",
+      "caption": "LUNAR TRANSFER / NOT A CONTINUOUS FULL-POWER BURN"
+    },
+    {
+      "duration": 5,
+      "title": "384,400 KILOMETRES",
+      "narration": "The Moon averages about three hundred eighty-four thousand kilometres away.",
+      "caption": "AVERAGE 384,400 km / DAYS COMPRESSED TO SECONDS"
+    },
+    {
+      "duration": 5,
+      "title": "A QUIET DESCENT",
+      "narration": "Vacuum carries no sound. Engines still slow a landing.",
+      "caption": "VOICEOVER IS CABIN AUDIO / ALMOST NO LUNAR ATMOSPHERE"
+    },
+    {
+      "duration": 5,
+      "title": "ONE-SIXTH THE WEIGHT",
+      "narration": "Lunar surface gravity is about one-sixth of Earth's.",
+      "caption": "SAME MASS / LESS WEIGHT / FICTIONAL LANDING"
+    }
+  ]
+}

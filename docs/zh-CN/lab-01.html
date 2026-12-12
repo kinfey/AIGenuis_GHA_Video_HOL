@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。">
+<meta name="theme-color" content="#070b10"><title>任务控制室：准备工作 · MOONSHOT</title>
+<link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+</head><body><a class="skip" href="#main">跳到主要内容</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html" aria-label="Moonshot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#e9eee5"/>
+<ellipse cx="20" cy="20" rx="23" ry="7" transform="rotate(-35 20 20)" fill="none" stroke="#e8815c"/>
+<circle cx="20" cy="20" r="3" fill="#9edfd0"/></svg>MOONSHOT<span style="color:#6b7f91">/ LAB</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任务</a><a href="index.html#screening">作品放映室</a>
+<a href="index.html#resources">课程资源</a><div class="language" aria-label="Language"><a href="../zh-TW/lab-01.html" lang="zh-TW" >繁</a><a href="../zh-CN/lab-01.html" lang="zh-CN" aria-current="page" >简</a><a href="../en/lab-01.html" lang="en" >EN</a></div></nav></div></header>
+<main id="main" class="wrap lesson-grid">
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任务总览 ↗</a><a href="lab-01.html" aria-current=page>01 / 任务控制室：准备工作</a><a href="lab-02.html" >02 / 第一次发射：一个 Prompt</a><a href="lab-03.html" >03 / 让科学上船：三语视频引擎</a><a href="lab-04.html" >04 / 电影感任务：借鉴 NASA</a><a href="lab-05.html" >05 / 2046：太空生活脑洞</a></aside>
+<article class="prose"><h1>01 · 任务控制室：准备工作</h1>
+<p><a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../en/lab-01.html">English</a> · <a href="../zh-CN/index.html">返回总览</a></p>
+<p><strong>10 分钟 · 制片／环境管理</strong></p>
+<h2>任务目标</h2>
+<p>建立可用的视频工作区，理解 App、模型和本机工具的分工，完成环境检查。</p>
+<h2>逐步操作</h2>
+<ol>
+<li><strong>0–2 分钟｜登录。</strong> 从 <a href="https://github.com/features/ai/github-app">官方下载页</a> 安装 GitHub Copilot App，选择 <strong>Sign in to GitHub</strong> 完成浏览器授权，不把 Token 粘贴到对话。已安装则直接继续。</li>
+<li><strong>2–4 分钟｜连接仓库。</strong> 在侧栏新增会话，通过 <strong>Add GitHub repository</strong> 获取本仓库，或用 <strong>Open local folder</strong> 打开解压的文件夹。必须从仓库根目录开始，不能仅打开本实验子目录。</li>
+<li><strong>4–7 分钟｜盘点工具。</strong> 粘贴下面 Prompt，先审查命令再批准。macOS 可用 Homebrew，Windows 可用 winget，Linux 使用系统包管理器；代理必须按真实系统提出方案，不可照搬其他系统命令。</li>
+<li><strong>7–9 分钟｜安装项目依赖。</strong> 让 App 执行以下配方。Windows 用 <code>py -3</code> 和 <code>.venv\Scripts\python.exe</code>；macOS/Linux 用 <code>.venv/bin/python</code>。无需激活 shell 虚拟环境。npm 和 PyPI 已配置 Microsoft 包代理。</li>
+<li><strong>9–10 分钟｜认识工作台。</strong> 找到聊天区、模型选择、权限确认、文件／变更及内置浏览器。通过 SDK 模型列表确认 <code>gemini-4-neon</code>。不可用就明确记录并播放预制成品，不暗中替换模型。</li>
+</ol>
+<pre><code class="language-bash">npm ci
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python engine/doctor.py
+node engine/director.mjs --list
+</code></pre>
+<p>不要自动批准整台电脑的全部操作。下载依赖会连接包服务，SDK 会发送公开分镜，EdgeTTS 会发送旁白文字；不输入私人素材、密钥或未经授权的声音。</p>
+<h2>粘贴到 Copilot App 的 Prompt</h2>
+<pre><code class="language-text">你是视频工作室的制作助理。先只读检查系统、Python、Node.js、Git、ffmpeg/ffprobe、Chrome 和 Copilot CLI，再提出最小安装方案。从项目根目录使用 .npmrc 与 requirements.txt 的 Microsoft 源建立 .venv 并安装依赖。系统安装和网络传输前说明，不显示凭证。执行 doctor 和 SDK 模型列表，报告 Gemini 4 Neon 是否真实可用，不假装通过。
+</code></pre>
+<h2>关键步骤截图</h2>
+<p><img alt="任务控制室：准备工作" src="../assets/screenshots/lab-01.zh-CN.png" /></p>
+<p>下图是本工作坊真实产物与检查页的浏览器截图，不是模拟的 Copilot App 界面。App 按钮位置随版本变化；以官方入门文档和本机界面为准。</p>
+<h2>验收清单</h2>
+<ul>
+<li>[ ] doctor 本机项目全部 true，或明确标注观摩模式。</li>
+<li>[ ] 找到模型、文件、权限确认和浏览器。</li>
+<li>[ ] 理解人定目标并验收、模型规划、工具执行。</li>
+</ul>
+<h2>遇到问题</h2>
+<p>ffmpeg 不可见：重启 App 加载 PATH。npm 404：源路径应以 <code>/npm/</code> 结尾；PyPI 用 <code>/pypi/simple</code>。SDK 登录失败：检查 App GitHub 登录和 CLI/SDK 状态。十分钟未就绪则观摩网站成品。</p>
+<hr />
+<p><a href="lab-02.html">下一个实验</a></p><button class="complete-button" data-complete="01" aria-pressed="false">标记本关完成</button>
+<p id="progress-count" aria-live="polite"></p></article></main>
+<footer class="site-footer"><div class="wrap footer-row"><p>独立教育工作坊，与 NASA 无隶属或背书关系。模型供应和 App 界面因账号与版本而异。画面为插画示意，时间与几何经过简化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
+</body></html>

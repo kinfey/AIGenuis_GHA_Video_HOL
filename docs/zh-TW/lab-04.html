@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="從一個 Prompt，到一個可重製、可解釋、可交付的多媒體應用。">
+<meta name="theme-color" content="#070b10"><title>電影感任務：借鑑 NASA · MOONSHOT</title>
+<link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+</head><body><a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html" aria-label="Moonshot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#e9eee5"/>
+<ellipse cx="20" cy="20" rx="23" ry="7" transform="rotate(-35 20 20)" fill="none" stroke="#e8815c"/>
+<circle cx="20" cy="20" r="3" fill="#9edfd0"/></svg>MOONSHOT<span style="color:#6b7f91">/ LAB</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任務</a><a href="index.html#screening">作品放映室</a>
+<a href="index.html#resources">課程資源</a><div class="language" aria-label="Language"><a href="../zh-TW/lab-04.html" lang="zh-TW" aria-current="page" >繁</a><a href="../zh-CN/lab-04.html" lang="zh-CN" >简</a><a href="../en/lab-04.html" lang="en" >EN</a></div></nav></div></header>
+<main id="main" class="wrap lesson-grid">
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任務總覽 ↗</a><a href="lab-01.html" >01 / 任務控制室：準備工作</a><a href="lab-02.html" >02 / 第一次發射：一個 Prompt</a><a href="lab-03.html" >03 / 讓科學上船：三語影片引擎</a><a href="lab-04.html" aria-current=page>04 / 電影感任務：借鑑 NASA</a><a href="lab-05.html" >05 / 2046：太空生活腦洞</a></aside>
+<article class="prose"><h1>04 · 電影感任務：借鑑 NASA</h1>
+<p><a href="../zh-TW/lab-04.html">繁體中文</a> · <a href="../zh-CN/lab-04.html">简体中文</a> · <a href="../en/lab-04.html">English</a> · <a href="../zh-TW/index.html">返回總覽</a></p>
+<p><strong>15 分鐘 · 美術指導／音樂／剪輯</strong></p>
+<h2>任務目標</h2>
+<p>做有節奏與音樂的原創登月短片，學會把參考影片拆成可操作的美術語言。</p>
+<h2>逐步操作</h2>
+<ol>
+<li><strong>0–3 分鐘｜看懂參考。</strong> 在 App 內建瀏覽器開啟 <a href="https://www.youtube.com/watch?v=Ke6XX8FHOHM">NASA 參考片</a>。其標題是 <em>Artemis II to the Moon: Launch to Splashdown (NASA Mission Animation)</em>；它呈現繞月與返航，不是登月。若無法播放，僅根據已核對標題與官方任務資料討論，不能聲稱看過鏡頭或聽過配樂。</li>
+<li><strong>3–5 分鐘｜建立風格簡報。</strong> 由學員觀看後填：時間碼、鏡頭尺度、任務章節、字幕留白、音樂強弱。只能記錄實際觀察。接著選用本工作坊的「任務章節／冷色 HUD／安靜滑行／抵達留白」作為獨立創作方向，不宣稱精確還原 NASA 原片。</li>
+<li><strong>5–8 分鐘｜明確權利與範圍。</strong> 貼下方 Prompt。保留「虛構登月」與「非 NASA 官方」標籤。配樂由 <code>engine/render.py::score</code> 以正弦波、和弦與琶音自行合成，不下載 NASA 音軌，不複製其旋律。若改用外部音樂，先記錄作品、作者、授權及來源，未授權不得發佈。</li>
+<li><strong>8–12 分鐘｜重新製作。</strong> 先讓 SDK 生成 cinematic 草稿並審稿；再執行下方三語配方。電影版在 10–15 秒降低原創配樂音量，旁白保持清晰；這是敘事配樂，不是宇宙中的聲音。檢視旁白與配樂的混音圖，不用全片最大音量。</li>
+<li><strong>12–15 分鐘｜A/B 評片。</strong> 在同一語言依序播放 science 與 cinematic。從章節、節奏、鏡頭、文字、音樂五項說出具體差異，而不是給「更有感覺」的空泛評語。保存 style brief，記錄參考片是否真的看過。</li>
+</ol>
+<pre><code class="language-bash">npm run plan -- --project cinematic --lang zh-TW
+.venv/bin/python engine/render.py --project cinematic --lang all
+</code></pre>
+<p><strong>已確認與未確認</strong>：製作本倉庫時已核對 NASA oEmbed 標題與作者及官方媒體規範；未聲稱完成原片逐鏡或聽覺分析。本倉庫沒有其影像或音訊副本。</p>
+<h2>貼到 Copilot App 的 Prompt</h2>
+<pre><code class="language-text">參考 NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM 的任務動畫方向，使用 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 重新製作三語 9:16 假想登月影片。先確認能否實際觀看並聆聽；不能就明說，不要編造分析。將可觀察的章節、節奏、鏡頭、留白轉成獨立的 style brief，別逐鏡複製。使用本專案原創配樂，不能擷取或複製原片音樂。Artemis II 是繞月，不是登月。輸出三語影片及音樂來源。
+</code></pre>
+<h2>關鍵步驟截圖</h2>
+<p><img alt="電影感任務：借鑑 NASA" src="../assets/screenshots/lab-04.zh-TW.png" /></p>
+<p>下圖是本工作坊實際產物與檢查頁的瀏覽器截圖，不是模擬的 Copilot App 介面。App 的按鈕位置會隨版本變動；以官方入門文件與本機介面為準。</p>
+<h2>驗收清單</h2>
+<ul>
+<li>[ ] 沒有 NASA 原片音軌、畫面、標誌或誤導背書。</li>
+<li>[ ] 三語電影版都有原創配樂，旁白仍清楚。</li>
+<li>[ ] style brief 區分實際觀察、已確認資料及原創設計。</li>
+</ul>
+<h2>卡關時</h2>
+<p>YouTube 不可用：只使用標題、官方任務資料與本專案獨立風格，不假裝看過。音樂蓋過旁白：降低 score 混音增益後重製；不可只提高總音量。渲染等候時用 A/B 預製片做評片。</p>
+<h2>可播放交付物</h2>
+<p><a href="../media/cinematic.zh-TW.mp4">MP4</a> · <a href="../media/cinematic.zh-TW.srt">SRT</a> · <a href="../media/cinematic.zh-TW.vtt">VTT</a> · <a href="../media/cinematic.zh-TW.json">Metadata</a> · <a href="../data/plans/cinematic.zh-TW.json">Storyboard</a></p>
+<video controls playsinline preload="none" width="270" poster="../media/cinematic.zh-TW.jpg" src="../media/cinematic.zh-TW.mp4"></video>
+
+<p><a href="../media/original-score.wav">Original score / 原創配樂 / 原创配乐</a></p>
+<hr />
+<p><a href="lab-05.html">下一個實驗</a></p><button class="complete-button" data-complete="04" aria-pressed="false">標記本關完成</button>
+<p id="progress-count" aria-live="polite"></p></article></main>
+<footer class="site-footer"><div class="wrap footer-row"><p>獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
+</body></html>

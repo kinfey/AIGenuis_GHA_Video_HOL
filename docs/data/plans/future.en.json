@@ -1,0 +1,42 @@
+{
+  "project": "future",
+  "lang": "en",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "GOOD MORNING, 2046",
+      "narration": "Imagine living on the Moon twenty years from now.",
+      "caption": "SCIENCE FICTION / NOT A TECHNOLOGY FORECAST"
+    },
+    {
+      "duration": 5,
+      "title": "COFFEE, STAY IN YOUR CUP",
+      "narration": "At an orbital station, coffee needs a sealed cup.",
+      "caption": "CUT TO ORBIT / MICROGRAVITY IS NOT NO GRAVITY"
+    },
+    {
+      "duration": 5,
+      "title": "THE LUNAR COMMUTE",
+      "narration": "Back on the Moon, you still fall, just more slowly.",
+      "caption": "LOW LUNAR GRAVITY IS NOT ORBITAL MICROGRAVITY"
+    },
+    {
+      "duration": 5,
+      "title": "WHO WASHES THE LETTUCE?",
+      "narration": "Our imagined greenhouse needs light, water, and reliable recycling.",
+      "caption": "FICTIONAL PRESSURISED GREENHOUSE / RESOURCES MATTER"
+    },
+    {
+      "duration": 5,
+      "title": "YOUR DELIVERY IS DELAYED",
+      "narration": "Even light takes over a second to travel from Earth.",
+      "caption": "ABOUT 1.3 SECONDS ONE WAY / BEFORE NETWORK DELAYS"
+    },
+    {
+      "duration": 5,
+      "title": "GOOD NIGHT, EARTH",
+      "narration": "We can imagine technology. We must also care for each other.",
+      "caption": "THE FUTURE IS A STORY WE CHOOSE TOGETHER"
+    }
+  ]
+}

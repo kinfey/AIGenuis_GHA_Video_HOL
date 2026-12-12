@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MOONSHOT / zh-TW / 26 slides</title>
+<link rel="stylesheet" href="../assets/fonts.css"><style>
+*{box-sizing:border-box}html{scroll-snap-type:y mandatory;background:#050910;color:#f2f1e9}
+body{margin:0;font-family:LabSans,Arial,sans-serif}.slide{min-height:100vh;padding:4vh 6vw;scroll-snap-align:start;display:flex;flex-direction:column;border-bottom:1px solid #293847}
+.top,.bottom{display:flex;justify-content:space-between;font:11px monospace;letter-spacing:2px;color:#99b9c9}.top{border-bottom:1px solid #293847;padding-bottom:20px}.bottom{margin-top:auto;padding-top:20px}
+.content{flex:1;display:grid;align-items:center;padding:35px 0;gap:4vw}.visual .content{grid-template-columns:1fr .85fr}h1{font-size:clamp(28px,4vw,60px);font-weight:500;line-height:1.3;letter-spacing:-1px;margin:20px 0 30px}.kicker{font:11px monospace;letter-spacing:3px;color:#f18861}
+ul{padding-left:22px;margin:0}li{font-size:clamp(16px,1.7vw,27px);line-height:1.7;margin-bottom:16px;color:#c2d2db}
+img{width:100%;border:1px solid #344450}details{font-size:12px;color:#91acbd;max-width:900px}summary{cursor:pointer}
+.controls{position:fixed;right:20px;bottom:15px;z-index:5;display:flex;gap:8px}button,a.home{background:#12202e;color:#b1e6d6;border:1px solid #3c5264;padding:9px 13px;font:12px monospace;text-decoration:none;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #b1e6d6}
+@media(max-width:700px){.visual .content{grid-template-columns:1fr}.slide{min-height:100svh;padding:25px 22px 65px}.visual img{max-height:35vh;object-fit:contain}.top,.bottom{font-size:8px}}
+@media print{html{scroll-snap-type:none}.slide{height:190mm;min-height:190mm;page-break-after:always}.controls,details{display:none}@page{size:A4 landscape;margin:5mm}}
+</style></head><body><section class="slide " id="slide-1">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 01—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 01</div><h1>MOONSHOT.</h1>
+<ul><li>用 GitHub Copilot App 組建 AI 影片製作團隊。</li><li>60 分鐘，五個動手任務。</li><li>一個故事、三種語言、真正可播放的交付物。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>先開啟放映室看成品，再介紹工具。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>01</span></div></section><section class="slide " id="slide-2">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 02—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 02</div><h1>今天交付影片，不只交付承諾。</h1>
+<ul><li>30 秒直式登月短片，包含旁白與字幕。</li><li>完成科學審稿，升級為電影感版本。</li><li>留下可重製引擎，想像 2046 太空生活。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>請學員定義何謂完成：必須能指出並播放真實檔案。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>02</span></div></section><section class="slide " id="slide-3">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 03—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 03</div><h1>什麼是 GitHub Copilot App？</h1>
+<ul><li>在倉庫或本機資料夾工作的桌面 AI 代理工作台。</li><li>描述結果，代理可讀檔、提出修改、執行獲准工具。</li><li>把脈絡、產物與反覆修改放在同一工作階段。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>展示官方入門文件；功能與介面依帳號和版本而異。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>03</span></div></section><section class="slide " id="slide-4">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 04—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 04</div><h1>不只是另一個聊天視窗。</h1>
+<ul><li>網頁聊天適合討論；本課需要持續保存的檔案與執行。</li><li>IDE 工具以寫程式為中心；App 可組織完整製作任務。</li><li>CLI／SDK 支援自動化；App 是人協作的工作台。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>不同介面互補，不宣稱某一產品取代所有編輯器。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>04</span></div></section><section class="slide " id="slide-5">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 05—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 05</div><h1>不只屬於程式設計師。</h1>
+<ul><li>教育工作者：把查證的知識變成解說影片。</li><li>設計師：調整運動、節奏與文字版式。</li><li>傳播工作者：本地化旁白並交付觀眾能看的作品。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>程式是製作手段；專業知識、判斷與驗收仍然屬於人。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>05</span></div></section><section class="slide " id="slide-6">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 06—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 06</div><h1>認識你的製作團隊。</h1>
+<ul><li>製片與導演：觀眾、目標、時限與視角。</li><li>科學編輯與編劇：可信事實與清楚故事。</li><li>動態設計、配音與品管：畫面、語言和交付證據。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>一個人能兼任多個角色，分工不等於必須開多個代理。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>06</span></div></section><section class="slide " id="slide-7">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 07—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 07</div><h1>人 → 模型 → 工具 → 證據。</h1>
+<ul><li>人定義需求、限制與驗收條件。</li><li>Gemini 起草與修改，SDK 讓互動可重複。</li><li>Hyperframes、EdgeTTS、FFmpeg 真正產出可檢查檔案。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>不要把代理自信地說完成，當作真的完成。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>07</span></div></section><section class="slide " id="slide-8">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 08—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 08</div><h1>60 分鐘飛行計畫。</h1>
+<ul><li>00–10 準備；10–18 第一個 Prompt；18–35 科學引擎。</li><li>35–50 參考與原創配樂；50–60 太空生活。</li><li>安裝或服務等待超時時，切換預製成品觀摩。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>首次下載和帳號審批不能保證十分鐘完成；記錄哪些有現場重製。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>08</span></div></section><section class="slide visual" id="slide-9">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 09—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 09</div><h1>任務 01／準備工作室。</h1>
+<ul><li>安裝並登入 Copilot App，開啟倉庫根目錄。</li><li>確認 Python 3.11+、Node 22.19+、ffmpeg、Chrome、CLI。</li><li>安裝鎖定依賴，列出 SDK 真正可用的模型。</li></ul></div><img src="../assets/screenshots/lab-01.zh-TW.png" alt="Real workshop output inspection screenshot"></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>命令由 App 代理執行；Windows 用 .venv\Scripts\python.exe。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>09</span></div></section><section class="slide " id="slide-10">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 10—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 10</div><h1>權限，也是製片決定。</h1>
+<ul><li>審查系統安裝、依賴下載與執行命令。</li><li>不貼 Token、私人媒體或未授權聲音。</li><li>SDK 傳送分鏡；EdgeTTS 傳送旁白文字到網路服務。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>影片實驗不需 Microsoft 365。不得默默替換模型或供應商。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>10</span></div></section><section class="slide " id="slide-11">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 11—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 11</div><h1>任務 01／環境驗收。</h1>
+<ul><li>執行 engine/doctor.py，檢視真實結果。</li><li>確認帳號真的能使用 gemini-4-neon。</li><li>找到聊天、模型、檔案、權限與內建瀏覽器。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>教材截圖為真實產物檢查頁，不是偽造 App 控制項。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>11</span></div></section><section class="slide visual" id="slide-12">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 12—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 12</div><h1>任務 02／原始 Prompt。</h1>
+<ul><li>生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻</li><li>選 Gemini 4 Neon，保留第一次回覆。</li><li>必要時追問實際執行本機動畫並儲存 MP4。</li></ul></div><img src="../assets/screenshots/lab-02.zh-TW.png" alt="Real workshop output inspection screenshot"></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>保留原始文字；不要預先偷加後續科學和配音限制。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>12</span></div></section><section class="slide " id="slide-13">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 13—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 13</div><h1>模型回覆，不等於影片檔案。</h1>
+<ul><li>程式、分鏡與已渲染 MP4 是不同產物。</li><li>本實驗由 Gemini 規劃與修改，本機工具繪製動畫。</li><li>不宣稱或呼叫不存在的原生影片生成端點。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>首輪卡住時，使用已清楚標示的基準配方，而非捏造原生生成結果。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>13</span></div></section><section class="slide " id="slide-14">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 14—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 14</div><h1>第一次評片。</h1>
+<ul><li>檢查 30 秒、9:16、第一人稱舷窗視角。</li><li>區分觀察、假設與待查證問題。</li><li>把「更好看」改為科學、旁白、字幕與語言需求。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>低約束 Prompt 的目的，是讓學員看懂製作簡報和品質關卡。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>14</span></div></section><section class="slide " id="slide-15">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 15—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 15</div><h1>任務 03／組建影片引擎。</h1>
+<ul><li>JSON 分鏡 → 科學審稿 → 本地化旁白。</li><li>Hyperframes 逐幀 seek 確定性的 HTML Canvas 場景。</li><li>FFmpeg 對齊六段配音並編碼最終 MP4。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>打開三個引擎檔案追蹤責任，不需要逐行講程式。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>15</span></div></section><section class="slide visual" id="slide-16">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 16—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 16</div><h1>六個鏡頭，每鏡五秒。</h1>
+<ul><li>點火 → 入軌 → 轉移 → 接近 → 下降 → 抵達。</li><li>每鏡記錄 title、narration、caption、duration。</li><li>同一文字源產生旁白、燒錄字幕與字幕檔。</li></ul></div><img src="../assets/screenshots/lab-03.zh-TW.png" alt="Real workshop output inspection screenshot"></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>先審模型草稿再渲染；改一句話，預測哪些產物會改變。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>16</span></div></section><section class="slide " id="slide-17">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 17—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 17</div><h1>科學，也是設計約束。</h1>
+<ul><li>推進交換動量；入軌要橫向速度；可以熄火滑行。</li><li>地月平均 384,400 km；真實旅程需要數天。</li><li>真空不傳聲；月面重力約地球六分之一。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>質量不會變小。假想登月採時間壓縮與非比例幾何。引用 NASA Moon facts。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>17</span></div></section><section class="slide " id="slide-18">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 18—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 18</div><h1>Copilot SDK／製作協調層。</h1>
+<ul><li>查詢支援的模型，明確指定 gemini-4-neon。</li><li>要求六鏡 JSON，機器檢查結構。</li><li>草稿階段關閉工具，保存來源並人工審稿。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>執行 npm run plan -- --project science --lang zh-TW；模型不可用或 JSON 無效會明確失敗。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>18</span></div></section><section class="slide " id="slide-19">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 19—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 19</div><h1>Hyperframes／畫格引擎。</h1>
+<ul><li>HTML、CSS、Canvas 是可編輯的構圖原始碼。</li><li>任何可見狀態都由時間軸時間決定。</li><li>可 seek 時間軸渲染成 540×960、24 fps 影片。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>不用真實時鐘或無種子的亂數；本地字型保留跨機器中文字形。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>19</span></div></section><section class="slide " id="slide-20">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 20—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 20</div><h1>EdgeTTS／同一故事，三種聲音。</h1>
+<ul><li>簡中 Xiaoxiao；繁中 HsiaoChen；英文 Aria。</li><li>每鏡生成一段語音，再補齊至五秒。</li><li>旁白過長先縮短，不直接切掉句子。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>EdgeTTS 是非官方網路用戶端，不等於有 SLA；不可用靜音假裝成功。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>20</span></div></section><section class="slide " id="slide-21">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 21—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 21</div><h1>驗收，要能量測。</h1>
+<ul><li>30 秒、540×960、H.264 畫面、AAC 聲音。</li><li>六段字幕對齊，重要文字在安全區內。</li><li>逐語檢查並記錄真實引擎與配音來源。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>ffprobe 和格式檢查不能代替人類聆聽與科學審稿。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>21</span></div></section><section class="slide visual" id="slide-22">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 22—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 22</div><h1>任務 04／觀看 NASA 參考。</h1>
+<ul><li>Artemis II to the Moon: Launch to Splashdown 是繞月參考。</li><li>它不是登月；本課登月始終是假想。</li><li>不能實際觀看或聆聽，就不捏造逐鏡或配樂分析。</li></ul></div><img src="../assets/screenshots/lab-04.zh-TW.png" alt="Real workshop output inspection screenshot"></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>開啟 https://www.youtube.com/watch?v=Ke6XX8FHOHM；倉庫製作僅核實中繼資料與官方資料。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>22</span></div></section><section class="slide " id="slide-23">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 23—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 23</div><h1>參考，不是複製。</h1>
+<ul><li>實際觀看後記錄時間碼、鏡頭、節奏與留白。</li><li>獨立方向：章節、冷色 HUD、寧靜滑行、抵達。</li><li>不複製原片順序、影像、旁白或標誌。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>style brief 區分實際觀察、已確認資料與新創作決定。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>23</span></div></section><section class="slide " id="slide-24">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 24—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 24</div><h1>原創配樂，不是抓取音軌。</h1>
+<ul><li>本課自行合成和弦與琶音的氛圍配樂。</li><li>滑行時音樂漸弱，旁白保持清晰。</li><li>外部音樂先記錄授權，才能公開發佈。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>NASA 頻道不代表第三方音樂已獲授權；不擷取 YouTube 原音軌。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>24</span></div></section><section class="slide visual" id="slide-25">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 25—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 25</div><h1>任務 05／早安，2046。</h1>
+<ul><li>軌道站密封咖啡；月面低重力跳躍。</li><li>假想溫室；單程約 1.3 秒的光程。</li><li>標記科幻想像，不當作必然實現的技術路線。</li></ul></div><img src="../assets/screenshots/lab-05.zh-TW.png" alt="Real workshop output inspection screenshot"></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>以 2026 為故事基準的二十年後是 2046；區分軌道微重力與月面低重力。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>25</span></div></section><section class="slide " id="slide-26">
+<div class="top">MOONSHOT / GITHUB COPILOT APP <span>ZH-TW / 26—26</span></div>
+<div class="content"><div><div class="kicker">MISSION BRIEFING / 26</div><h1>任務完成／把工作室帶走。</h1>
+<ul><li>交付影片、字幕、已審分鏡與來源證據。</li><li>透過三語教材與網站重製流程。</li><li>人的判斷，讓生成素材成為負責任的故事。</li></ul></div></div>
+<details><summary>Presenter notes / 講師備註 / 讲师备注</summary>每隊說出一個仍需真人審核的風險；課後延伸不計入六十分鐘。</details>
+<div class="bottom">ONE PROMPT. A WHOLE PRODUCTION CREW.<span>26</span></div></section><nav class="controls" aria-label="Slide controls">
+<a class="home" href="../zh-TW/index.html">HOME</a><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav>
+<script>let n=1;function go(d){n=Math.min(26,Math.max(1,n+d));document.getElementById('slide-'+n).scrollIntoView();}
+document.querySelector('#prev').onclick=()=>go(-1);document.querySelector('#next').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1);}});
+const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)n=Number(e.target.id.split('-')[1]);},{threshold:.6});
+document.querySelectorAll('.slide').forEach(s=>observer.observe(s));</script></body></html>

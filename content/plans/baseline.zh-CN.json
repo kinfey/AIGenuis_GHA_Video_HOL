@@ -1,0 +1,42 @@
+{
+  "project": "baseline",
+  "lang": "zh-CN",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "点火",
+      "narration": "系好安全带，月球之旅开始了。",
+      "caption": "第一人称动画 · 虚构任务"
+    },
+    {
+      "duration": 5,
+      "title": "穿过云层",
+      "narration": "从舷窗看出去，天空渐渐变黑。",
+      "caption": "这是程序动画，不是实拍"
+    },
+    {
+      "duration": 5,
+      "title": "回望地球",
+      "narration": "我们绕着地球，准备前往月球。",
+      "caption": "轨道不是停在空中"
+    },
+    {
+      "duration": 5,
+      "title": "奔向月球",
+      "narration": "把数天旅程，压缩成几秒钟。",
+      "caption": "时间压缩 · 距离不按比例"
+    },
+    {
+      "duration": 5,
+      "title": "准备下降",
+      "narration": "月面越来越近，我们减速下降。",
+      "caption": "假想登月 · 非 Artemis II"
+    },
+    {
+      "duration": 5,
+      "title": "你好，月球",
+      "narration": "第一个版本完成，接着让科学上船。",
+      "caption": "下一站：从好看走向可信"
+    }
+  ]
+}

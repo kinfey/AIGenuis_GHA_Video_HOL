@@ -1,0 +1,42 @@
+{
+  "project": "science",
+  "lang": "zh-CN",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "推进，不是魔法",
+      "narration": "火箭向后喷气，换来向前的动量。",
+      "caption": "推进原理：动量守恒"
+    },
+    {
+      "duration": 5,
+      "title": "轨道，是持续下落",
+      "narration": "飞得够快，就能不断绕地球下落。",
+      "caption": "进入轨道需要足够的横向速度"
+    },
+    {
+      "duration": 5,
+      "title": "把航向交给引力",
+      "narration": "引擎点火后，飞船能滑行很久。",
+      "caption": "地月转移 · 并非一直全速燃烧"
+    },
+    {
+      "duration": 5,
+      "title": "三十八万公里",
+      "narration": "月球平均距离，约三十八万公里。",
+      "caption": "平均 384,400 km · 数天旅程压缩呈现"
+    },
+    {
+      "duration": 5,
+      "title": "安静的下降",
+      "narration": "真空不传声，下降仍要引擎减速。",
+      "caption": "声音是舱内旁白 · 月面几乎没有大气"
+    },
+    {
+      "duration": 5,
+      "title": "六分之一的重量",
+      "narration": "月球重力约为地球的六分之一。",
+      "caption": "质量不变 · 重量减少 · 假想登月"
+    }
+  ]
+}

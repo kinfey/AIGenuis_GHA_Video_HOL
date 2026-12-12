@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。">
+<meta name="theme-color" content="#070b10"><title>制作检查台 · MOONSHOT</title>
+<link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+</head><body><a class="skip" href="#main">跳到主要内容</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html" aria-label="Moonshot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#e9eee5"/>
+<ellipse cx="20" cy="20" rx="23" ry="7" transform="rotate(-35 20 20)" fill="none" stroke="#e8815c"/>
+<circle cx="20" cy="20" r="3" fill="#9edfd0"/></svg>MOONSHOT<span style="color:#6b7f91">/ LAB</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任务</a><a href="index.html#screening">作品放映室</a>
+<a href="index.html#resources">课程资源</a><div class="language" aria-label="Language"><a href="../zh-TW/studio-04.html" lang="zh-TW" >繁</a><a href="../zh-CN/studio-04.html" lang="zh-CN" aria-current="page" >简</a><a href="../en/studio-04.html" lang="en" >EN</a></div></nav></div></header>
+<main id="main" class="wrap studio"><div class="studio-heading"><div><span class="label">真实产物 / 非 COPILOT APP 界面</span>
+<h1>04 / 电影感任务：借鉴 NASA</h1></div><a class="button" href="lab-04.html">打开 LAB ↗</a></div>
+<p class="studio-notice">这是工作坊建立的真实检查页，用于对照影片、时序与制作来源。</p><div class="studio-grid"><video controls playsinline preload="metadata" poster="../media/cinematic.zh-CN.jpg" src="../media/cinematic.zh-CN.mp4"></video><section class="inspect-panel"><h2>已审核分镜</h2><table><thead><tr><th>TIME</th><th>SHOT</th><th>VOICE</th></tr></thead><tbody><tr><td>00–05s</td><td>任务，从地球开始</td><td>向上，带着人类最古老的好奇心。</td></tr><tr><td>05–10s</td><td>把世界留在窗外</td><td>横向速度，让我们进入环绕轨道。</td></tr><tr><td>10–15s</td><td>在寂静中远航</td><td>熄火滑行，安静也是旅程的一部分。</td></tr><tr><td>15–20s</td><td>下一个地平线</td><td>几天之后，月球迎面而来。</td></tr><tr><td>20–25s</td><td>不是坠落，是抵达</td><td>精准减速，让下降变成安全抵达。</td></tr><tr><td>25–30s</td><td>为下一步留白</td><td>这是想象的登月，不是绕月的重演。</td></tr></tbody></table>
+<h2 style="margin-top:24px">实际交付数据</h2><pre>{
+  &quot;project&quot;: &quot;cinematic&quot;,
+  &quot;language&quot;: &quot;zh-CN&quot;,
+  &quot;duration&quot;: 30,
+  &quot;renderer&quot;: &quot;Hyperframes 0.10.15 / HTML Canvas / FFmpeg&quot;,
+  &quot;voice&quot;: &quot;EdgeTTS 7.4.2 / zh-CN-XiaoxiaoNeural&quot;,
+  &quot;music&quot;: &quot;Original procedural score by this workshop&quot;,
+  &quot;visuals&quot;: &quot;Original deterministic illustrated animation; not native model video&quot;,
+  &quot;planSha256&quot;: &quot;29f79dfefd0ef135e8d2afef96368ad36f5d651971e9d745c0924d0447b111c2&quot;,
+  &quot;videoSha256&quot;: &quot;5a264f7f7734dac2a3b3dd2a360274ea3b413c0dde496a3ffaad35e8e9e66b57&quot;,
+  &quot;streams&quot;: [
+    {
+      &quot;codec&quot;: &quot;h264&quot;,
+      &quot;type&quot;: &quot;video&quot;,
+      &quot;width&quot;: 540,
+      &quot;height&quot;: 960
+    },
+    {
+      &quot;codec&quot;: &quot;aac&quot;,
+      &quot;type&quot;: &quot;audio&quot;,
+      &quot;width&quot;: null,
+      &quot;height&quot;: null
+    }
+  ]
+}</pre></section></div></main>
+<footer class="site-footer"><div class="wrap footer-row"><p>独立教育工作坊，与 NASA 无隶属或背书关系。模型供应和 App 界面因账号与版本而异。画面为插画示意，时间与几何经过简化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "model": "gemini-4-neon",
+  "source": "GitHub Copilot SDK",
+  "generatedAt": "2026-12-12T06:24:54.365Z",
+  "inputPrompt": "生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻",
+  "reviewed": false,
+  "note": "Human science review required before rendering."
+}

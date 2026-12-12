@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。">
+<meta name="theme-color" content="#070b10"><title>第一次发射：一个 Prompt · MOONSHOT</title>
+<link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+</head><body><a class="skip" href="#main">跳到主要内容</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html" aria-label="Moonshot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#e9eee5"/>
+<ellipse cx="20" cy="20" rx="23" ry="7" transform="rotate(-35 20 20)" fill="none" stroke="#e8815c"/>
+<circle cx="20" cy="20" r="3" fill="#9edfd0"/></svg>MOONSHOT<span style="color:#6b7f91">/ LAB</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任务</a><a href="index.html#screening">作品放映室</a>
+<a href="index.html#resources">课程资源</a><div class="language" aria-label="Language"><a href="../zh-TW/lab-02.html" lang="zh-TW" >繁</a><a href="../zh-CN/lab-02.html" lang="zh-CN" aria-current="page" >简</a><a href="../en/lab-02.html" lang="en" >EN</a></div></nav></div></header>
+<main id="main" class="wrap lesson-grid">
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任务总览 ↗</a><a href="lab-01.html" >01 / 任务控制室：准备工作</a><a href="lab-02.html" aria-current=page>02 / 第一次发射：一个 Prompt</a><a href="lab-03.html" >03 / 让科学上船：三语视频引擎</a><a href="lab-04.html" >04 / 电影感任务：借鉴 NASA</a><a href="lab-05.html" >05 / 2046：太空生活脑洞</a></aside>
+<article class="prose"><h1>02 · 第一次发射：一个 Prompt</h1>
+<p><a href="../zh-TW/lab-02.html">繁體中文</a> · <a href="../zh-CN/lab-02.html">简体中文</a> · <a href="../en/lab-02.html">English</a> · <a href="../zh-CN/index.html">返回总览</a></p>
+<p><strong>8 分钟 · 导演／模型协作</strong></p>
+<h2>任务目标</h2>
+<p>保留第一次低约束尝试，区分真实视频、代码与文字建议。</p>
+<h2>逐步操作</h2>
+<ol>
+<li><strong>0–1 分钟｜选导演。</strong> 在模型选择器选 <strong>Gemini 4 Neon</strong>。账号未授权时停止调用并保留原因。</li>
+<li><strong>1–3 分钟｜只给创意。</strong> 原样粘贴下面 Prompt，不提前加入科学、字幕或配乐限制。观察模型给的是代码、建议还是可执行计划；只有存在且能播放的 MP4 才是视频。</li>
+<li><strong>3–5 分钟｜真正落地。</strong> 若未执行，追问：“请在本项目实际制作 MP4，不只给代码；允许本机程序动画，保存到 work/first-attempt，不声称原生视频生成。”时间不足时执行下方确定性基准。网站 baseline 是该配方产物，不冒充原始 Prompt 的原生生成。</li>
+<li><strong>5–7 分钟｜保留证据。</strong> 在 App 打开影片，检查 30 秒、9:16 与第一人称舷窗。保存真实回复和模型名称，用“观察／假设／待核实”记录声音、航程、轨道及降落问题。</li>
+<li><strong>7–8 分钟｜评片。</strong> 与 science 预制片对比，提出下一版可验收要求：可信科普、旁白、字幕、三语、可复现。不只说“更好看”。</li>
+</ol>
+<pre><code class="language-bash">.venv/bin/python engine/render.py --project baseline --lang zh-CN
+</code></pre>
+<p>其他语言使用 <code>en</code> 或 <code>zh-TW</code>。第一次 Prompt 按需求保留原文；其余操作和后续 Prompt 已本地化。</p>
+<h2>粘贴到 Copilot App 的 Prompt</h2>
+<pre><code class="language-text">生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻
+</code></pre>
+<h2>关键步骤截图</h2>
+<p><img alt="第一次发射：一个 Prompt" src="../assets/screenshots/lab-02.zh-CN.png" /></p>
+<p>下图是本工作坊真实产物与检查页的浏览器截图，不是模拟的 Copilot App 界面。App 按钮位置随版本变化；以官方入门文档和本机界面为准。</p>
+<h2>验收清单</h2>
+<ul>
+<li>[ ] 能指出真实 MP4 路径，不只依赖聊天成功描述。</li>
+<li>[ ] 30 秒、9:16、第一人称，标注生成方式。</li>
+<li>[ ] 提出至少两个科学或叙事修正。</li>
+</ul>
+<h2>遇到问题</h2>
+<p>只有代码：要求代理执行并用 ffprobe 检查。模型不可用或等待超过两分钟：看预制 baseline 并标记此次尝试未完成，不伪造调用记录。</p>
+<h2>可播放交付物</h2>
+<p><a href="../media/baseline.zh-CN.mp4">MP4</a> · <a href="../media/baseline.zh-CN.srt">SRT</a> · <a href="../media/baseline.zh-CN.vtt">VTT</a> · <a href="../media/baseline.zh-CN.json">Metadata</a> · <a href="../data/plans/baseline.zh-CN.json">Storyboard</a></p>
+<video controls playsinline preload="none" width="270" poster="../media/baseline.zh-CN.jpg" src="../media/baseline.zh-CN.mp4"></video>
+
+<hr />
+<p><a href="lab-03.html">下一个实验</a></p><button class="complete-button" data-complete="02" aria-pressed="false">标记本关完成</button>
+<p id="progress-count" aria-live="polite"></p></article></main>
+<footer class="site-footer"><div class="wrap footer-row"><p>独立教育工作坊，与 NASA 无隶属或背书关系。模型供应和 App 界面因账号与版本而异。画面为插画示意，时间与几何经过简化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
+</body></html>

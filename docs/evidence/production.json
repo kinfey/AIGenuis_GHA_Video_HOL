@@ -1,0 +1,362 @@
+{
+  "recordedAt": "2026-12-12T06:45:07.426784+00:00",
+  "videoCount": 12,
+  "videos": [
+    {
+      "project": "baseline",
+      "language": "en",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / en-US-AriaNeural",
+      "music": "None",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "214d7ceb81b8c8daaf514b3d933a0402f9ca1eed7010b157f6330a393ab31713",
+      "videoSha256": "7702e8b325f9c0a8092411d0c405fc49257bd01591769eba15ca70420e60492b",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "baseline",
+      "language": "zh-CN",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-CN-XiaoxiaoNeural",
+      "music": "None",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "66a63057a0f4c12ecadc55330762faef8e6536cba30b6f421ad286d79c51735b",
+      "videoSha256": "111109d4f5b6f98151836225bb67275a7d28d6adf801fdee04f281bca00eb434",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "baseline",
+      "language": "zh-TW",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-TW-HsiaoChenNeural",
+      "music": "None",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "24e16fd6b69b1ed4e64ecac3c27a943b39ba27e70976301a828c19cde3aa0c6a",
+      "videoSha256": "6c81686f83e9392636017543a61a09ecb81d409e0895d2ca346db6df38082a94",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "cinematic",
+      "language": "en",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / en-US-AriaNeural",
+      "music": "Original procedural score by this workshop",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "196fca93769585deaa79e4872e7df1639a3e8b0d0d911640cc87042b93733d5a",
+      "videoSha256": "4b9d5bc01bd024701cd10664c069c2f1c07e73fbdace044b5e0878ae35a2071d",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "cinematic",
+      "language": "zh-CN",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-CN-XiaoxiaoNeural",
+      "music": "Original procedural score by this workshop",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "29f79dfefd0ef135e8d2afef96368ad36f5d651971e9d745c0924d0447b111c2",
+      "videoSha256": "5a264f7f7734dac2a3b3dd2a360274ea3b413c0dde496a3ffaad35e8e9e66b57",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "cinematic",
+      "language": "zh-TW",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-TW-HsiaoChenNeural",
+      "music": "Original procedural score by this workshop",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "a24d28c0a0b4db84d0e6ea08b7b8b5d0b54269ee704f0d7b38ac646e6552d9a7",
+      "videoSha256": "111da27784b15f0e3a997b8d4c24797d95e25a0b5cf4e7c7e9a3d4ac32e8d500",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "future",
+      "language": "en",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / en-US-AriaNeural",
+      "music": "Original procedural score by this workshop",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "fdfd25f59a0d3d5c02f34ff4026a60c1d129ce34bdeb7075f3a40c13930a5417",
+      "videoSha256": "aea83ad08ad701ba7bedd7e59a9aed4001e51758367726fc23eb5d81823831b9",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "future",
+      "language": "zh-CN",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-CN-XiaoxiaoNeural",
+      "music": "Original procedural score by this workshop",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "bf37970f2a1c0556f5eaa8984e1d9860735495d9984bdee912a2c34ece4cc585",
+      "videoSha256": "a310c65f62af1341a20894a2c9ac60bd4022588bcc965d1dd72e919d5f7ceab7",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "future",
+      "language": "zh-TW",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-TW-HsiaoChenNeural",
+      "music": "Original procedural score by this workshop",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "3745b8d2d4d25ceb29d72bc395ba16efa47427a4526410d8889d93b23cf908c7",
+      "videoSha256": "76621bcae9c00a92d787a8a8be9ab8c8cae782b8adbc0d50f0c4cb9119b29a1c",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "science",
+      "language": "en",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / en-US-AriaNeural",
+      "music": "None",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "07cb38998201c187a261a8cd8be7f10f4607a5ef6a3a5f8035b991a57ae2a871",
+      "videoSha256": "2f15b213ef2c2df8a100c5e977eeafddbac8f47d4d600534af21c9b0ea598f50",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "science",
+      "language": "zh-CN",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-CN-XiaoxiaoNeural",
+      "music": "None",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "e5d633e0bce01b4b7f739733a47589714e5a33aaf355ca266a2f4589ed48e4be",
+      "videoSha256": "5e18041302d3bdb0e25eb3f87a55534589a553136c8b13bde498d083ebbdc458",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    },
+    {
+      "project": "science",
+      "language": "zh-TW",
+      "duration": 30,
+      "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+      "voice": "EdgeTTS 7.4.2 / zh-TW-HsiaoChenNeural",
+      "music": "None",
+      "visuals": "Original deterministic illustrated animation; not native model video",
+      "planSha256": "bba85fdfc0749dfddb60364fe54a76752314249dd695a4223a3afe2f0d395f1a",
+      "videoSha256": "ef4464abb31e4054be9cbf842d6494aa9d063cf9c624cc8e152a52ff0ce217e1",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 540,
+          "height": 960
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "width": null,
+          "height": null
+        }
+      ]
+    }
+  ],
+  "sdkDrafts": [
+    {
+      "file": "baseline.zh-TW.provenance.json",
+      "model": "gemini-4-neon",
+      "source": "GitHub Copilot SDK",
+      "generatedAt": "2026-12-12T06:24:54.365Z",
+      "reviewed": false
+    },
+    {
+      "file": "cinematic.zh-TW.provenance.json",
+      "model": "gemini-4-neon",
+      "source": "GitHub Copilot SDK",
+      "generatedAt": "2026-12-12T06:26:23.331Z",
+      "reviewed": false
+    },
+    {
+      "file": "future.zh-TW.provenance.json",
+      "model": "gemini-4-neon",
+      "source": "GitHub Copilot SDK",
+      "generatedAt": "2026-12-12T06:34:55.452Z",
+      "reviewed": false
+    },
+    {
+      "file": "science.zh-TW.provenance.json",
+      "model": "gemini-4-neon",
+      "source": "GitHub Copilot SDK",
+      "generatedAt": "2026-12-12T06:25:39.905Z",
+      "reviewed": false
+    }
+  ],
+  "editorialReview": {
+    "finalPlans": "The cinematic Traditional Chinese film uses a reviewed/adapted Gemini SDK draft (content/reviews.json). The other eleven films use reviewed teaching seeds. Raw SDK output is never treated as automatically accurate.",
+    "science": [
+      "Momentum exchange",
+      "Sideways orbital velocity",
+      "Coasting",
+      "Average lunar distance 384400 km",
+      "Vacuum carries no sound",
+      "Lunar surface gravity about one-sixth Earth"
+    ],
+    "future": "2046 is fiction. Orbital station and lunar base are separate scenes. Communication delay is one-way light time.",
+    "sdkCorrection": "The first future draft drifted into rocket launch because the baseline prompt was reused. A topic-specific creative brief fixed the root cause; focused tests prevent recurrence.",
+    "nasa": "oEmbed verified title and NASA author. No shot-by-shot or auditory analysis claimed. No source media downloaded.",
+    "rights": "All animation and procedural score are original. Noto font uses SIL OFL."
+  },
+  "speech": "Actual EdgeTTS 7.4.2 synthesis. Updating the maintained client resolved the older client's 403; no endpoint bypass or silent substitute.",
+  "presentationStatus": "Three 26-slide HTML/Markdown decks complete; PowerPoint export awaits user's Office/local route choice.",
+  "screenshots": "Real browser screenshots of rendered workshop output/inspection pages, not fabricated Copilot App UI.",
+  "sources": [
+    "https://docs.github.com/en/copilot/get-started/quickstart-copilot-app",
+    "https://github.com/github/copilot-sdk",
+    "https://github.com/heygen-com/hyperframes",
+    "https://science.nasa.gov/moon/facts/",
+    "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "https://www.youtube.com/watch?v=Ke6XX8FHOHM"
+  ]
+}

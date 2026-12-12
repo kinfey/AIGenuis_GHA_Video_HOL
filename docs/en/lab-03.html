@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="From one prompt to a reproducible, explainable multimedia application.">
+<meta name="theme-color" content="#070b10"><title>Science aboard: the video engine · MOONSHOT</title>
+<link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html" aria-label="Moonshot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#e9eee5"/>
+<ellipse cx="20" cy="20" rx="23" ry="7" transform="rotate(-35 20 20)" fill="none" stroke="#e8815c"/>
+<circle cx="20" cy="20" r="3" fill="#9edfd0"/></svg>MOONSHOT<span style="color:#6b7f91">/ LAB</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#missions">The missions</a><a href="index.html#screening">Screening room</a>
+<a href="index.html#resources">Resources</a><div class="language" aria-label="Language"><a href="../zh-TW/lab-03.html" lang="zh-TW" >繁</a><a href="../zh-CN/lab-03.html" lang="zh-CN" >简</a><a href="../en/lab-03.html" lang="en" aria-current="page" >EN</a></div></nav></div></header>
+<main id="main" class="wrap lesson-grid">
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" >01 / Mission control: get ready</a><a href="lab-02.html" >02 / First launch: one prompt</a><a href="lab-03.html" aria-current=page>03 / Science aboard: the video engine</a><a href="lab-04.html" >04 / A cinematic mission: learning from NASA</a><a href="lab-05.html" >05 / 2046: life beyond Earth</a></aside>
+<article class="prose"><h1>03 · Science aboard: the video engine</h1>
+<p><a href="../zh-TW/lab-03.html">繁體中文</a> · <a href="../zh-CN/lab-03.html">简体中文</a> · <a href="../en/lab-03.html">English</a> · <a href="../en/index.html">Back to overview</a></p>
+<p><strong>17 minutes · Science editor / engineer / voice</strong></p>
+<h2>Mission objective</h2>
+<p>Build a reproducible engine: storyboard → science review → voice → motion → localization.</p>
+<h2>Step by step</h2>
+<ol>
+<li><strong>Minutes 0–3 | Science edit.</strong> Open <code>content/plans/science.*.json</code>: six five-second shots. Verify momentum, sideways orbital speed, coasting, average distance 384,400 km, silence in vacuum, and lunar gravity about 1/6 Earth. The lunar surface is not zero gravity. Sources are linked from the overview.</li>
+<li><strong>Minutes 3–6 | SDK orchestration.</strong> Have the App run <code>npm run plan -- --project science --lang en</code>. Inspect the actual draft and provenance under <code>work/plans/</code>, line by line. The SDK makes storyboard editing callable; it does not generate pixels. The draft session has tools disabled and cannot operate the machine.</li>
+<li><strong>Minutes 6–9 | Trace production.</strong> Open <code>director.mjs</code>, <code>render.py</code>, and <code>player.js</code>. Trace JSON → HTML Canvas → Hyperframes time seeking → per-shot EdgeTTS → FFmpeg five-second alignment/mixing. No line-by-line coding lecture is needed. Narration and captions share one text source.</li>
+<li><strong>Minutes 9–14 | Render/localize.</strong> Run one language, then all three. Voices: Xiaoxiao for Simplified, HsiaoChen for Traditional, Aria for English. To use your new draft, review it and pass <code>--plan work/plans/science.en.json</code>; other languages need their own generated/reviewed drafts.</li>
+<li><strong>Minutes 14–17 | Quality check.</strong> Play the beginning/end in every language. Inspect missing glyphs, caption safe area, cut-off speech, and long English. Run <code>npm run check</code>; inspect the same-name JSON for actual render/audio provenance. If full localization exceeds the timebox, render one language and inspect the three cached examples, explicitly noting what was not rebuilt live.</li>
+</ol>
+<pre><code class="language-bash">.venv/bin/python engine/render.py --project science --lang en
+.venv/bin/python engine/render.py --project science --lang all
+</code></pre>
+<p><strong>Responsibilities</strong>: App = human workspace; SDK = repeatable model orchestration; Gemini = storyboard/code collaboration; Hyperframes = frames; EdgeTTS = synthetic voice; FFmpeg = timing, encoding and mixing. A free online speech endpoint is not a production service with an SLA.</p>
+<h2>Paste into Copilot App</h2>
+<pre><code class="language-text">Act as science editor and video engineer. Use the existing Hyperframes + EdgeTTS + GitHub Copilot SDK engine to review the three science storyboards: six five-second shots, accurate astronomy for everyone, matched narration/captions, explicit time compression and non-scale geometry. Report your review, then use gemini-4-neon via SDK to make an English draft, review it and render it. Artemis II is not a landing; orbit and the lunar surface are not free of gravity. Actually deliver three-language MP4, SRT, VTT and provenance metadata.
+</code></pre>
+<h2>Key-step screenshot</h2>
+<p><img alt="Science aboard: the video engine" src="../assets/screenshots/lab-03.en.png" /></p>
+<p>This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.</p>
+<h2>Acceptance checklist</h2>
+<ul>
+<li>[ ] All three cuts are 30 seconds, 540×960, H.264 video plus AAC speech.</li>
+<li>[ ] Captions match narration; translations are correct and equivalent.</li>
+<li>[ ] Explain six science concepts and six component responsibilities.</li>
+</ul>
+<h2>If you get stuck</h2>
+<p>EdgeTTS 403: confirm the verified 7.4.2 dependency and connectivity; do not bypass access restrictions. If still blocked, use cached examples and record it. Long speech fails explicitly: shorten it, never truncate or substitute fake silence. Missing CJK: check the bundled Noto subset.</p>
+<h2>Playable deliverables</h2>
+<p><a href="../media/science.en.mp4">MP4</a> · <a href="../media/science.en.srt">SRT</a> · <a href="../media/science.en.vtt">VTT</a> · <a href="../media/science.en.json">Metadata</a> · <a href="../data/plans/science.en.json">Storyboard</a></p>
+<video controls playsinline preload="none" width="270" poster="../media/science.en.jpg" src="../media/science.en.mp4"></video>
+
+<hr />
+<p><a href="lab-04.html">Next mission</a></p><button class="complete-button" data-complete="03" aria-pressed="false">Mark mission complete</button>
+<p id="progress-count" aria-live="polite"></p></article></main>
+<footer class="site-footer"><div class="wrap footer-row"><p>Independent educational workshop. Not affiliated with or endorsed by NASA. Model availability and App controls may vary. All visuals are illustrations; time and geometry are simplified.</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
+</body></html>

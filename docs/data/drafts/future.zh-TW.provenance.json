@@ -1,0 +1,8 @@
+{
+  "model": "gemini-4-neon",
+  "source": "GitHub Copilot SDK",
+  "generatedAt": "2026-12-12T06:34:55.452Z",
+  "inputPrompt": "Create a funny 30-second story about daily space life in 2046: sealed coffee at an orbital station, lunar hopping, a greenhouse, communication delay, goodnight Earth. Preserve these seed topics; do NOT replace them with a rocket launch.",
+  "reviewed": false,
+  "note": "Human science review required before rendering."
+}

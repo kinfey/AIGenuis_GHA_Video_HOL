@@ -1,0 +1,42 @@
+{
+  "project": "baseline",
+  "lang": "en",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "IGNITION",
+      "narration": "Strap in. Our journey to the Moon begins.",
+      "caption": "FIRST-PERSON ANIMATION / FICTIONAL MISSION"
+    },
+    {
+      "duration": 5,
+      "title": "ABOVE THE CLOUDS",
+      "narration": "Beyond the window, the sky fades to black.",
+      "caption": "PROGRAMMATIC ANIMATION / NOT LIVE FOOTAGE"
+    },
+    {
+      "duration": 5,
+      "title": "EARTH IN THE WINDOW",
+      "narration": "We circle Earth before departing for the Moon.",
+      "caption": "ORBIT IS NOT HOVERING"
+    },
+    {
+      "duration": 5,
+      "title": "LUNAR TRANSFER",
+      "narration": "Days of travel become seconds in this animation.",
+      "caption": "TIME COMPRESSED / DISTANCES NOT TO SCALE"
+    },
+    {
+      "duration": 5,
+      "title": "POWERED DESCENT",
+      "narration": "The surface approaches as our imagined lander slows.",
+      "caption": "FICTIONAL LANDING / NOT ARTEMIS II"
+    },
+    {
+      "duration": 5,
+      "title": "HELLO, MOON",
+      "narration": "First cut complete. Now let science join the crew.",
+      "caption": "NEXT: FROM IMPRESSIVE TO TRUSTWORTHY"
+    }
+  ]
+}

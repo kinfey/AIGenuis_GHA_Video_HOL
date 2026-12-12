@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="從一個 Prompt，到一個可重製、可解釋、可交付的多媒體應用。">
+<meta name="theme-color" content="#070b10"><title>製作檢查台 · MOONSHOT</title>
+<link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+</head><body><a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html" aria-label="Moonshot home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#e9eee5"/>
+<ellipse cx="20" cy="20" rx="23" ry="7" transform="rotate(-35 20 20)" fill="none" stroke="#e8815c"/>
+<circle cx="20" cy="20" r="3" fill="#9edfd0"/></svg>MOONSHOT<span style="color:#6b7f91">/ LAB</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任務</a><a href="index.html#screening">作品放映室</a>
+<a href="index.html#resources">課程資源</a><div class="language" aria-label="Language"><a href="../zh-TW/studio-03.html" lang="zh-TW" aria-current="page" >繁</a><a href="../zh-CN/studio-03.html" lang="zh-CN" >简</a><a href="../en/studio-03.html" lang="en" >EN</a></div></nav></div></header>
+<main id="main" class="wrap studio"><div class="studio-heading"><div><span class="label">真實產物 / 非 COPILOT APP 介面</span>
+<h1>03 / 讓科學上船：三語影片引擎</h1></div><a class="button" href="lab-03.html">開啟 LAB ↗</a></div>
+<p class="studio-notice">這是本工作坊建立的真實檢查頁，可對照影片、時序與製作來源。</p><div class="studio-grid"><video controls playsinline preload="metadata" poster="../media/science.zh-TW.jpg" src="../media/science.zh-TW.mp4"></video><section class="inspect-panel"><h2>已審核分鏡</h2><table><thead><tr><th>TIME</th><th>SHOT</th><th>VOICE</th></tr></thead><tbody><tr><td>00–05s</td><td>推進，不是魔法</td><td>火箭向後噴氣，換來向前的動量。</td></tr><tr><td>05–10s</td><td>軌道，是持續下落</td><td>飛得夠快，就能不斷繞地球下落。</td></tr><tr><td>10–15s</td><td>把航向交給引力</td><td>引擎點火後，飛船能滑行很久。</td></tr><tr><td>15–20s</td><td>三十八萬公里</td><td>月球平均距離，約三十八萬公里。</td></tr><tr><td>20–25s</td><td>安靜的下降</td><td>真空不傳聲，下降仍要引擎減速。</td></tr><tr><td>25–30s</td><td>六分之一的重量</td><td>月球重力約為地球的六分之一。</td></tr></tbody></table>
+<h2 style="margin-top:24px">實際交付資料</h2><pre>{
+  &quot;project&quot;: &quot;science&quot;,
+  &quot;language&quot;: &quot;zh-TW&quot;,
+  &quot;duration&quot;: 30,
+  &quot;renderer&quot;: &quot;Hyperframes 0.10.15 / HTML Canvas / FFmpeg&quot;,
+  &quot;voice&quot;: &quot;EdgeTTS 7.4.2 / zh-TW-HsiaoChenNeural&quot;,
+  &quot;music&quot;: &quot;None&quot;,
+  &quot;visuals&quot;: &quot;Original deterministic illustrated animation; not native model video&quot;,
+  &quot;planSha256&quot;: &quot;bba85fdfc0749dfddb60364fe54a76752314249dd695a4223a3afe2f0d395f1a&quot;,
+  &quot;videoSha256&quot;: &quot;ef4464abb31e4054be9cbf842d6494aa9d063cf9c624cc8e152a52ff0ce217e1&quot;,
+  &quot;streams&quot;: [
+    {
+      &quot;codec&quot;: &quot;h264&quot;,
+      &quot;type&quot;: &quot;video&quot;,
+      &quot;width&quot;: 540,
+      &quot;height&quot;: 960
+    },
+    {
+      &quot;codec&quot;: &quot;aac&quot;,
+      &quot;type&quot;: &quot;audio&quot;,
+      &quot;width&quot;: null,
+      &quot;height&quot;: null
+    }
+  ]
+}</pre></section></div></main>
+<footer class="site-footer"><div class="wrap footer-row"><p>獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
+</body></html>

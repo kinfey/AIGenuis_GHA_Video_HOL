@@ -1,0 +1,42 @@
+{
+  "project": "future",
+  "lang": "zh-TW",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "早安，2046",
+      "narration": "假如二十年後，我們住進月球基地。",
+      "caption": "2046 科幻短片 · 並非技術預測"
+    },
+    {
+      "duration": 5,
+      "title": "咖啡，不准逃跑",
+      "narration": "在軌道站，咖啡得待在密封杯裡。",
+      "caption": "切換至軌道站 · 微重力，不是沒有引力"
+    },
+    {
+      "duration": 5,
+      "title": "月球上的跳躍",
+      "narration": "回到月球，你仍會落地，只是更慢。",
+      "caption": "月面低重力 ≠ 軌道微重力"
+    },
+    {
+      "duration": 5,
+      "title": "今天誰洗菜",
+      "narration": "溫室需要水、光，還有可靠的循環。",
+      "caption": "假想加壓溫室 · 資源必須管理"
+    },
+    {
+      "duration": 5,
+      "title": "外賣延遲一秒多",
+      "narration": "光速很快，地月通話仍然有延遲。",
+      "caption": "單程約 1.3 秒 · 不含網路處理"
+    },
+    {
+      "duration": 5,
+      "title": "地球，晚安",
+      "narration": "技術可以想像，照顧彼此不能省略。",
+      "caption": "故事結束 · 未來仍由我們共同選擇"
+    }
+  ]
+}

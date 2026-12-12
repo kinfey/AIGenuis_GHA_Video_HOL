@@ -1,0 +1,25 @@
+{
+  "project": "baseline",
+  "language": "zh-TW",
+  "duration": 30,
+  "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+  "voice": "EdgeTTS 7.4.2 / zh-TW-HsiaoChenNeural",
+  "music": "None",
+  "visuals": "Original deterministic illustrated animation; not native model video",
+  "planSha256": "24e16fd6b69b1ed4e64ecac3c27a943b39ba27e70976301a828c19cde3aa0c6a",
+  "videoSha256": "6c81686f83e9392636017543a61a09ecb81d409e0895d2ca346db6df38082a94",
+  "streams": [
+    {
+      "codec": "h264",
+      "type": "video",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "codec": "aac",
+      "type": "audio",
+      "width": null,
+      "height": null
+    }
+  ]
+}

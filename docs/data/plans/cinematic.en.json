@@ -1,0 +1,42 @@
+{
+  "project": "cinematic",
+  "lang": "en",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "EVERY MISSION STARTS HERE",
+      "narration": "Upward, carrying humanity's oldest curiosity.",
+      "caption": "01 / DEPARTURE / FICTIONAL LUNAR LANDING"
+    },
+    {
+      "duration": 5,
+      "title": "A WORLD OUTSIDE THE WINDOW",
+      "narration": "Sideways speed carries us into orbit.",
+      "caption": "02 / ORBIT / NOT HOVERING"
+    },
+    {
+      "duration": 5,
+      "title": "THE COURAGE TO COAST",
+      "narration": "Engines off. Silence belongs in the journey too.",
+      "caption": "03 / TRANSFER / ORIGINAL SCORE RECEDES"
+    },
+    {
+      "duration": 5,
+      "title": "ANOTHER HORIZON",
+      "narration": "Days later, a new horizon fills the window.",
+      "caption": "04 / APPROACH / TIME COMPRESSED / NOT TO SCALE"
+    },
+    {
+      "duration": 5,
+      "title": "ARRIVAL, NOT A FALL",
+      "narration": "A controlled burn turns descent into arrival.",
+      "caption": "05 / POWERED DESCENT / VACUUM CARRIES NO SOUND"
+    },
+    {
+      "duration": 5,
+      "title": "ROOM FOR WHAT COMES NEXT",
+      "narration": "Our imagined landing is not a replay of Artemis Two.",
+      "caption": "06 / ARRIVAL / ARTEMIS II IS A LUNAR FLYBY"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+--index-url https://packagefeedproxy.microsoft.io/pypi/simple
+edge-tts==7.4.2
+Pillow>=11.0,<13
+python-pptx>=1.0,<2
+fonttools>=4.55,<5
+Markdown>=3.7,<4

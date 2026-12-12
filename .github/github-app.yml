@@ -1,0 +1,17 @@
+instructions: |
+  This is a multilingual, 60-minute video-production workshop.
+  Keep English, Simplified Chinese and Traditional Chinese instructions aligned.
+  Never describe programmatic animation as native model video generation.
+  Artemis II is a lunar flyby, not a lunar landing.
+  Use the Microsoft package proxy configured in .npmrc and requirements.txt.
+  Do not download or reuse YouTube audio. Use the original score in this project.
+  Ask before installing system software or transmitting private media.
+scripts:
+  - name: Check prerequisites
+    command: npm run doctor
+  - name: Preview workshop
+    command: npm run serve
+  - name: Verify deliverables
+    command: npm run check
+server_ready_pattern: 'Serving HTTP on .* port (8000)'
+auto_open_in_browser: true

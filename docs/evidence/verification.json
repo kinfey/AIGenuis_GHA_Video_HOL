@@ -1,0 +1,3928 @@
+{
+  "languages": [
+    "zh-CN",
+    "zh-TW",
+    "en"
+  ],
+  "expectedVideos": 12,
+  "checks": [
+    {
+      "check": "baseline.zh-CN.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-CN has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "baseline.zh-TW has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "baseline.en.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.en.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.en.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.en.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.en.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "baseline.en metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "baseline.en video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "baseline.en is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "baseline.en is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "baseline.en has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "baseline.en contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "baseline.en has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "baseline.en has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "science.zh-CN has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "science.zh-TW has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "science.en.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.en.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.en.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.en.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.en.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "science.en metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "science.en video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "science.en is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "science.en is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "science.en has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "science.en contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "science.en has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "science.en has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-CN has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "cinematic.zh-TW has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "cinematic.en has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "future.zh-CN has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "future.zh-TW has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "future.en.mp4 exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.en.jpg exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.en.json exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.en.srt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.en.vtt exists and is nonempty",
+      "passed": true
+    },
+    {
+      "check": "future.en metadata matches the actual storyboard",
+      "passed": true
+    },
+    {
+      "check": "future.en video hash matches metadata",
+      "passed": true
+    },
+    {
+      "check": "future.en is exactly 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "future.en is 9:16 at 540x960",
+      "passed": true
+    },
+    {
+      "check": "future.en has H.264 and AAC",
+      "passed": true
+    },
+    {
+      "check": "future.en contains exactly 720 frames at 24fps",
+      "passed": true
+    },
+    {
+      "check": "future.en has measurable non-silent audio",
+      "passed": true
+    },
+    {
+      "check": "future.en has six VTT cues ending at 30 seconds",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 1 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 1 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 2 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 2 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 3 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 3 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 4 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 4 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 5 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 5 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-CN teaching deck contains at least 20 pages",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 1 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 1 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 2 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 2 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 3 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 3 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 4 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 4 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 5 is published",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 5 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "zh-TW teaching deck contains at least 20 pages",
+      "passed": true
+    },
+    {
+      "check": "en lab 1 is published",
+      "passed": true
+    },
+    {
+      "check": "en lab 1 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "en lab 2 is published",
+      "passed": true
+    },
+    {
+      "check": "en lab 2 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "en lab 3 is published",
+      "passed": true
+    },
+    {
+      "check": "en lab 3 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "en lab 4 is published",
+      "passed": true
+    },
+    {
+      "check": "en lab 4 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "en lab 5 is published",
+      "passed": true
+    },
+    {
+      "check": "en lab 5 has a real screenshot",
+      "passed": true
+    },
+    {
+      "check": "en teaching deck contains at least 20 pages",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: index.html → zh-TW/",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: index.html → zh-CN/",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: index.html → en/",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../assets/fonts.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../assets/screenshots/lab-01.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../assets/screenshots/lab-02.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../assets/screenshots/lab-03.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../assets/screenshots/lab-04.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../assets/screenshots/lab-05.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-TW.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../assets/fonts.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../assets/screenshots/lab-01.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../assets/screenshots/lab-02.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../assets/screenshots/lab-03.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../assets/screenshots/lab-04.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../assets/screenshots/lab-05.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.zh-CN.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../assets/fonts.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../assets/screenshots/lab-01.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../assets/screenshots/lab-02.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../assets/screenshots/lab-03.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../assets/screenshots/lab-04.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../assets/screenshots/lab-05.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: slides/moonshot.en.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../zh-TW/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../zh-CN/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../en/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../media/cinematic.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-04.html → ../media/cinematic.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../zh-TW/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../zh-CN/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../en/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../zh-TW/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../zh-CN/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../en/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/screenshots/lab-05.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../data/plans/future.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../zh-TW/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../zh-CN/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../zh-TW/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../zh-CN/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../assets/screenshots/lab-04.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../media/cinematic.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../media/cinematic.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../media/cinematic.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../media/cinematic.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../data/plans/cinematic.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../media/cinematic.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../media/cinematic.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../media/original-score.wav",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/baseline.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/baseline.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/baseline.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/baseline.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/baseline.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/baseline.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/science.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/science.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/science.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/science.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/science.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/science.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/cinematic.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/cinematic.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/cinematic.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/cinematic.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/cinematic.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/cinematic.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/future.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/future.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/future.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/future.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/future.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../media/future.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../slides/moonshot.zh-CN.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../slides/moonshot.zh-CN.md",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/index.html → ../evidence/production.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../zh-TW/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../zh-CN/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../en/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../media/future.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-05.html → ../media/future.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../zh-TW/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../zh-CN/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../en/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../media/baseline.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-02.html → ../media/baseline.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../zh-TW/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../zh-CN/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../zh-TW/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../zh-CN/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../assets/screenshots/lab-03.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../data/plans/science.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-03.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../zh-TW/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../zh-CN/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../en/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../zh-TW/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../zh-CN/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../en/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../assets/screenshots/lab-02.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../media/baseline.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../media/baseline.zh-CN.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../media/baseline.zh-CN.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../media/baseline.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../data/plans/baseline.zh-CN.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../media/baseline.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → ../media/baseline.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-02.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../zh-TW/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../zh-CN/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../en/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../media/science.zh-CN.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-03.html → ../media/science.zh-CN.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../zh-TW/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../zh-CN/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../en/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../zh-TW/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../zh-CN/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../en/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → ../assets/screenshots/lab-01.zh-CN.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-01.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → ../zh-TW/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → ../zh-CN/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → ../en/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/studio-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../zh-TW/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../zh-CN/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../en/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../media/cinematic.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-04.html → ../media/cinematic.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../zh-TW/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../zh-CN/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../en/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../zh-TW/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../zh-CN/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../en/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/screenshots/lab-05.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../data/plans/future.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../zh-TW/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../zh-CN/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../zh-TW/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../zh-CN/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../assets/screenshots/lab-04.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../media/cinematic.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../media/cinematic.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../media/cinematic.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../media/cinematic.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../data/plans/cinematic.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../media/cinematic.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../media/cinematic.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../media/original-score.wav",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/baseline.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/baseline.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/baseline.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/baseline.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/baseline.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/baseline.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/science.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/science.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/science.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/science.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/science.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/science.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/cinematic.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/cinematic.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/cinematic.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/cinematic.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/cinematic.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/cinematic.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/future.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/future.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/future.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/future.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/future.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../media/future.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../slides/moonshot.zh-TW.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../slides/moonshot.zh-TW.md",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/index.html → ../evidence/production.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../zh-TW/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../zh-CN/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../en/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../media/future.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-05.html → ../media/future.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../zh-TW/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../zh-CN/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../en/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../media/baseline.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-02.html → ../media/baseline.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../zh-TW/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../zh-CN/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../zh-TW/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../zh-CN/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../assets/screenshots/lab-03.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../data/plans/science.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-03.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../zh-TW/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../zh-CN/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../en/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../zh-TW/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../zh-CN/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../en/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../assets/screenshots/lab-02.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../media/baseline.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../media/baseline.zh-TW.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../media/baseline.zh-TW.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../media/baseline.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../data/plans/baseline.zh-TW.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../media/baseline.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → ../media/baseline.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-02.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../zh-TW/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../zh-CN/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../en/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../media/science.zh-TW.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-03.html → ../media/science.zh-TW.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../zh-TW/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../zh-CN/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../en/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../zh-TW/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../zh-CN/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../en/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → ../assets/screenshots/lab-01.zh-TW.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-01.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → ../zh-TW/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → ../zh-CN/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → ../en/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/studio-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../zh-TW/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../zh-CN/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../en/studio-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../media/cinematic.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-04.html → ../media/cinematic.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../zh-TW/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../zh-CN/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../en/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../zh-TW/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../zh-CN/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../en/lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../assets/screenshots/lab-05.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../media/future.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../media/future.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../media/future.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../media/future.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../data/plans/future.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../media/future.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../media/future.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-05.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../zh-TW/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../zh-CN/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../zh-TW/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../zh-CN/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../assets/screenshots/lab-04.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../media/cinematic.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../media/cinematic.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../media/cinematic.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../media/cinematic.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../data/plans/cinematic.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../media/cinematic.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../media/cinematic.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → ../media/original-score.wav",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-04.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../zh-TW/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../zh-CN/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/baseline.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/baseline.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/baseline.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/baseline.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/baseline.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/baseline.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/science.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/science.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/science.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/science.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/science.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/science.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/cinematic.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/cinematic.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/cinematic.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/cinematic.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/cinematic.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/cinematic.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/future.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/future.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/future.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/future.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/future.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../media/future.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../slides/moonshot.en.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../slides/moonshot.en.md",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/index.html → ../evidence/production.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../zh-TW/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../zh-CN/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../en/studio-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../media/future.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-05.html → ../media/future.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../zh-TW/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../zh-CN/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../en/studio-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../media/baseline.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-02.html → ../media/baseline.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../zh-TW/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../zh-CN/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../zh-TW/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../zh-CN/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../assets/screenshots/lab-03.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../media/science.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../media/science.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../media/science.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../media/science.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../data/plans/science.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../media/science.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → ../media/science.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-03.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../zh-TW/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../zh-CN/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../en/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../zh-TW/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../zh-CN/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../en/lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../assets/screenshots/lab-02.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../media/baseline.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../media/baseline.en.srt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../media/baseline.en.vtt",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../media/baseline.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../data/plans/baseline.en.json",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../media/baseline.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → ../media/baseline.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-02.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../zh-TW/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../zh-CN/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../en/studio-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../media/science.en.mp4",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-03.html → ../media/science.en.jpg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../zh-TW/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../zh-CN/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../en/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → lab-04.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → lab-05.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../zh-TW/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../zh-CN/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../en/lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../en/index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → ../assets/screenshots/lab-01.en.png",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/lab-01.html → lab-02.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → ../assets/site.css",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → ../assets/site.js",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → index.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → index.html#missions",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → index.html#screening",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → index.html#resources",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → ../zh-TW/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → ../zh-CN/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → ../en/studio-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → lab-01.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: en/studio-01.html → ../assets/moon.svg",
+      "passed": true
+    },
+    {
+      "check": "zh-TW root README exists",
+      "passed": true
+    },
+    {
+      "check": "zh-TW guide exists in 02-first-launch",
+      "passed": true
+    },
+    {
+      "check": "zh-TW guide exists in 01-mission-control",
+      "passed": true
+    },
+    {
+      "check": "zh-TW guide exists in 03-science-engine",
+      "passed": true
+    },
+    {
+      "check": "zh-TW guide exists in 05-space-life-2046",
+      "passed": true
+    },
+    {
+      "check": "zh-TW guide exists in 04-cinematic-mission",
+      "passed": true
+    },
+    {
+      "check": "zh-CN root README exists",
+      "passed": true
+    },
+    {
+      "check": "zh-CN guide exists in 02-first-launch",
+      "passed": true
+    },
+    {
+      "check": "zh-CN guide exists in 01-mission-control",
+      "passed": true
+    },
+    {
+      "check": "zh-CN guide exists in 03-science-engine",
+      "passed": true
+    },
+    {
+      "check": "zh-CN guide exists in 05-space-life-2046",
+      "passed": true
+    },
+    {
+      "check": "zh-CN guide exists in 04-cinematic-mission",
+      "passed": true
+    },
+    {
+      "check": "en root README exists",
+      "passed": true
+    },
+    {
+      "check": "en guide exists in 02-first-launch",
+      "passed": true
+    },
+    {
+      "check": "en guide exists in 01-mission-control",
+      "passed": true
+    },
+    {
+      "check": "en guide exists in 03-science-engine",
+      "passed": true
+    },
+    {
+      "check": "en guide exists in 05-space-life-2046",
+      "passed": true
+    },
+    {
+      "check": "en guide exists in 04-cinematic-mission",
+      "passed": true
+    },
+    {
+      "check": "Five documented timeboxes sum to sixty minutes",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "failures": []
+}

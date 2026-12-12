@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-12-12T06:45:07.426784+00:00",
+  "source": "Actual local doctor and SDK listModels calls from GitHub Copilot App session",
+  "localChecks": {
+    "python>=3.11": true,
+    "node": true,
+    "npm": true,
+    "ffmpeg": true,
+    "ffprobe": true,
+    "copilot": true,
+    "node>=22.19": true,
+    "edge_tts": true,
+    "hyperframes": true
+  },
+  "gemini4NeonAvailable": true,
+  "python": "3.14.7",
+  "node": "v22.23.3",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "privacy": "No account tokens, host paths or personal identifiers included."
+}

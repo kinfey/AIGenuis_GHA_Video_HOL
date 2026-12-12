@@ -1,0 +1,13 @@
+{
+  "lab": 4,
+  "minutes": 15,
+  "project": "cinematic",
+  "languages": [
+    "zh-TW",
+    "zh-CN",
+    "en"
+  ],
+  "mediaDirectory": "../../docs/media/",
+  "evidence": "../../docs/evidence/production.json",
+  "note": "Media is stored once and linked from each localized lab."
+}

@@ -1,0 +1,25 @@
+{
+  "project": "future",
+  "language": "zh-TW",
+  "duration": 30,
+  "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+  "voice": "EdgeTTS 7.4.2 / zh-TW-HsiaoChenNeural",
+  "music": "Original procedural score by this workshop",
+  "visuals": "Original deterministic illustrated animation; not native model video",
+  "planSha256": "3745b8d2d4d25ceb29d72bc395ba16efa47427a4526410d8889d93b23cf908c7",
+  "videoSha256": "76621bcae9c00a92d787a8a8be9ab8c8cae782b8adbc0d50f0c4cb9119b29a1c",
+  "streams": [
+    {
+      "codec": "h264",
+      "type": "video",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "codec": "aac",
+      "type": "audio",
+      "width": null,
+      "height": null
+    }
+  ]
+}

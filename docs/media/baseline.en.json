@@ -1,0 +1,25 @@
+{
+  "project": "baseline",
+  "language": "en",
+  "duration": 30,
+  "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+  "voice": "EdgeTTS 7.4.2 / en-US-AriaNeural",
+  "music": "None",
+  "visuals": "Original deterministic illustrated animation; not native model video",
+  "planSha256": "214d7ceb81b8c8daaf514b3d933a0402f9ca1eed7010b157f6330a393ab31713",
+  "videoSha256": "7702e8b325f9c0a8092411d0c405fc49257bd01591769eba15ca70420e60492b",
+  "streams": [
+    {
+      "codec": "h264",
+      "type": "video",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "codec": "aac",
+      "type": "audio",
+      "width": null,
+      "height": null
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "project": "cinematic",
+  "lang": "zh-CN",
+  "scenes": [
+    {
+      "duration": 5,
+      "title": "任务，从地球开始",
+      "narration": "向上，带着人类最古老的好奇心。",
+      "caption": "01 / 离开 · 假想登月任务"
+    },
+    {
+      "duration": 5,
+      "title": "把世界留在窗外",
+      "narration": "横向速度，让我们进入环绕轨道。",
+      "caption": "02 / 入轨 · 不是悬停"
+    },
+    {
+      "duration": 5,
+      "title": "在寂静中远航",
+      "narration": "熄火滑行，安静也是旅程的一部分。",
+      "caption": "03 / 转移 · 原创配乐渐弱"
+    },
+    {
+      "duration": 5,
+      "title": "下一个地平线",
+      "narration": "几天之后，月球迎面而来。",
+      "caption": "04 / 接近 · 时间压缩、距离非比例"
+    },
+    {
+      "duration": 5,
+      "title": "不是坠落，是抵达",
+      "narration": "精准减速，让下降变成安全抵达。",
+      "caption": "05 / 动力下降 · 真空不传声"
+    },
+    {
+      "duration": 5,
+      "title": "为下一步留白",
+      "narration": "这是想象的登月，不是绕月的重演。",
+      "caption": "06 / 抵达 · Artemis II 是绕月任务"
+    }
+  ]
+}

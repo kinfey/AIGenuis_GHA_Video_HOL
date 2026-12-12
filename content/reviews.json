@@ -1,0 +1,19 @@
+{
+  "cinematic.zh-TW": {
+    "sourceDraft": "drafts/cinematic.zh-TW.json",
+    "model": "gemini-4-neon",
+    "source": "Actual GitHub Copilot SDK invocation",
+    "reviewed": true,
+    "changes": [
+      "Removed an unshown cockpit viewpoint from the cinematic title.",
+      "Clarified that silence refers to the external vacuum, not the cabin.",
+      "Shortened narration to fit the five-second shot budget.",
+      "Preserved six mission chapters and Artemis II flyby/non-landing distinction."
+    ],
+    "approvedRenderPlan": "plans/cinematic.zh-TW.json"
+  },
+  "otherFinalPlans": {
+    "source": "Human-reviewed teaching seeds",
+    "note": "Real SDK drafts are included separately. They are not falsely labelled as the exact render source for every localized example."
+  }
+}

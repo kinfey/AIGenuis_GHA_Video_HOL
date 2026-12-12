@@ -1,0 +1,25 @@
+{
+  "project": "science",
+  "language": "en",
+  "duration": 30,
+  "renderer": "Hyperframes 0.10.15 / HTML Canvas / FFmpeg",
+  "voice": "EdgeTTS 7.4.2 / en-US-AriaNeural",
+  "music": "None",
+  "visuals": "Original deterministic illustrated animation; not native model video",
+  "planSha256": "07cb38998201c187a261a8cd8be7f10f4607a5ef6a3a5f8035b991a57ae2a871",
+  "videoSha256": "2f15b213ef2c2df8a100c5e977eeafddbac8f47d4d600534af21c9b0ea598f50",
+  "streams": [
+    {
+      "codec": "h264",
+      "type": "video",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "codec": "aac",
+      "type": "audio",
+      "width": null,
+      "height": null
+    }
+  ]
+}
