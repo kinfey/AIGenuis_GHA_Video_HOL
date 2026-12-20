@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDERS = ["01-mission-control", "02-first-launch", "03-science-engine", "04-cinematic-mission", "05-space-life-2046"]
+FOLDERS = ["01-environment-check", "02-first-launch", "03-science-engine", "04-cinematic-mission", "05-space-life-2046"]
 MINUTES = [10, 8, 20, 12, 10]
 PROJECTS = [None, "baseline", "science", "cinematic", "future"]
 FILES = {"en": "README.md", "zh-CN": "README.zh-CN.md", "zh-TW": "README.zh-TW.md"}

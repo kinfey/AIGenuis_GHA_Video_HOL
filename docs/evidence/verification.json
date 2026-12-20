@@ -3971,11 +3971,11 @@
       "passed": true
     },
     {
-      "check": "en guide exists in 01-mission-control",
+      "check": "en guide exists in 03-science-engine",
       "passed": true
     },
     {
-      "check": "en guide exists in 03-science-engine",
+      "check": "en guide exists in 01-environment-check",
       "passed": true
     },
     {
@@ -3995,11 +3995,11 @@
       "passed": true
     },
     {
-      "check": "zh-CN guide exists in 01-mission-control",
+      "check": "zh-CN guide exists in 03-science-engine",
       "passed": true
     },
     {
-      "check": "zh-CN guide exists in 03-science-engine",
+      "check": "zh-CN guide exists in 01-environment-check",
       "passed": true
     },
     {
@@ -4019,11 +4019,11 @@
       "passed": true
     },
     {
-      "check": "zh-TW guide exists in 01-mission-control",
+      "check": "zh-TW guide exists in 03-science-engine",
       "passed": true
     },
     {
-      "check": "zh-TW guide exists in 03-science-engine",
+      "check": "zh-TW guide exists in 01-environment-check",
       "passed": true
     },
     {
@@ -4047,11 +4047,11 @@
       "passed": true
     },
     {
-      "check": "Default guide in 01-mission-control is English",
+      "check": "Default guide in 03-science-engine is English",
       "passed": true
     },
     {
-      "check": "Default guide in 03-science-engine is English",
+      "check": "Default guide in 01-environment-check is English",
       "passed": true
     },
     {

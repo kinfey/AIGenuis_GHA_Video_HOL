@@ -6,12 +6,12 @@ You'll take a request from a first attempt to a repeatable production workflow i
 
 ## Seven slides for the walkthrough
 
-Each time includes the slide and the hands-on activity. The first two minutes are part of Mission Control.
+Each time includes the slide and the hands-on activity. The first two minutes are part of Lab 1.
 
 | Time | Slide | What you'll see | What you'll try |
 |---|---|---|---|
 | 00–02 | 1. From a prompt to a finished film | One [NASA fact](https://science.nasa.gov/moon/facts/), a storyboard row and the corresponding frame from a labelled example. | Pick a fact to follow through the script, voiceover and subtitles. |
-| 02–10 | 2. How does Copilot know what to use? | The `instructions` field in [github-app.yml](.github/github-app.yml), the [Mission Control skill](.github/skills/mission-control/SKILL.md) and your setup report. | [Check your setup](labs/01-mission-control/README.md). Review the proposed changes, approve only what you need and choose an available SDK model. |
+| 02–10 | 2. How does Copilot know what to use? | The `instructions` field in [github-app.yml](.github/github-app.yml), the [environment-check skill](.github/skills/environment-check/SKILL.md) and your setup report. | [Check your setup](labs/01-environment-check/README.md). Review the proposed changes, approve only what you need and choose an available SDK model. |
 | 10–18 | 3. What happens with just a prompt? | Three columns: what Copilot explained, what it ran and what it produced. | [Try the simple request](labs/02-first-launch/README.md). Note which tools Copilot found and where it needed help. Try the follow-up only if it fails, then use the local example if needed. |
 | 18–30 | 4. Turn your request into a skill | Your request beside the selected project, language and six scenes. | [Create `produce-video`](labs/03-science-engine/README.md). Ask for a clearer explanation of coasting. Approve the revision and listen for it in the English cut. |
 | 30–38 | 5. Change the copy, keep the process | The same scene in English, Simplified Chinese and Traditional Chinese. | Simplify the explanation of orbit. Review the three versions and compare their timing with the first cut. |
@@ -20,7 +20,7 @@ Each time includes the slide and the hands-on activity. The first two minutes ar
 
 ## How the pieces fit together
 
-The Microsoft Copilot Harness uses the repository instructions in `.github/github-app.yml` after you accept the configuration. Mission Control is the only workshop skill supplied at the start. A skill mentioned in a lab isn't available until its `.github/skills/<name>/SKILL.md` exists.
+The Microsoft Copilot Harness uses the repository instructions in `.github/github-app.yml` after you accept the configuration. `environment-check` is the only workshop skill supplied at the start. A skill mentioned in a lab isn't available until its `.github/skills/<name>/SKILL.md` exists.
 
 **Stay in the same local session for all five labs.** After saving each new skill, send `/skills reload` and then `/skills` in the chat. Confirm its name appears before you use it. You don't need to commit, change branches or open another session. [GitHub's App command reference](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) covers reloading skills.
 

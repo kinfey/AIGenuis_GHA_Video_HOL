@@ -1,6 +1,8 @@
-"""Check local prerequisites without installing software or calling services."""
+"""Check local prerequisites offline unless a speech test is requested."""
 import argparse
+import asyncio
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from html import escape
 from importlib import metadata
 import importlib.util
@@ -12,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 READY, MISSING, ATTENTION, UNKNOWN = "Ready", "Missing", "Needs attention", "Not checked"
@@ -126,55 +129,109 @@ def local_checks():
     return checks
 
 
-def report(checks):
+def speech_check(checks):
+    name = "EdgeTTS connectivity"
+    if any(checks[key].status != READY for key in ("edge_tts", "ffmpeg")):
+        return Check(name, "—", UNKNOWN, "Check EdgeTTS and FFmpeg before testing speech.")
+    try:
+        import edge_tts
+        from aiohttp import ClientError
+        if __package__:
+            from .render import VOICES, verify_audio
+        else:
+            from render import VOICES, verify_audio
+    except ImportError:
+        return Check(name, "—", ATTENTION, "Check the project Python dependencies.")
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / "speech.mp3"
+        try:
+            speech = edge_tts.Communicate("The Moon orbits Earth.", VOICES["en"], rate="+15%")
+            asyncio.run(asyncio.wait_for(speech.save(str(path)), timeout=20))
+        except (OSError, ClientError, edge_tts.exceptions.EdgeTTSException) as error:
+            return Check(name, "—", ATTENTION, f"Speech request failed ({type(error).__name__}). Check network access.")
+        try:
+            verify_audio(path)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            return Check(name, "—", ATTENTION, "FFmpeg could not verify audible speech.")
+    return Check(name, VOICES["en"], READY, "FFmpeg verified audible audio from EdgeTTS.")
+
+
+def report(checks, speech=None):
     access = [
         ("App sign-in", "Check the App account."),
         ("App model picker", "Inspect the picker separately from the SDK."),
         ("CLI sign-in", "Check the Copilot CLI account."),
         ("SDK model access", "Approve --list and confirm a returned model ID."),
-        ("EdgeTTS connectivity", "Ask before testing speech with public text."),
         ("video-studio canvas", "Ask the App to inspect canvas capabilities."),
         ("Lab 5 dynamic workflow", "Ask the App to list registered workflows."),
     ]
     rows = list(checks.values()) + [Check(name, "—", UNKNOWN, action) for name, action in access]
+    rows.append(speech or Check("EdgeTTS connectivity", "—", UNKNOWN, "Approve a public speech test."))
+    evidence = {
+        "recordedAt": datetime.now(timezone.utc).isoformat(),
+        "source": "Local environment check",
+        "localChecks": {key: row.status == READY if row.status != UNKNOWN else None
+                        for key, row in checks.items()},
+        "versions": {key: row.version for key, row in checks.items() if row.version != "—"},
+        "edgeTtsConnectivity": rows[-1].status,
+    }
+    assets = ROOT / "docs/assets"
+    styles = (assets / "site.css").read_text(encoding="utf-8").removeprefix('@import url("./fonts.css");')
+    moon = (assets / "moon.svg").read_text(encoding="utf-8")
     body = "\n".join(
         f'<tr><th scope="row">{escape(row.name)}</th><td>{escape(row.version)}</td>'
         f'<td data-status="{row.status}">{row.status}</td><td>{escape(row.action)}</td></tr>'
         for row in rows
     )
-    return """<!doctype html>
+    return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Mission Control | Setup</title>
-<style>
-body{max-width:64rem;margin:4vw auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#132943}
-table{border-collapse:collapse;width:100%}th,td{padding:.6rem;text-align:left;border-bottom:1px solid #ccd7de}
-thead{background:#132943;color:white}[data-status]{font-weight:bold;color:#983b08}
-[data-status="Ready"]{color:#006649}[data-status="Not checked"]{color:#506073}
-main{overflow:auto}
+<title>Environment check | Lab 1</title>
+<style>{styles}
+.studio-grid svg{{width:100%;height:auto;max-width:300px;justify-self:center}}
+.inspect-panel pre,.inspect-panel table{{font-size:14px}}
+.results{{margin-top:24px;overflow:auto}}
+[data-status]{{color:#ffac86}}[data-status="Ready"]{{color:var(--mint)}}
+[data-status="Not checked"]{{color:var(--muted)}}
+@media(max-width:1000px){{.studio-grid{{grid-template-columns:24% minmax(0,1fr);gap:16px}}}}
+@media(max-width:650px){{.studio-grid{{grid-template-columns:1fr}}.studio-grid svg{{max-width:120px}}}}
 </style>
-<h1>Mission Control</h1><p>Review the results in chat before approving any installation.
-Installed packages don't confirm sign-in, model access or connectivity.</p>
-<main><table><thead><tr><th>Requirement</th><th>Detected version</th><th>Status</th>
+<header class="nav"><div class="wrap"><span class="brand">MOONSHOT / LAB</span>
+<a class="button" href="../docs/en/lab-01.html">Open Lab 1 ↗</a></div></header>
+<main class="wrap studio"><div class="studio-heading"><div><span class="label">THIS COMPUTER</span>
+<h1>01 / Environment check</h1></div></div>
+<p>Review the results before approving any installation. See <a href="#checks">individual checks ↓</a> for next steps.</p>
+<div class="studio-grid">{moon}<section class="inspect-panel"><h2>Recorded environment check</h2>
+<pre>{escape(json.dumps(evidence, indent=2), quote=False)}</pre>
+<p class="studio-notice">Copilot App → Copilot SDK → Hyperframes → EdgeTTS → FFmpeg</p></section></div>
+<section id="checks" class="inspect-panel results"><h2>Individual checks</h2>
+<p>Installed packages don't confirm sign-in, model access or connectivity.</p>
+<table><thead><tr><th>Requirement</th><th>Version or ID</th><th>Status</th>
 <th>Suggested action</th></tr></thead><tbody>
-""" + body + "\n</tbody></table></main></html>\n"
+{body}
+</tbody></table></section></main></html>
+"""
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", action="store_true", help="Write work/setup.html")
+    parser.add_argument("--test-speech", action="store_true", help="Send 'The Moon orbits Earth.' to EdgeTTS and verify audio")
     args = parser.parse_args()
     results = local_checks()
+    speech = speech_check(results) if args.test_speech else None
     checks = {key: row.status == READY for key, row in results.items()}
     checks["node>=22.19"] = checks["node"]
     checks["node"] = results["node"].status != MISSING
     print(json.dumps(checks, indent=2))
+    if speech:
+        print(f"{speech.name}: {speech.status}. {speech.action}")
     if args.html:
         path = ROOT / "work/setup.html"
         path.parent.mkdir(exist_ok=True)
-        path.write_text(report(results), encoding="utf-8")
+        path.write_text(report(results, speech), encoding="utf-8")
         print("Wrote work/setup.html")
-    print("App, account, SDK model access and speech connectivity require separate checks.")
-    return 0 if all(checks.values()) else 1
+    print("App, account and SDK model access require separate checks.")
+    return 0 if all(checks.values()) and (not speech or speech.status == READY) else 1
 
 
 if __name__ == "__main__":

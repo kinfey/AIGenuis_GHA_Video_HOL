@@ -27,6 +27,18 @@ class DoctorTests(unittest.TestCase):
         self.assertEqual(path, doctor.ROOT / "work/setup.html")
         self.assertIn('Node.js ≥22.19</th><td>—</td><td data-status="Missing"', page)
         self.assertIn('SDK model access</th><td>—</td><td data-status="Not checked"', page)
+        self.assertIn('Recorded environment check', page)
+        self.assertIn('"node": false', page)
+        self.assertIn('"edgeTtsConnectivity": "Not checked"', page)
+
+    def test_speech_check_requires_audible_audio(self):
+        checks = {key: doctor.Check(key, "1", doctor.READY, "") for key in ("edge_tts", "ffmpeg")}
+        with patch("edge_tts.Communicate.save"), patch("engine.render.verify_audio") as verify:
+            verify.side_effect = ValueError("silent")
+            self.assertEqual(doctor.speech_check(checks).status, doctor.ATTENTION)
+            verify.side_effect = None
+            self.assertEqual(doctor.speech_check(checks).status, doctor.READY)
+        self.assertEqual(verify.call_count, 2)
 
     def test_failed_command_and_old_node_do_not_block_other_checks(self):
         def version(path, flag):

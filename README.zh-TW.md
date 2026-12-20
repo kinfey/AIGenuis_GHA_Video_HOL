@@ -14,7 +14,7 @@
 
 | # | Lab | 分鐘 | 檢查結果 |
 |---|---|---|---|
-| 01 | [任務控制中心：檢查環境設定](labs/01-mission-control/README.zh-TW.md) | 10 | 檢查工具 |
+| 01 | [環境檢查](labs/01-environment-check/README.zh-TW.md) | 10 | 檢查工具 |
 | 02 | [首次發射：試用一則提示詞](labs/02-first-launch/README.zh-TW.md) | 8 | 觀察 Copilot 如何工作 |
 | 03 | [太空科普：建立影片製作技能](labs/03-science-engine/README.zh-TW.md) | 20 | 審核並翻譯分鏡腳本 |
 | 04 | [用電影鏡頭呈現探月任務：選擇風格](labs/04-cinematic-mission/README.zh-TW.md) | 12 | 串接兩個章節 |

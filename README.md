@@ -14,7 +14,7 @@ Your storyboard goes to the selected model and your narration goes to EdgeTTS. U
 
 | # | Lab | minutes | Check your result |
 |---|---|---|---|
-| 01 | [Mission control: check your setup](labs/01-mission-control/README.md) | 10 | Check your tools |
+| 01 | [Environment check](labs/01-environment-check/README.md) | 10 | Check your tools |
 | 02 | [First launch: try one prompt](labs/02-first-launch/README.md) | 8 | Watch Copilot work |
 | 03 | [Science aboard: create a production skill](labs/03-science-engine/README.md) | 20 | Approve and translate a storyboard |
 | 04 | [A cinematic mission: choose a style](labs/04-cinematic-mission/README.md) | 12 | Join two chapters |

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。">
-<meta name="theme-color" content="#070b10"><title>任务控制中心：检查环境 · MOONSHOT</title>
+<meta name="theme-color" content="#070b10"><title>环境检查 · MOONSHOT</title>
 <link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
 </head><body><a class="skip" href="#main">跳到主要内容</a>
@@ -12,18 +12,19 @@
 <nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任务</a><a href="index.html#screening">作品放映室</a>
 <a href="index.html#resources">课程资源</a><div class="language" aria-label="Language"><a href="../en/lab-01.html" lang="en" >EN</a><a href="../zh-CN/lab-01.html" lang="zh-CN" aria-current="page" >简</a><a href="../zh-TW/lab-01.html" lang="zh-TW" >繁</a></div></nav></div></header>
 <main id="main" class="wrap lesson-grid">
-<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任务总览 ↗</a><a href="lab-01.html" aria-current=page>01 / 任务控制中心：检查环境</a><a href="lab-02.html" >02 / 首次发射：试用一条提示词</a><a href="lab-03.html" >03 / 太空科普：创建视频制作技能</a><a href="lab-04.html" >04 / 用电影镜头讲述探月任务：选择风格</a><a href="lab-05.html" >05 / 地球之外的生活：运行 Video Studio</a></aside>
-<article class="prose"><h1>01 · 任务控制中心：检查环境</h1>
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任务总览 ↗</a><a href="lab-01.html" aria-current=page>01 / 环境检查</a><a href="lab-02.html" >02 / 首次发射：试用一条提示词</a><a href="lab-03.html" >03 / 太空科普：创建视频制作技能</a><a href="lab-04.html" >04 / 用电影镜头讲述探月任务：选择风格</a><a href="lab-05.html" >05 / 地球之外的生活：运行 Video Studio</a></aside>
+<article class="prose"><h1>01 · 环境检查</h1>
 <p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../zh-CN/index.html">工作坊概览</a></p>
 <p><strong>10 分钟 · 开始制作视频前，先检查已安装的工具并选择模型。</strong></p>
-<p>登录 <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>，在本地会话中打开这个仓库。先查看 <code>.github/github-app.yml</code> 和 Video Studio 扩展，再决定是否信任它们。该 YAML 文件为 Microsoft Copilot Harness 提供本项目的操作说明。<code>mission-control</code> 技能只描述一项任务：检查你的环境。</p>
+<p>登录 <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>，在本地会话中打开这个仓库。先查看 <code>.github/github-app.yml</code> 和 Video Studio 扩展，再决定是否信任它们。该 YAML 文件为 Microsoft Copilot Harness 提供本项目的操作说明。<code>environment-check</code> 技能只描述一项任务：检查你的环境。</p>
 <h2>在 Copilot 中发送以下提示词</h2>
-<pre><code class="language-text">运行 mission-control 技能。安装任何东西之前，先在 HTML 查看器中打开 work/setup.html 给我看。问我想安装哪些缺失的工具或组件。
+<pre><code class="language-text">运行 environment-check 技能。安装任何东西之前，先在 HTML 查看器中打开 work/setup.html 给我看。问我想安装哪些缺失的工具或组件。
 </code></pre>
 <ol>
 <li>阅读报告。<strong>Missing</strong> 表示未找到相应工具。<strong>Needs attention</strong> 表示检查失败或版本不兼容。<strong>Not checked</strong> 表示你还需要验证访问权限。</li>
 <li>查看建议执行的命令。只批准你想做的更改，然后让 Copilot 刷新报告。</li>
 <li>如果你准备好连接 Copilot，就允许运行模型检查。优先选择 Gemini 4 Neon；如果不可用，请从 SDK 列表中选择其他模型。App 中的模型选择器是独立的。</li>
+<li>如需测试旁白，请允许 Copilot 将“The Moon orbits Earth.”发送到 EdgeTTS。在刷新后的报告中查看 <strong>EdgeTTS connectivity</strong>。<strong>Ready</strong> 表示 FFmpeg 检测到了可听的音频，而不仅是安装了软件包。</li>
 <li>让 Copilot 确认 <code>video-studio</code> 画布和 <code>life-beyond-earth</code> 动态工作流是否可用。先不要运行它们。</li>
 </ol>
 <h2>检查结果</h2>

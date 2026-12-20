@@ -3,7 +3,7 @@
   "title": "AI 影片工作室：從創意到自動化工作流程",
   "tagline": "在 GitHub Copilot App 中製作一支 60 秒的探月科普短片。",
   "intro": "先用一句話說出你的需求，再建立兩個技能，讓 Copilot 根據你的回饋撰寫分鏡腳本、錄製旁白、製作動畫並加上字幕。最後，再用這兩個技能製作一部以 2046 年為背景的喜劇短片。",
-  "titles": ["任務控制中心：檢查環境設定", "首次發射：試用一則提示詞", "太空科普：建立影片製作技能", "用電影鏡頭呈現探月任務：選擇風格", "地球以外的生活：執行 Video Studio"],
+  "titles": ["環境檢查", "首次發射：試用一則提示詞", "太空科普：建立影片製作技能", "用電影鏡頭呈現探月任務：選擇風格", "地球以外的生活：執行 Video Studio"],
   "roles": ["檢查工具", "觀察 Copilot 如何工作", "審核並翻譯分鏡腳本", "串接兩個章節", "執行動態工作流程"],
   "setup": "## 開始之前\n\n請預留 60 分鐘，包含設定環境的時間。你需要 GitHub 帳號、Copilot 使用權限、網路連線，以及約 2 GB 的可用磁碟空間。請在 GitHub Copilot App 的本機工作階段中開啟整個存放庫。全程使用同一個工作階段，才能繼續使用新建立的技能和檔案。\n\n分鏡腳本會傳送給你選擇的模型，旁白文字則會傳送給 EdgeTTS。請使用公開資料。呼叫模型可能會用到訂閱方案的額度。如果設定環境超過 10 分鐘，請搭配下方的範例繼續練習。",
   "overview": "## 你將製作什麼\n\n你將把兩個各 30 秒的章節串成一支短片，介紹太空船如何抵達月球，以及假設要在月球上著陸，過程會是什麼樣子。Artemis II 是飛掠月球的任務。登月情節和 2046 年的故事都是虛構的。\n\nCopilot 會協助你撰寫腳本。專案會用程式繪製場景，並將旁白與原創配樂混音。技能儲存在 `.github/skills/`，影片則儲存在 `work/`。下方的範例都已事先算繪完成。",
@@ -18,9 +18,9 @@
   "labs": [
     {
       "objective": "開始製作影片前，先確認已安裝哪些工具，並選擇模型。",
-      "before": "登入 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本機工作階段中開啟這個存放庫。先檢閱 `.github/github-app.yml` 和 Video Studio 擴充功能，再決定是否信任它們。這份 YAML 檔案提供 Microsoft Copilot Harness 在此專案中使用的指示。`mission-control` 技能只說明一項任務：檢查你的環境設定。",
-      "prompt": "執行 mission-control 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。",
-      "body": "1. 閱讀報告。**Missing** 表示找不到該工具。**Needs attention** 表示檢查失敗或版本不相容。**Not checked** 表示你還需要確認存取權限。\n2. 檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。\n3. 如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。\n4. 請 Copilot 確認 `video-studio` 畫布和 `life-beyond-earth` 動態工作流程是否可用。先不要執行。",
+      "before": "登入 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本機工作階段中開啟這個存放庫。先檢閱 `.github/github-app.yml` 和 Video Studio 擴充功能，再決定是否信任它們。這份 YAML 檔案提供 Microsoft Copilot Harness 在此專案中使用的指示。`environment-check` 技能只說明一項任務：檢查你的環境設定。",
+      "prompt": "執行 environment-check 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。",
+      "body": "1. 閱讀報告。**Missing** 表示找不到該工具。**Needs attention** 表示檢查失敗或版本不相容。**Not checked** 表示你還需要確認存取權限。\n2. 檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。\n3. 如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。\n4. 若要測試旁白，請允許 Copilot 將「The Moon orbits Earth.」傳送至 EdgeTTS。在更新後的報告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 偵測到了可聽見的音訊，而不只是安裝了套件。\n5. 請 Copilot 確認 `video-studio` 畫布和 `life-beyond-earth` 動態工作流程是否可用。先不要執行。",
       "checks": ["開啟 `work/model.txt`，確認裡面的模型 ID 與你選擇的一致。"],
       "troubles": "如果模型清單是空的，請確認你是否已登入 Copilot CLI。如果到了第 10 分鐘還是無法繼續，接下來的實作請搭配預先算繪的範例進行。"
     },

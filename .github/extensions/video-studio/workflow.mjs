@@ -25,9 +25,9 @@ export async function inputs(root) {
         || !/^description:\s*\S/m.test(header)) throw new Error(`Check the name and description in ${file}`);
     skills.push(skill);
   }
-  const model = await text(join(root, "work/model.txt"), "Run Mission Control in Lab 1 to choose a model.");
+  const model = await text(join(root, "work/model.txt"), "Run environment-check in Lab 1 to choose a model.");
   const style = await text(join(root, "work/style.md"), "Complete Lab 4 to save work/style.md.");
-  if (!model || /\s/.test(model)) throw new Error("Confirm your model in Mission Control.");
+  if (!model || /\s/.test(model)) throw new Error("Confirm your model with environment-check.");
   if (!style) throw new Error("Approve your style instructions in Lab 4.");
   return { model, style, skills };
 }

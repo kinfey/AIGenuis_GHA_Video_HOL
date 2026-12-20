@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Build a 60-second lunar science recap in GitHub Copilot App.">
-<meta name="theme-color" content="#070b10"><title>Mission control: check your setup · MOONSHOT</title>
+<meta name="theme-color" content="#070b10"><title>Environment check · MOONSHOT</title>
 <link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
@@ -12,18 +12,19 @@
 <nav class="navlinks" aria-label="Main"><a href="index.html#missions">The missions</a><a href="index.html#screening">Screening room</a>
 <a href="index.html#resources">Resources</a><div class="language" aria-label="Language"><a href="../en/lab-01.html" lang="en" aria-current="page" >EN</a><a href="../zh-CN/lab-01.html" lang="zh-CN" >简</a><a href="../zh-TW/lab-01.html" lang="zh-TW" >繁</a></div></nav></div></header>
 <main id="main" class="wrap lesson-grid">
-<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" aria-current=page>01 / Mission control: check your setup</a><a href="lab-02.html" >02 / First launch: try one prompt</a><a href="lab-03.html" >03 / Science aboard: create a production skill</a><a href="lab-04.html" >04 / A cinematic mission: choose a style</a><a href="lab-05.html" >05 / Life beyond Earth: run Video Studio</a></aside>
-<article class="prose"><h1>01 · Mission control: check your setup</h1>
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" aria-current=page>01 / Environment check</a><a href="lab-02.html" >02 / First launch: try one prompt</a><a href="lab-03.html" >03 / Science aboard: create a production skill</a><a href="lab-04.html" >04 / A cinematic mission: choose a style</a><a href="lab-05.html" >05 / Life beyond Earth: run Video Studio</a></aside>
+<article class="prose"><h1>01 · Environment check</h1>
 <p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
 <p><strong>10 minutes · Find out what’s installed and choose a model before you start making videos.</strong></p>
-<p>Sign in to <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>. Open this repository in a local session. Review <code>.github/github-app.yml</code> and the Video Studio extension before you decide whether to trust them. The YAML gives the Microsoft Copilot Harness instructions for this project. The <code>mission-control</code> skill describes one task: checking your setup.</p>
+<p>Sign in to <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>. Open this repository in a local session. Review <code>.github/github-app.yml</code> and the Video Studio extension before you decide whether to trust them. The YAML gives the Microsoft Copilot Harness instructions for this project. The <code>environment-check</code> skill describes one task: checking your setup.</p>
 <h2>Send this in Copilot</h2>
-<pre><code class="language-text">Run the mission-control skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.
+<pre><code class="language-text">Run the environment-check skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.
 </code></pre>
 <ol>
 <li>Read the report. <strong>Missing</strong> means a tool wasn't found. <strong>Needs attention</strong> means a check failed or a version is incompatible. <strong>Not checked</strong> means you still need to verify access.</li>
 <li>Review the proposed commands. Approve only the changes you want, then ask Copilot to refresh the report.</li>
 <li>Allow the model check if you're ready to connect to Copilot. Choose Gemini 4 Neon if available, or pick another model from the SDK list. The App's model picker is separate.</li>
+<li>To test narration, let Copilot send “The Moon orbits Earth.” to EdgeTTS. Check <strong>EdgeTTS connectivity</strong> in the refreshed report. <strong>Ready</strong> means FFmpeg detected audible audio, not just that the package is installed.</li>
 <li>Ask Copilot to confirm that the <code>video-studio</code> canvas and <code>life-beyond-earth</code> dynamic workflow are available. Don't run them yet.</li>
 </ol>
 <h2>Check your result</h2>

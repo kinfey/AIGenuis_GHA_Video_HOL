@@ -6,7 +6,7 @@
       "tagline": "Build a 60-second lunar science recap in GitHub Copilot App.",
       "intro": "Start with a one-line request. Then create two skills that turn your feedback into a storyboard, voiceover, animation and subtitles. Use them again to make a comedy set in 2046.",
       "titles": [
-        "Mission control: check your setup",
+        "Environment check",
         "First launch: try one prompt",
         "Science aboard: create a production skill",
         "A cinematic mission: choose a style",
@@ -32,9 +32,9 @@
       "labs": [
         {
           "objective": "Find out what’s installed and choose a model before you start making videos.",
-          "before": "Sign in to [GitHub Copilot App](https://github.com/features/ai/github-app). Open this repository in a local session. Review `.github/github-app.yml` and the Video Studio extension before you decide whether to trust them. The YAML gives the Microsoft Copilot Harness instructions for this project. The `mission-control` skill describes one task: checking your setup.",
-          "prompt": "Run the mission-control skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.",
-          "body": "1. Read the report. **Missing** means a tool wasn't found. **Needs attention** means a check failed or a version is incompatible. **Not checked** means you still need to verify access.\n2. Review the proposed commands. Approve only the changes you want, then ask Copilot to refresh the report.\n3. Allow the model check if you're ready to connect to Copilot. Choose Gemini 4 Neon if available, or pick another model from the SDK list. The App's model picker is separate.\n4. Ask Copilot to confirm that the `video-studio` canvas and `life-beyond-earth` dynamic workflow are available. Don't run them yet.",
+          "before": "Sign in to [GitHub Copilot App](https://github.com/features/ai/github-app). Open this repository in a local session. Review `.github/github-app.yml` and the Video Studio extension before you decide whether to trust them. The YAML gives the Microsoft Copilot Harness instructions for this project. The `environment-check` skill describes one task: checking your setup.",
+          "prompt": "Run the environment-check skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.",
+          "body": "1. Read the report. **Missing** means a tool wasn't found. **Needs attention** means a check failed or a version is incompatible. **Not checked** means you still need to verify access.\n2. Review the proposed commands. Approve only the changes you want, then ask Copilot to refresh the report.\n3. Allow the model check if you're ready to connect to Copilot. Choose Gemini 4 Neon if available, or pick another model from the SDK list. The App's model picker is separate.\n4. To test narration, let Copilot send “The Moon orbits Earth.” to EdgeTTS. Check **EdgeTTS connectivity** in the refreshed report. **Ready** means FFmpeg detected audible audio, not just that the package is installed.\n5. Ask Copilot to confirm that the `video-studio` canvas and `life-beyond-earth` dynamic workflow are available. Don't run them yet.",
           "checks": [
             "Open `work/model.txt` and confirm it contains the model ID you chose."
           ],
@@ -89,7 +89,7 @@
       "tagline": "在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。",
       "intro": "先用一句话提出需求，再创建两个技能，让 Copilot 根据你的反馈编写分镜脚本、录制旁白、制作动画并配上字幕。最后，复用这两个技能，制作一部以 2046 年为背景的喜剧短片。",
       "titles": [
-        "任务控制中心：检查环境",
+        "环境检查",
         "首次发射：试用一条提示词",
         "太空科普：创建视频制作技能",
         "用电影镜头讲述探月任务：选择风格",
@@ -115,9 +115,9 @@
       "labs": [
         {
           "objective": "开始制作视频前，先检查已安装的工具并选择模型。",
-          "before": "登录 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本地会话中打开这个仓库。先查看 `.github/github-app.yml` 和 Video Studio 扩展，再决定是否信任它们。该 YAML 文件为 Microsoft Copilot Harness 提供本项目的操作说明。`mission-control` 技能只描述一项任务：检查你的环境。",
-          "prompt": "运行 mission-control 技能。安装任何东西之前，先在 HTML 查看器中打开 work/setup.html 给我看。问我想安装哪些缺失的工具或组件。",
-          "body": "1. 阅读报告。**Missing** 表示未找到相应工具。**Needs attention** 表示检查失败或版本不兼容。**Not checked** 表示你还需要验证访问权限。\n2. 查看建议执行的命令。只批准你想做的更改，然后让 Copilot 刷新报告。\n3. 如果你准备好连接 Copilot，就允许运行模型检查。优先选择 Gemini 4 Neon；如果不可用，请从 SDK 列表中选择其他模型。App 中的模型选择器是独立的。\n4. 让 Copilot 确认 `video-studio` 画布和 `life-beyond-earth` 动态工作流是否可用。先不要运行它们。",
+          "before": "登录 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本地会话中打开这个仓库。先查看 `.github/github-app.yml` 和 Video Studio 扩展，再决定是否信任它们。该 YAML 文件为 Microsoft Copilot Harness 提供本项目的操作说明。`environment-check` 技能只描述一项任务：检查你的环境。",
+          "prompt": "运行 environment-check 技能。安装任何东西之前，先在 HTML 查看器中打开 work/setup.html 给我看。问我想安装哪些缺失的工具或组件。",
+          "body": "1. 阅读报告。**Missing** 表示未找到相应工具。**Needs attention** 表示检查失败或版本不兼容。**Not checked** 表示你还需要验证访问权限。\n2. 查看建议执行的命令。只批准你想做的更改，然后让 Copilot 刷新报告。\n3. 如果你准备好连接 Copilot，就允许运行模型检查。优先选择 Gemini 4 Neon；如果不可用，请从 SDK 列表中选择其他模型。App 中的模型选择器是独立的。\n4. 如需测试旁白，请允许 Copilot 将“The Moon orbits Earth.”发送到 EdgeTTS。在刷新后的报告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 检测到了可听的音频，而不仅是安装了软件包。\n5. 让 Copilot 确认 `video-studio` 画布和 `life-beyond-earth` 动态工作流是否可用。先不要运行它们。",
           "checks": [
             "打开 `work/model.txt`，确认其中的模型 ID 与你选择的一致。"
           ],
@@ -172,7 +172,7 @@
       "tagline": "在 GitHub Copilot App 中製作一支 60 秒的探月科普短片。",
       "intro": "先用一句話說出你的需求，再建立兩個技能，讓 Copilot 根據你的回饋撰寫分鏡腳本、錄製旁白、製作動畫並加上字幕。最後，再用這兩個技能製作一部以 2046 年為背景的喜劇短片。",
       "titles": [
-        "任務控制中心：檢查環境設定",
+        "環境檢查",
         "首次發射：試用一則提示詞",
         "太空科普：建立影片製作技能",
         "用電影鏡頭呈現探月任務：選擇風格",
@@ -198,9 +198,9 @@
       "labs": [
         {
           "objective": "開始製作影片前，先確認已安裝哪些工具，並選擇模型。",
-          "before": "登入 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本機工作階段中開啟這個存放庫。先檢閱 `.github/github-app.yml` 和 Video Studio 擴充功能，再決定是否信任它們。這份 YAML 檔案提供 Microsoft Copilot Harness 在此專案中使用的指示。`mission-control` 技能只說明一項任務：檢查你的環境設定。",
-          "prompt": "執行 mission-control 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。",
-          "body": "1. 閱讀報告。**Missing** 表示找不到該工具。**Needs attention** 表示檢查失敗或版本不相容。**Not checked** 表示你還需要確認存取權限。\n2. 檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。\n3. 如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。\n4. 請 Copilot 確認 `video-studio` 畫布和 `life-beyond-earth` 動態工作流程是否可用。先不要執行。",
+          "before": "登入 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本機工作階段中開啟這個存放庫。先檢閱 `.github/github-app.yml` 和 Video Studio 擴充功能，再決定是否信任它們。這份 YAML 檔案提供 Microsoft Copilot Harness 在此專案中使用的指示。`environment-check` 技能只說明一項任務：檢查你的環境設定。",
+          "prompt": "執行 environment-check 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。",
+          "body": "1. 閱讀報告。**Missing** 表示找不到該工具。**Needs attention** 表示檢查失敗或版本不相容。**Not checked** 表示你還需要確認存取權限。\n2. 檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。\n3. 如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。\n4. 若要測試旁白，請允許 Copilot 將「The Moon orbits Earth.」傳送至 EdgeTTS。在更新後的報告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 偵測到了可聽見的音訊，而不只是安裝了套件。\n5. 請 Copilot 確認 `video-studio` 畫布和 `life-beyond-earth` 動態工作流程是否可用。先不要執行。",
           "checks": [
             "開啟 `work/model.txt`，確認裡面的模型 ID 與你選擇的一致。"
           ],
@@ -252,7 +252,7 @@
   },
   "defaultLanguage": "en",
   "folders": [
-    "01-mission-control",
+    "01-environment-check",
     "02-first-launch",
     "03-science-engine",
     "04-cinematic-mission",
