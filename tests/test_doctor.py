@@ -1,12 +1,66 @@
 import io
 import json
 import subprocess
+import sys
+import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 from engine import doctor
+
+with patch.object(sys, "path", [str(doctor.ROOT / ".github/skills/environment-check/scripts"), *sys.path]):
+    import check
+
+
+class SkillTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        self.work = root / "work"
+        self.model = self.work / "model.txt"
+        self.enterContext(patch.object(check, "ROOT", root))
+        self.enterContext(patch.object(doctor, "local_checks", return_value={}))
+        self.run_check()
+
+    def run_check(self, *flags):
+        with patch.object(sys, "argv", ["check.py", *flags]), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return check.main()
+
+    def test_selection_and_speech_keep_results_without_repeating_service_calls(self):
+        speech = doctor.Check("EdgeTTS connectivity", "voice", doctor.READY, "Verified")
+        with patch.object(check, "list_models", return_value={"chosen": "Example"}) as models, \
+                patch.object(doctor, "speech_check", return_value=speech) as test:
+            self.assertEqual(self.run_check("--list-models"), 0)
+            self.assertFalse(self.model.exists())
+            with self.assertRaises(SystemExit):
+                self.run_check("--select-model", "not-listed")
+            self.assertFalse(self.model.exists())
+            self.assertEqual(self.run_check("--select-model", "chosen"), 0)
+            self.assertEqual(self.run_check("--test-speech"), 0)
+            self.assertEqual(self.run_check("--confirmed", "app"), 0)
+            models.assert_called_once()
+            test.assert_called_once()
+        self.assertEqual(self.model.read_text(), "chosen\n")
+        page = (self.work / "setup.html").read_text()
+        self.assertIn('"confirmedModel": "chosen"', page)
+        self.assertIn('"edgeTtsConnectivity": "Ready"', page)
+        self.assertIn('App sign-in</th><td>—</td><td data-status="Ready"', page)
+        self.assertIn('CLI sign-in</th><td>—</td><td data-status="Not checked"', page)
+
+    def test_empty_sdk_list_invalidates_choices_without_overwriting_existing_file(self):
+        self.model.write_text("previous\n")
+        with patch.object(subprocess, "run") as run:
+            run.return_value.stdout = '[{"id":"old"}]'
+            self.assertEqual(self.run_check("--list-models"), 0)
+            run.return_value.stdout = "[]"
+            self.assertEqual(self.run_check("--list-models"), 1)
+            with self.assertRaises(SystemExit):
+                self.run_check("--select-model", "old")
+        self.assertEqual(self.model.read_text(), "previous\n")
+        self.assertIn('"sdkModelAccess": "Needs attention"', (self.work / "setup.html").read_text())
 
 
 class DoctorTests(unittest.TestCase):
