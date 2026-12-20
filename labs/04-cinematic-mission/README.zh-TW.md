@@ -4,7 +4,7 @@
 
 **12 分鐘 · 將你的創作偏好寫成可重複使用的指示，再把兩個章節串成一支一分鐘的短片。**
 
-觀看一小段 [NASA 的 Artemis II 動畫](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，記下你喜歡的一個細節和它出現的時間。若無法播放，請說明自己的偏好，並註明這是你的想法。[實際任務](https://www.nasa.gov/mission/artemis-ii/)是飛掠月球。你的第二章將想像在月球上著陸的情景。
+**工作階段 5：選擇風格。** 用 **Current checkout** 建立最後一個工作階段，實作 5 繼續使用它。觀看一小段 [NASA 的 Artemis II 動畫](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，記下你喜歡的一個細節和它出現的時間。若無法播放，請說明自己的偏好，並註明這是你的想法。[實際任務](https://www.nasa.gov/mission/artemis-ii/)是飛掠月球。你的第二章將想像在月球上著陸的情景。
 
 ## 在 Copilot 中傳送以下提示詞
 
@@ -23,7 +23,7 @@
 
 ## 遇到問題時
 
-如果缺少某個章節，請使用 `docs/media/` 中對應的英語版範例和字幕。請註明使用了範例。原有範例會重複發射場景，只適合檢查時間。
+如果缺少章節，請從[實作 3 英語版](../03-science-engine/README.md)或[實作 4 英語版](../04-cinematic-mission/README.md)下載對應的 MP4、SRT 和 VTT。保留配套檔名，放在 `work/examples/`，告訴 Copilot 使用哪個檔案。範例會重複發射場景，請標為片長測試範例。
 
 ## 預先算繪的範例
 

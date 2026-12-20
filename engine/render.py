@@ -301,8 +301,12 @@ def main():
         render(plan, args.prepare_only, args.output_dir)
 
     if args.plan:
+        if not args.output_dir and not (ROOT / "content/plans").exists():
+            args.output_dir = ROOT / "work/runs"
         process(args.plan)
         return
+    if not (ROOT / "content/plans").exists():
+        parser.error("No sample plans installed. Supply --plan with a storyboard JSON file.")
     for project in PROJECTS if args.project == "all" else (args.project,):
         for lang in LANGS if args.lang == "all" else (args.lang,):
             path = ROOT / "content/plans" / f"{project}.{lang}.json"

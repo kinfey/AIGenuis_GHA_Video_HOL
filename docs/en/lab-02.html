@@ -16,28 +16,29 @@
 <article class="prose"><h1>02 · First launch: try one prompt</h1>
 <p><a href="../en/lab-02.html">English</a> · <a href="../zh-CN/lab-02.html">简体中文</a> · <a href="../zh-TW/lab-02.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
 <p><strong>8 minutes · See how Copilot interprets a request when you don't tell it which tools to use.</strong></p>
-<p>Send only the request below. Give Copilot a chance to find its own approach before you help.</p>
+<p><strong>Session 2: try the plain prompt.</strong> Start a new session manually in <strong>video-lab → Current checkout</strong>. Keep the same App model, mode and permissions for both attempts. Leave the guide, examples and previous chats out of the session. Start a timer and send only this request.</p>
 <h2>Send this in Copilot</h2>
 <pre><code class="language-text">Create a 30-second, first-person animated rocket journey to a lunar landing in 9:16.
 </code></pre>
 <p>Read Copilot's explanation and watch the tool calls. Which tools does it look for? Where does it hesitate or ask for help? Compare the command it ran with the file it opens. Did it make a video, write code or find a sample?</p>
+<p>Record the time, tools, storyboard approval, narration, subtitles, playback, validation and number of times you helped. Stop timing before any follow-up. Record a failed attempt too. Keep your notes outside the checkout.</p>
 <h2>Check your result</h2>
 <ul>
 <li>[ ] Play the new MP4. Look for a cockpit view, a portrait frame and a 30-second running time.</li>
 <li>[ ] Note one decision you'd like Copilot to remember in Lab 3.</li>
 </ul>
 <h2>If you're stuck</h2>
-<p>If you don't get a playable new video, send this follow-up:</p>
+<p>If you don’t get a playable video, try this after recording the first result:</p>
 <blockquote>
-<p>Run engine/render.py --project baseline --lang en --output-dir work/first-attempt with the project Python interpreter. Open the new MP4 and check its duration and portrait format. Tell me where it failed if you can't finish.</p>
+<p>Use engine/director.mjs with the original request, --project baseline, --lang en and my chosen model. Show me the storyboard. After approval, use engine/render.py --plan with --output-dir work/first-attempt. Check the MP4 and subtitles.</p>
 </blockquote>
-<p>If that also fails, open the local MP4 below. Record where the live attempt stopped.</p>
+<p>If that fails, play the example below in your browser. Don’t count the follow-up or example as the first result.</p>
 <h2>Pre-rendered examples</h2>
 <p><a href="../media/baseline.en.mp4">MP4</a> · <a href="../media/baseline.en.srt">SRT</a> · <a href="../media/baseline.en.vtt">VTT</a> · <a href="../media/baseline.en.json">JSON</a> · <a href="../data/plans/baseline.en.json">Storyboard</a></p>
 <video controls playsinline preload="none" width="270" poster="../media/baseline.en.jpg" src="../media/baseline.en.mp4"></video>
 
 <hr />
-<p><a href="lab-03.html">Next lab</a></p><button class="complete-button" data-complete="02" aria-pressed="false">Mark mission complete</button>
+<p><a href="../en/lab-03.html">Next lab</a></p><button class="complete-button" data-complete="02" aria-pressed="false">Mark mission complete</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>Independent educational workshop. Not affiliated with or endorsed by NASA. Model availability and App controls may vary. All visuals are illustrations; time and geometry are simplified.</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

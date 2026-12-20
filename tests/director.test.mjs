@@ -40,6 +40,8 @@ test("workshop requests opt into matching animation without changing the publish
   assert.equal((await prepareDraft(options)).sequence, undefined);
   const journey = await prepareDraft({ project: "science", request: "Explain our journey" });
   assert.equal(journey.lang, "en");
+  assert.match(journey.prompt, /Write a new storyboard in en/);
+  assert.doesNotMatch(journey.prompt, /Seed:|THRUST, NOT MAGIC/);
   assert.equal(journey.sequence, "journey");
   assert.match(journey.prompt, /without landing/);
   const landing = await prepareDraft({ ...options, request: "Continue the journey" });

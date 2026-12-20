@@ -109,7 +109,17 @@ def verify(static=False):
                 check(cues.startswith("WEBVTT") and cues.count(" --> ") == 6
                       and "00:00:30.000" in cues, f"{name} has six VTT cues ending at 30 seconds")
 
+    with ZipFile(DOCS / "assets/video-studio.zip") as bundle:
+        for file in ("extension.mjs", "server.mjs", "workflow.mjs", "index.html"):
+            path = f"video-studio/{file}"
+            check(bundle.read(path) == (ROOT / ".github/extensions" / path).read_bytes(),
+                  f"Lab 5 download matches {path}")
     for lang in LANGS:
+        copy = json.loads((ROOT / f"content/{lang}.json").read_text())
+        request = copy["labs"][1]["prompt"]
+        for number, prompt in ((2, request), (3, f"{copy['comparison']['prefix']} {request}")):
+            check(f">{prompt}\n</code>" in (DOCS / lang / f"lab-{number:02}.html").read_text(),
+                  f"{lang} lab {number} uses the comparison request")
         for index in range(1, 6):
             check((DOCS / lang / f"lab-{index:02}.html").exists(), f"{lang} lab {index} is published")
             shot = DOCS / "assets/screenshots" / f"lab-{index:02}.{lang}.png"

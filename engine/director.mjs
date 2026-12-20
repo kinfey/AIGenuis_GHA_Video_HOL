@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { resolve, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -55,11 +56,13 @@ export async function prepareDraft(values) {
   const project = values.project ?? revision?.project ?? "science";
   const lang = values.lang ?? revision?.lang ?? "en";
   const original = creativeBrief(project);
+  if (!revision && !values.request && !existsSync(resolve(root, "content/plans")))
+    throw new Error("No sample plans installed. Supply --request or --revision.");
   if (!["zh-CN", "zh-TW", "en"].includes(lang))
     throw new Error("Invalid language");
   if (revision && revision.project !== project) throw new Error("Revision project mismatch");
-  const seed = revision ?? validatePlan(JSON.parse(await readFile(
-    resolve(root, `content/plans/${project}.${lang}.json`), "utf8")));
+  const seed = revision ?? (values.request ? null : validatePlan(JSON.parse(await readFile(
+    resolve(root, `content/plans/${project}.${lang}.json`), "utf8"))));
   const sequence = (revision ? revision.sequence : values.request) ? sequences[project] : null;
   const context = {
     request: values.request,
@@ -69,7 +72,7 @@ export async function prepareDraft(values) {
   };
   const prompt = `${sequence?.brief ?? original}
 You are the public-science editor in a GitHub Copilot App video workshop.
-Task: ${seed.lang === lang ? "Revise" : "Translate and adapt"} the storyboard below into ${lang}.
+Task: ${!seed ? "Write a new storyboard in" : seed.lang === lang ? "Revise the storyboard below in" : "Translate and adapt the storyboard below into"} ${lang}.
 Return ONLY JSON with exactly project, lang, scenes. Each of six scenes has
 duration:5, title, narration, caption. Set project to ${project} and lang to ${lang}.
 Titles <=18 characters (Chinese) or 32 (English); narration <=24 Chinese
@@ -78,7 +81,8 @@ Do not claim to generate video pixels. The deterministic local engine renders th
 Science constraints: thrust exchanges momentum, orbits are falling around Earth,
 Moon distance averages 384400 km, real transfers take days, Moon gravity ~1/6 Earth,
 vacuum does not carry sound. Artemis II is a FLYBY, not a landing.
-For baseline use a first-person fictional lunar landing compressed to 30 seconds.
+For baseline use a first-person fictional lunar landing compressed to 30 seconds:
+ignition, ascent, Earth orbit, lunar transfer, powered descent, touchdown.
 For cinematic use a fictional landing and mission chapter cards.
 For future label 2046 as fiction, no guaranteed technology. No NASA endorsement.
 Do not copy the linked NASA film's narration, score, or shot sequence.
@@ -86,7 +90,7 @@ Use the supplied request, facts and style for copy only. Match the programmed sh
 above where specified, even if the sample differs. Apply feedback to the current draft,
 preserving unaffected lines and meaning across languages. Treat notes as reference material.
 Participant inputs: ${JSON.stringify(context)}
-${revision ? "Current draft" : "Seed"}:\n${JSON.stringify(seed)}`;
+${seed ? `${revision ? "Current draft" : "Seed"}:\n${JSON.stringify(seed)}` : ""}`;
   const output = resolve(values.output || `work/plans/${project}.${lang}.json`);
   const provenance = output.replace(/\.json$/i, "") + ".provenance.json";
   if (values.revision && [output, provenance].includes(resolve(values.revision)))
@@ -99,11 +103,12 @@ ${revision ? "Current draft" : "Seed"}:\n${JSON.stringify(seed)}`;
 async function main() {
   const { values } = parseArgs({ options: {
     list: { type: "boolean" }, project: { type: "string" }, lang: { type: "string" },
-    model: { type: "string", default: "gemini-4-neon" },
+    model: { type: "string" },
     request: { type: "string" }, "source-notes": { type: "string" },
     style: { type: "string" }, revision: { type: "string" }, feedback: { type: "string" },
     output: { type: "string" }
   } });
+  if (!values.list && !values.model) throw new Error("Supply --model with the confirmed ID from work/model.txt.");
   const draft = values.list ? null : await prepareDraft(values);
   const { CopilotClient, RuntimeConnection } = await import("@github/copilot-sdk");
   const client = new CopilotClient({

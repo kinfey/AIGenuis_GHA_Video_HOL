@@ -16,28 +16,29 @@
 <article class="prose"><h1>02 · 首次發射：試用一則提示詞</h1>
 <p><a href="../en/lab-02.html">English</a> · <a href="../zh-CN/lab-02.html">简体中文</a> · <a href="../zh-TW/lab-02.html">繁體中文</a> · <a href="../zh-TW/index.html">工作坊總覽</a></p>
 <p><strong>8 分鐘 · 不指定工具，看看 Copilot 會如何解讀你的需求。</strong></p>
-<p>只傳送下面這則提示詞。先讓 Copilot 自己找出做法，再提供協助。</p>
+<p><strong>工作階段 2：只用提示詞。</strong> 在 <strong>video-lab → Current checkout</strong> 手動建立工作階段。兩次嘗試使用相同的 App 模型、模式和權限。不要附加指南、範例或先前的對話。開始計時，只傳送下方的要求。</p>
 <h2>在 Copilot 中傳送以下提示詞</h2>
 <pre><code class="language-text">生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻
 </code></pre>
 <p>閱讀 Copilot 的說明，觀察它如何呼叫工具。它在找哪些工具？在哪些地方猶豫或向你求助？比對它執行的命令和開啟的檔案，看看它是製作了影片、撰寫了程式碼，還是找到一個範例。</p>
+<p>在工作副本之外記錄耗時、工具、分鏡核准、旁白、字幕、播放情況、驗證步驟和你提供協助的次數。在追問前停止計時。失敗也要記錄。</p>
 <h2>檢查結果</h2>
 <ul>
 <li>[ ] 播放新產生的 MP4。確認畫面是否採用駕駛艙視角、是否為直式，片長是否為 30 秒。</li>
 <li>[ ] 記下一項你希望 Copilot 在實作 3 中記住的決定。</li>
 </ul>
 <h2>遇到問題時</h2>
-<p>如果沒有產生可以播放的新影片，請接著傳送：</p>
+<p>如果沒有可播放的影片，請記錄首次結果後再傳送：</p>
 <blockquote>
-<p>請用專案的 Python 直譯器執行 engine/render.py --project baseline --lang zh-TW --output-dir work/first-attempt。開啟新產生的 MP4，檢查片長和直式格式。如果無法完成，請告訴我哪個步驟出了問題。</p>
+<p>請用原始要求、--project baseline、--lang zh-TW 和我選定的模型執行 engine/director.mjs。先讓我檢閱分鏡腳本。核准後，用 engine/render.py --plan 和 --output-dir work/first-attempt 算繪並檢查 MP4 和字幕。</p>
 </blockquote>
-<p>如果還是失敗，請開啟下方的本機 MP4，記下這次實作停在哪個步驟。</p>
+<p>如果仍然失敗，請在瀏覽器中播放下方範例。不要將追問或範例計入首次結果。</p>
 <h2>預先算繪的範例</h2>
 <p><a href="../media/baseline.zh-TW.mp4">MP4</a> · <a href="../media/baseline.zh-TW.srt">SRT</a> · <a href="../media/baseline.zh-TW.vtt">VTT</a> · <a href="../media/baseline.zh-TW.json">JSON</a> · <a href="../data/plans/baseline.zh-TW.json">Storyboard</a></p>
 <video controls playsinline preload="none" width="270" poster="../media/baseline.zh-TW.jpg" src="../media/baseline.zh-TW.mp4"></video>
 
 <hr />
-<p><a href="lab-03.html">下一個實作</a></p><button class="complete-button" data-complete="02" aria-pressed="false">標記本關完成</button>
+<p><a href="../zh-TW/lab-03.html">下一個實作</a></p><button class="complete-button" data-complete="02" aria-pressed="false">標記本關完成</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

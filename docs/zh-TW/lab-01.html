@@ -16,7 +16,11 @@
 <article class="prose"><h1>01 · 環境檢查</h1>
 <p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../zh-TW/index.html">工作坊總覽</a></p>
 <p><strong>10 分鐘 · 開始製作影片前，先確認已安裝哪些工具，並選擇模型。</strong></p>
-<p>登入 <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>，在本機工作階段中開啟這個存放庫。先檢閱 <code>.github/github-app.yml</code> 和 Video Studio 擴充功能，再決定是否信任它們。這份 YAML 檔案提供 Microsoft Copilot Harness 在此專案中使用的指示。<code>environment-check</code> 技能只說明一項任務：檢查你的環境設定。</p>
+<p><strong>工作階段 1：設定環境。</strong> 在另一個瀏覽器視窗閱讀指南。<code>main</code> 包含完整教學和範例。在現有存放庫之外開啟終端機，執行一次以下命令，將初始檔案下載到新的 <code>video-lab</code> 資料夾。</p>
+<pre><code class="language-sh">git clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab
+</code></pre>
+<p>在 <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a> 中將 <strong>video-lab</strong> 開啟為本機專案。選擇 <strong>Workspace → Current checkout</strong>，不要選 <strong>New worktree</strong>。先檢閱 <code>.github/github-app.yml</code> 和 <code>environment-check</code> 技能，再決定是否信任。Microsoft Copilot Harness 使用 YAML 中的專案規則，技能負責檢查環境。</p>
+<p>五個實作都使用這個資料夾。等目前的工作完成後再手動建立工作階段。不要使用 <code>/spawn</code> 或從對話分支，以免帶入先前的指示。</p>
 <h2>在 Copilot 中傳送以下提示詞</h2>
 <pre><code class="language-text">執行 environment-check 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。
 </code></pre>
@@ -25,16 +29,16 @@
 <li>檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。</li>
 <li>如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。</li>
 <li>若要測試旁白，請允許 Copilot 將「The Moon orbits Earth.」傳送至 EdgeTTS。在更新後的報告中查看 <strong>EdgeTTS connectivity</strong>。<strong>Ready</strong> 表示 FFmpeg 偵測到了可聽見的音訊，而不只是安裝了套件。</li>
-<li>請 Copilot 確認 <code>video-studio</code> 畫布和 <code>life-beyond-earth</code> 動態工作流程是否可用。先不要執行。</li>
 </ol>
 <h2>檢查結果</h2>
 <ul>
 <li>[ ] 開啟 <code>work/model.txt</code>，確認裡面的模型 ID 與你選擇的一致。</li>
+<li>[ ] 確認分支為 <code>production-engine</code>。傳送 <code>/skills</code>，確認專案技能只有 <code>environment-check</code>。如果已有 <code>produce-video</code>，請使用全新的初始工作副本。</li>
 </ul>
 <h2>遇到問題時</h2>
 <p>如果模型清單是空的，請確認你是否已登入 Copilot CLI。如果到了第 10 分鐘還是無法繼續，接下來的實作請搭配預先算繪的範例進行。</p>
 <hr />
-<p><a href="lab-02.html">下一個實作</a></p><button class="complete-button" data-complete="01" aria-pressed="false">標記本關完成</button>
+<p><a href="../zh-TW/lab-02.html">下一個實作</a></p><button class="complete-button" data-complete="01" aria-pressed="false">標記本關完成</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

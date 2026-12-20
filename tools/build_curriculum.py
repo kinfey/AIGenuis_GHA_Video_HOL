@@ -74,6 +74,26 @@ def lesson(lang, c, i):
     home = f"[{c['home']}](../../{FILES[lang]})"
     following = f"[{c['next']}](../{FOLDERS[i+1]}/{FILES[lang]})" if i < 4 else home
     checks = "\n".join(f"- [ ] {check}" for check in lab["checks"])
+    body = lab["body"]
+    if i == 2:
+        comparison = c["comparison"]
+        request = f"{comparison['prefix']} {c['labs'][1]['prompt']}"
+        table = "\n".join(f"| {row} | | |" for row in comparison["rows"])
+        body = f"""{comparison['review']}
+
+```text
+{request}
+```
+
+{comparison['measure']}
+
+| {comparison['header']} | {comparison['plain']} | `produce-video` |
+|---|---|---|
+{table}
+
+## {comparison['reuse']}
+
+{body}"""
     return f"""# {i+1:02} · {c['titles'][i]}
 
 {LANGUAGES} · {home}
@@ -88,7 +108,7 @@ def lesson(lang, c, i):
 {lab['prompt']}
 ```
 
-{lab['body']}
+{body}
 
 ## {c['check']}
 

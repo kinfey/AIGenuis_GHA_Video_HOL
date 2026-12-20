@@ -16,14 +16,67 @@
 <article class="prose"><h1>03 · 太空科普：建立影片製作技能</h1>
 <p><a href="../en/lab-03.html">English</a> · <a href="../zh-CN/lab-03.html">简体中文</a> · <a href="../zh-TW/lab-03.html">繁體中文</a> · <a href="../zh-TW/index.html">工作坊總覽</a></p>
 <p><strong>20 分鐘 · 建立一個技能，讓 Copilot 等你核准分鏡腳本後再製作影片。</strong></p>
-<p>分鏡腳本會列出每個場景中你會看到和聽到的內容。閱讀 <a href="https://science.nasa.gov/moon/facts/">NASA 的月球知識介紹</a>，挑一項事實，稍後用來核對初稿。接著請 Copilot 把製作流程儲存為技能。</p>
+<p><strong>工作階段 3：建立技能。</strong> 等首次嘗試結束，用檔案管理員將這次產生的檔案、草稿和快取移到 <code>video-lab</code> 之外。保留 <code>.venv</code>、<code>node_modules</code>、<code>work/model.txt</code> 和 <code>work/setup.html</code>。檢查其他變更，包括新增的指令碼。先在資料夾外保存要保留的工作，只復原這次嘗試造成的變更。如果無法恢復相同的初始條件，請記下差異。</p>
+<p>在同一個資料夾選擇 <strong>Current checkout</strong>，建立工作階段並傳送以下要求。</p>
 <h2>在 Copilot 中傳送以下提示詞</h2>
 <pre><code class="language-text">建立 .github/skills/produce-video/SKILL.md，填寫 name 和 description。只要求我提供製作需求。參考資料、專案、語言和風格指示都可省略。如果沒有指定專案，就選擇最符合需求的現有專案。如果支援我的語言，就使用我的語言，否則用英語。只有在我明確要求時才建立新專案。新專案需要簡介和分鏡腳本。更新導演和算繪程式以支援新專案，並在 engine/player.js 中加入動畫。
 使用我選定的模型，帶入 --model、--project、--lang、--request 和 --output 執行 engine/director.mjs。如果我提供了參考資料和風格檔案，分別用 --source-notes 和 --style 指定。向我展示專案、語言和六個場景，詢問我的意見。修訂時，用 --revision 指定前一版草稿，用 --feedback 傳入修改意見。翻譯時，用 --revision 指定修訂後的英文 JSON，用 --lang 指定目標語言。每次修訂後都要讓我看過新版，等我明確核准。如果我取消，就停止。
 使用 engine/render.py --plan 和 --output-dir 算繪每個核准的檔案，分別存到 work/runs 底下的獨立資料夾。保留先前的影片版本。檢查 MP4 和字幕，再開啟成品。現在只建立技能，不要執行。
 </code></pre>
+<p>檢閱儲存的技能。依序分別傳送 <code>/skills reload</code> 和 <code>/skills</code>，確認清單中有 <code>produce-video</code>。重新載入不必提交或另開工作階段。</p>
+<p><strong>工作階段 4：重複要求。</strong> 手動建立 <strong>Current checkout</strong> 工作階段，避免帶入建立技能時的對話。用 <code>/skills</code> 檢查技能，沿用實作 2 的設定並開始計時。只有呼叫技能的前綴不同。</p>
+<pre><code class="language-text">請使用 produce-video： 生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻
+</code></pre>
+<p>檢閱分鏡腳本，符合要求再核准。首次得到結果或失敗時停止計時。在工作副本之外填寫兩欄。正常核准與卡住時提供的協助分開記錄。一次比較只能說明這次的情況。</p>
+<table>
+<thead>
+<tr>
+<th>觀察項目</th>
+<th>只用提示詞</th>
+<th><code>produce-video</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具與呼叫順序</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>是否要求檢閱分鏡腳本？</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>是否有旁白和字幕？</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>能否播放 30 秒直式 MP4？</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Copilot 驗證了什麼？</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>額外介入次數</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>耗時</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>重用技能製作科普影片</h2>
+<p>分鏡腳本會列出每個場景中你會看到和聽到的內容。閱讀 <a href="https://science.nasa.gov/moon/facts/">NASA 的月球知識介紹</a>，挑一項事實，稍後用來核對初稿。</p>
 <ol>
-<li>檢閱已儲存的檔案。在同一個對話中傳送 <code>/skills reload</code>，再另外傳送一則 <code>/skills</code>。確認清單中有 <code>produce-video</code>。不需要提交變更、切換分支或另開工作階段。</li>
 <li>傳送：<strong>請使用 produce-video，用英語說明火箭如何抵達月球。請加入這項 NASA 資料：[貼上你選的事實]。</strong> 確認 Copilot 選擇了 <code>science</code>。這個專案用程式預先設定了六個場景，每個場景長 5 秒。修改字幕不會改變動畫。</li>
 <li>請 Copilot 把引擎關閉後靠慣性滑行的那句旁白說得更清楚。對照參考資料和畫面檢查修訂稿。核准後，聽聽修改過的旁白，並核對相應的字幕。</li>
 <li>傳送：<strong>請再次使用 produce-video，用日常用語解釋什麼是軌道。保留第一版影片，並根據修訂後的英文文稿製作英語、簡體中文和繁體中文三個版本。</strong> 先檢閱三個版本的分鏡腳本，再核准製作。</li>
@@ -39,7 +92,7 @@
 <video controls playsinline preload="none" width="270" poster="../media/science.zh-TW.jpg" src="../media/science.zh-TW.mp4"></video>
 
 <hr />
-<p><a href="lab-04.html">下一個實作</a></p><button class="complete-button" data-complete="03" aria-pressed="false">標記本關完成</button>
+<p><a href="../zh-TW/lab-04.html">下一個實作</a></p><button class="complete-button" data-complete="03" aria-pressed="false">標記本關完成</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

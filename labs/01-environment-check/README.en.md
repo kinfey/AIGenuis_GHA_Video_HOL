@@ -4,7 +4,15 @@
 
 **10 minutes · Find out what’s installed and choose a model before you start making videos.**
 
-Sign in to [GitHub Copilot App](https://github.com/features/ai/github-app). Open this repository in a local session. Review `.github/github-app.yml` and the Video Studio extension before you decide whether to trust them. The YAML gives the Microsoft Copilot Harness instructions for this project. The `environment-check` skill describes one task: checking your setup.
+**Session 1: set up one checkout.** Keep this guide open in a separate browser. `main` contains the walkthrough and examples. Run this command once in a terminal outside any existing repository to download just the starter into a new `video-lab` folder.
+
+```sh
+git clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab
+```
+
+Open **video-lab** as a local project in [GitHub Copilot App](https://github.com/features/ai/github-app). Choose **Workspace → Current checkout**, not **New worktree**. Review `.github/github-app.yml` and the `environment-check` skill before deciding whether to trust them. The Microsoft Copilot Harness uses the YAML for project rules. The skill checks your setup.
+
+Keep this folder for all five labs. Finish each session before starting the next. Don’t use `/spawn` or fork a chat: those can carry instructions into the next attempt.
 
 ## Send this in Copilot
 
@@ -16,11 +24,11 @@ Run the environment-check skill. Show me work/setup.html in the HTML viewer befo
 2. Review the proposed commands. Approve only the changes you want, then ask Copilot to refresh the report.
 3. Allow the model check if you're ready to connect to Copilot. Choose Gemini 4 Neon if available, or pick another model from the SDK list. The App's model picker is separate.
 4. To test narration, let Copilot send “The Moon orbits Earth.” to EdgeTTS. Check **EdgeTTS connectivity** in the refreshed report. **Ready** means FFmpeg detected audible audio, not just that the package is installed.
-5. Ask Copilot to confirm that the `video-studio` canvas and `life-beyond-earth` dynamic workflow are available. Don't run them yet.
 
 ## Check your result
 
 - [ ] Open `work/model.txt` and confirm it contains the model ID you chose.
+- [ ] Check that the branch is `production-engine`. Run `/skills` and confirm `environment-check` is the only project skill. If you see `produce-video`, start with a clean starter checkout.
 
 ## If you're stuck
 

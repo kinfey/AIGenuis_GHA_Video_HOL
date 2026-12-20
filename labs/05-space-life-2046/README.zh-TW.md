@@ -4,7 +4,9 @@
 
 **10 分鐘 · 用相同的技能製作一個新故事，看看動態工作流程如何協調各項任務。**
 
-繼續使用目前的本機工作階段。請 Copilot **開啟 Video Studio 畫布**。選擇語言，檢閱 `work/style.md` 中的風格指示。在畫布中輸入下方的提示詞。
+**現在加入 Video Studio。** 將 [Video Studio](../../docs/assets/video-studio.zip) 下載到工作副本之外。解壓縮並檢閱四個檔案，再決定是否信任。將 `video-studio` 資料夾複製到 `video-lab/.github/extensions/`，必要時建立 `extensions`。確認 `.github/extensions/video-studio/extension.mjs` 存在。不要覆寫現有擴充功能。
+
+在工作階段 5 請 Copilot **重新載入擴充功能，確認 video-studio 畫布和 life-beyond-earth 工作流程已註冊，再開啟 Video Studio**。選擇語言，檢閱 `work/style.md`，在畫布中輸入下方的要求。
 
 ## 在 Video Studio 中輸入
 

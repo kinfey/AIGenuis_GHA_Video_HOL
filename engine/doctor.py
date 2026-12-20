@@ -162,8 +162,6 @@ def report(checks, speech=None):
         ("App model picker", "Inspect the picker separately from the SDK."),
         ("CLI sign-in", "Check the Copilot CLI account."),
         ("SDK model access", "Approve --list and confirm a returned model ID."),
-        ("video-studio canvas", "Ask the App to inspect canvas capabilities."),
-        ("Lab 5 dynamic workflow", "Ask the App to list registered workflows."),
     ]
     rows = list(checks.values()) + [Check(name, "—", UNKNOWN, action) for name, action in access]
     rows.append(speech or Check("EdgeTTS connectivity", "—", UNKNOWN, "Approve a public speech test."))
@@ -196,13 +194,13 @@ def report(checks, speech=None):
 @media(max-width:650px){{.studio-grid{{grid-template-columns:1fr}}.studio-grid svg{{max-width:120px}}}}
 </style>
 <header class="nav"><div class="wrap"><span class="brand">MOONSHOT / LAB</span>
-<a class="button" href="../docs/en/lab-01.html">Open Lab 1 ↗</a></div></header>
+<a class="button" href="#checks">View checks ↓</a></div></header>
 <main class="wrap studio"><div class="studio-heading"><div><span class="label">THIS COMPUTER</span>
 <h1>01 / Environment check</h1></div></div>
 <p>Review the results before approving any installation. See <a href="#checks">individual checks ↓</a> for next steps.</p>
 <div class="studio-grid">{moon}<section class="inspect-panel"><h2>Recorded environment check</h2>
 <pre>{escape(json.dumps(evidence, indent=2), quote=False)}</pre>
-<p class="studio-notice">Copilot App → Copilot SDK → Hyperframes → EdgeTTS → FFmpeg</p></section></div>
+</section></div>
 <section id="checks" class="inspect-panel results"><h2>Individual checks</h2>
 <p>Installed packages don't confirm sign-in, model access or connectivity.</p>
 <table><thead><tr><th>Requirement</th><th>Version or ID</th><th>Status</th>

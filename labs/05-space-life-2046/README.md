@@ -4,7 +4,9 @@
 
 **10 minutes · Use the same skills and a new story to see how a dynamic workflow coordinates the work.**
 
-Stay in your local session. Ask Copilot to **open the Video Studio canvas**. Choose a language and review the style instructions from `work/style.md`. Enter the request below in the canvas.
+**Add Video Studio now.** Download [Video Studio](../../docs/assets/video-studio.zip) outside the checkout. Unzip it and review the four files before deciding whether to trust them. Copy the `video-studio` folder into `video-lab/.github/extensions/` (create `extensions` if needed). Check that `.github/extensions/video-studio/extension.mjs` exists. Don’t overwrite an existing extension.
+
+In Session 5, ask Copilot to **reload extensions, confirm the video-studio canvas and life-beyond-earth workflow are registered, then open Video Studio**. Choose a language and review `work/style.md`. Enter the request below in the canvas.
 
 ## Enter this in Video Studio
 

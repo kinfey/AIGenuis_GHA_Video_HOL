@@ -4,7 +4,15 @@
 
 **10 分钟 · 开始制作视频前，先检查已安装的工具并选择模型。**
 
-登录 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本地会话中打开这个仓库。先查看 `.github/github-app.yml` 和 Video Studio 扩展，再决定是否信任它们。该 YAML 文件为 Microsoft Copilot Harness 提供本项目的操作说明。`environment-check` 技能只描述一项任务：检查你的环境。
+**会话 1：配置环境。** 在单独的浏览器中阅读指南。`main` 包含完整教程和示例。在现有仓库之外打开终端，运行一次以下命令，将初始文件下载到新文件夹 `video-lab`。
+
+```sh
+git clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab
+```
+
+在 [GitHub Copilot App](https://github.com/features/ai/github-app) 中将 **video-lab** 作为本地项目打开。选择 **Workspace → Current checkout**，不要选择 **New worktree**。先查看 `.github/github-app.yml` 和 `environment-check` 技能，再决定是否信任它们。Microsoft Copilot Harness 使用 YAML 中的项目规则，技能负责检查环境。
+
+五个实验都使用这个文件夹。等当前会话的任务结束后再手动新建会话。不要用 `/spawn` 或派生会话，以免带入之前的指令。
 
 ## 在 Copilot 中发送以下提示词
 
@@ -16,11 +24,11 @@
 2. 查看建议执行的命令。只批准你想做的更改，然后让 Copilot 刷新报告。
 3. 如果你准备好连接 Copilot，就允许运行模型检查。优先选择 Gemini 4 Neon；如果不可用，请从 SDK 列表中选择其他模型。App 中的模型选择器是独立的。
 4. 如需测试旁白，请允许 Copilot 将“The Moon orbits Earth.”发送到 EdgeTTS。在刷新后的报告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 检测到了可听的音频，而不仅是安装了软件包。
-5. 让 Copilot 确认 `video-studio` 画布和 `life-beyond-earth` 动态工作流是否可用。先不要运行它们。
 
 ## 检查结果
 
 - [ ] 打开 `work/model.txt`，确认其中的模型 ID 与你选择的一致。
+- [ ] 确认当前分支是 `production-engine`。发送 `/skills`，确认项目技能只有 `environment-check`。如果已有 `produce-video`，请使用全新的初始工作副本。
 
 ## 遇到问题时
 

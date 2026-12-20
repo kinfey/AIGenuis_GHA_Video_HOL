@@ -4,7 +4,9 @@
 
 **20 minutes · Create a skill that waits for your approval before turning a storyboard into a video.**
 
-A storyboard lists what you'll see and hear in each scene. Read [NASA's Moon facts](https://science.nasa.gov/moon/facts/) and pick a fact to check in the draft. Then ask Copilot to save the process as a skill.
+**Session 3: create the skill.** Finish the plain run. Move its outputs, drafts and caches outside `video-lab` using your file manager. Keep `.venv`, `node_modules`, `work/model.txt` and `work/setup.html` in place. Check for other changes, including new scripts. Save any work you want to keep outside the folder and undo only the changes from that attempt. If you can’t restore the same starting conditions, note the difference.
+
+Start a fresh **Current checkout** session in the same folder and send this request.
 
 ## Send this in Copilot
 
@@ -14,10 +16,33 @@ Run engine/director.mjs with my chosen model, --model, --project, --lang, --requ
 Render each approved file with engine/render.py --plan and --output-dir in a separate work/runs folder. Keep earlier cuts. Check the MP4 and subtitles, then open the result. Create the skill now without running it.
 ```
 
-1. Review the saved file. In this same chat, send `/skills reload`, then `/skills` as a separate message. Look for `produce-video`. You don't need to commit, switch branches or start another session.
-2. Send **Use produce-video to explain how a rocket reaches the Moon in English. Include this NASA fact: [paste your fact].** Check that Copilot chose `science`. Its six programmed scenes each last five seconds. Changing a caption won't change the animation.
-3. Ask for a clearer line about coasting with the engine off. Check the revision against your source and the visuals. Approve it, then listen for the new line and check its subtitle.
-4. Send **Use produce-video again. Explain orbit in everyday language. Keep the first cut and make English, Simplified Chinese and Traditional Chinese versions from the revised English copy.** Review all three storyboards before approving them.
+Review the saved skill. Send `/skills reload`, then `/skills` separately. Confirm `produce-video` is listed. Reloading doesn’t require a commit or a new session.
+
+**Session 4: repeat the request.** Start another **Current checkout** session manually so the conversation about writing the skill isn’t included. Check `/skills`, use the same settings as Lab 2 and start the timer. Only the skill invocation changes.
+
+```text
+Use produce-video: Create a 30-second, first-person animated rocket journey to a lunar landing in 9:16.
+```
+
+Review the storyboard and approve it if it matches the request. Stop timing at the first result or failure. Fill in both columns outside the checkout. Count required approvals separately from help you gave when Copilot got stuck. One pair of runs shows what happened this time, not a guaranteed improvement.
+
+| What happened? | Plain prompt | `produce-video` |
+|---|---|---|
+| Tools used, in order | | |
+| Asked for storyboard approval? | | |
+| Narration and subtitles present? | | |
+| Playable 30-second portrait MP4? | | |
+| What did Copilot verify? | | |
+| Extra interventions | | |
+| Elapsed time | | |
+
+## Reuse the skill for a science video
+
+A storyboard lists what you'll see and hear in each scene. Read [NASA's Moon facts](https://science.nasa.gov/moon/facts/) and pick a fact to check in the draft.
+
+1. Send **Use produce-video to explain how a rocket reaches the Moon in English. Include this NASA fact: [paste your fact].** Check that Copilot chose `science`. Its six programmed scenes each last five seconds. Changing a caption won't change the animation.
+2. Ask for a clearer line about coasting with the engine off. Check the revision against your source and the visuals. Approve it, then listen for the new line and check its subtitle.
+3. Send **Use produce-video again. Explain orbit in everyday language. Keep the first cut and make English, Simplified Chinese and Traditional Chinese versions from the revised English copy.** Review all three storyboards before approving them.
 
 ## Check your result
 

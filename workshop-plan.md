@@ -11,10 +11,10 @@ Each time includes the slide and the hands-on activity. The first two minutes ar
 | Time | Slide | What you'll see | What you'll try |
 |---|---|---|---|
 | 00–02 | 1. From a prompt to a finished film | One [NASA fact](https://science.nasa.gov/moon/facts/), a storyboard row and the corresponding frame from a labelled example. | Pick a fact to follow through the script, voiceover and subtitles. |
-| 02–10 | 2. How does Copilot know what to use? | The `instructions` field in [github-app.yml](.github/github-app.yml), the [environment-check skill](.github/skills/environment-check/SKILL.md) and your setup report. | [Check your setup](labs/01-environment-check/README.md). Review the proposed changes, approve only what you need and choose an available SDK model. |
+| 02–10 | 2. How does Copilot know what to use? | The `instructions` field in [starter configuration](tools/starter-instructions.yml), the [environment-check skill](.github/skills/environment-check/SKILL.md) and your setup report. | [Check your setup](labs/01-environment-check/README.md). Review the proposed changes, approve only what you need and choose an available SDK model. |
 | 10–18 | 3. What happens with just a prompt? | Three columns: what Copilot explained, what it ran and what it produced. | [Try the simple request](labs/02-first-launch/README.md). Note which tools Copilot found and where it needed help. Try the follow-up only if it fails, then use the local example if needed. |
-| 18–30 | 4. Turn your request into a skill | Your request beside the selected project, language and six scenes. | [Create `produce-video`](labs/03-science-engine/README.md). Ask for a clearer explanation of coasting. Approve the revision and listen for it in the English cut. |
-| 30–38 | 5. Change the copy, keep the process | The same scene in English, Simplified Chinese and Traditional Chinese. | Simplify the explanation of orbit. Review the three versions and compare their timing with the first cut. |
+| 18–30 | 4. Repeat the same request with a skill | Two runs of the same lunar landing request. | [Create `produce-video`](labs/03-science-engine/README.md) and try it in a fresh session. Compare tools, approvals, results, checks, extra help and time. |
+| 30–38 | 5. Change the copy, keep the process | The same science scene in English, Simplified Chinese and Traditional Chinese. | Include your NASA fact. Revise the coasting line, approve the English cut, then simplify orbit and compare the three versions. |
 | 38–50 | 6. Which creative choices carry over? | A timecode, a preference, a style instruction and the two chapters on one timeline. | [Create `reference-style`](labs/04-cinematic-mission/README.md). Apply `work/style.md` to the second chapter. Play across the 30-second join in the English recap. |
 | 50–60 | 7. A new story in Video Studio | The canvas, a revised coffee line and the finished *Life beyond Earth* video. | [Run the dynamic workflow](labs/05-space-life-2046/README.md). Identify the decision that starts rendering and the file that carries your approved words into the video. |
 
@@ -22,7 +22,17 @@ Each time includes the slide and the hands-on activity. The first two minutes ar
 
 The Microsoft Copilot Harness uses the repository instructions in `.github/github-app.yml` after you accept the configuration. `environment-check` is the only workshop skill supplied at the start. A skill mentioned in a lab isn't available until its `.github/skills/<name>/SKILL.md` exists.
 
-**Stay in the same local session for all five labs.** After saving each new skill, send `/skills reload` and then `/skills` in the chat. Confirm its name appears before you use it. You don't need to commit, change branches or open another session. [GitHub's App command reference](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) covers reloading skills.
+**Use one checkout and five separate sessions.** Read the guides on `main` or the website in a separate browser. Clone only `production-engine` as shown in Lab 1. Choose [Workspace → Current checkout](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions) for each session. Finish each task before starting the next. Start sessions manually; `/spawn` and forks can pass along instructions.
+
+| Session | Lab | What to do |
+|---|---|---|
+| 1 | 1 | Install once. Keep `.venv`, `node_modules`, `work/model.txt` and `work/setup.html`. |
+| 2 | 2 | Send only the plain request. Record the first result before giving hints. Move outputs, caches and notes outside the checkout. |
+| 3 | 3 | Check for leftover edits. Create the skill, reload it and confirm it appears. |
+| 4 | 3 | Repeat the request with only the skill prefix added. Keep the App and SDK models, mode and permissions unchanged. Compare the runs before making the science video. |
+| 5 | 4–5 | Create the style skill and finish the recap. Add Video Studio only when starting Lab 5. |
+
+After saving each skill, send `/skills reload` and then `/skills` separately. Confirm its name appears before using it. [Reloading a skill](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) doesn't require a new session. The fresh sessions keep earlier conversations out of the comparison. Both attempts can inspect the same engine, so either may succeed.
 
 ### From request to approval
 
@@ -58,7 +68,7 @@ The [Video Studio extension](.github/extensions/video-studio/extension.mjs) supp
 
 | Time | In the canvas | What to look for |
 |---|---|---|
-| 50–52 | Ask Copilot to open Video Studio. Choose one language and review your style. | Both skills, `work/model.txt` and `work/style.md` must be present. |
+| 50–52 | Review and copy the [Lab 5 download](docs/assets/video-studio.zip) into `.github/extensions/`. Ask Copilot to reload extensions and open Video Studio. | Both skills, `work/model.txt` and `work/style.md` must be present. |
 | 52–53 | Enter the 2046 comedy request and start the workflow. | The draft uses the existing `future` project. |
 | 53–55 | Ask for a funnier coffee line and compare the two versions. | The workflow waits for your decision. Cancelling ends the run without rendering. |
 | 55–58 | Approve the latest storyboard. | Follow **Render** and **Check** in the canvas. The App's **Workflows** panel also shows run status. |
@@ -67,6 +77,9 @@ The [Video Studio extension](.github/extensions/video-studio/extension.mjs) supp
 ## Workshop rehearsal checklist
 
 Checked items record completed reviews or simulations. They don't establish that every online service will work in a live session.
+
+- [x] After committing the full workshop, run `python3 tools/build_starter.py` from the full branch. It creates or updates only the local `production-engine` branch using an allowlist from `HEAD`. The initial commit has no parent, so a single-branch clone has no teaching history. Never merge the starter into `main`.
+- [ ] Rehearse in a fresh clone with `git clone --no-local --single-branch --branch production-engine . ../video-lab` from the full repository. Open the clone as a separate App project. Use the full checkout's `docs/en/index.html` in a separate browser until the website is published.
 
 - [x] Ask `write-like-me` to review the English guides for natural language, prompt placement and missing steps. Compare its findings with the generated pages and controls.
 - [x] Have a first-time participant subagent follow the English guides without extra coaching. It prepared local compositions and joined sample chapters. It simulated model access, skill reload, translation and approval.

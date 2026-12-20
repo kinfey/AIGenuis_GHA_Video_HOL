@@ -5,7 +5,7 @@
   "intro": "先用一句話說出你的需求，再建立兩個技能，讓 Copilot 根據你的回饋撰寫分鏡腳本、錄製旁白、製作動畫並加上字幕。最後，再用這兩個技能製作一部以 2046 年為背景的喜劇短片。",
   "titles": ["環境檢查", "首次發射：試用一則提示詞", "太空科普：建立影片製作技能", "用電影鏡頭呈現探月任務：選擇風格", "地球以外的生活：執行 Video Studio"],
   "roles": ["檢查工具", "觀察 Copilot 如何工作", "審核並翻譯分鏡腳本", "串接兩個章節", "執行動態工作流程"],
-  "setup": "## 開始之前\n\n請預留 60 分鐘，包含設定環境的時間。你需要 GitHub 帳號、Copilot 使用權限、網路連線，以及約 2 GB 的可用磁碟空間。請在 GitHub Copilot App 的本機工作階段中開啟整個存放庫。全程使用同一個工作階段，才能繼續使用新建立的技能和檔案。\n\n分鏡腳本會傳送給你選擇的模型，旁白文字則會傳送給 EdgeTTS。請使用公開資料。呼叫模型可能會用到訂閱方案的額度。如果設定環境超過 10 分鐘，請搭配下方的範例繼續練習。",
+  "setup": "## 開始之前\n\n請預留 60 分鐘，包含設定環境的時間。你需要 GitHub 帳號、Copilot 使用權限、網路連線，以及約 2 GB 的可用磁碟空間。在另一個瀏覽器視窗閱讀 `main` 分支上的指南或工作坊網站。實作 1 只複製 `production-engine` 分支。每次手動建立工作階段並選擇同一個 **Current checkout**，只需安裝一次相依套件。\n\n分鏡腳本會傳送給你選擇的模型，旁白文字則會傳送給 EdgeTTS。請使用公開資料。呼叫模型可能會用到訂閱方案的額度。如果設定環境超過 10 分鐘，請搭配下方的範例繼續練習。",
   "overview": "## 你將製作什麼\n\n你將把兩個各 30 秒的章節串成一支短片，介紹太空船如何抵達月球，以及假設要在月球上著陸，過程會是什麼樣子。Artemis II 是飛掠月球的任務。登月情節和 2046 年的故事都是虛構的。\n\nCopilot 會協助你撰寫腳本。專案會用程式繪製場景，並將旁白與原創配樂混音。技能儲存在 `.github/skills/`，影片則儲存在 `work/`。下方的範例都已事先算繪完成。",
   "outputs": "預先算繪的範例",
   "browse": "在瀏覽器中播放範例",
@@ -15,42 +15,43 @@
   "prompt": "在 Copilot 中傳送以下提示詞",
   "check": "檢查結果",
   "trouble": "遇到問題時",
+  "comparison": {"prefix": "請使用 produce-video：", "review": "檢閱儲存的技能。依序分別傳送 `/skills reload` 和 `/skills`，確認清單中有 `produce-video`。重新載入不必提交或另開工作階段。\n\n**工作階段 4：重複要求。** 手動建立 **Current checkout** 工作階段，避免帶入建立技能時的對話。用 `/skills` 檢查技能，沿用實作 2 的設定並開始計時。只有呼叫技能的前綴不同。", "measure": "檢閱分鏡腳本，符合要求再核准。首次得到結果或失敗時停止計時。在工作副本之外填寫兩欄。正常核准與卡住時提供的協助分開記錄。一次比較只能說明這次的情況。", "header": "觀察項目", "plain": "只用提示詞", "rows": ["工具與呼叫順序", "是否要求檢閱分鏡腳本？", "是否有旁白和字幕？", "能否播放 30 秒直式 MP4？", "Copilot 驗證了什麼？", "額外介入次數", "耗時"], "reuse": "重用技能製作科普影片"},
   "labs": [
     {
       "objective": "開始製作影片前，先確認已安裝哪些工具，並選擇模型。",
-      "before": "登入 [GitHub Copilot App](https://github.com/features/ai/github-app)，在本機工作階段中開啟這個存放庫。先檢閱 `.github/github-app.yml` 和 Video Studio 擴充功能，再決定是否信任它們。這份 YAML 檔案提供 Microsoft Copilot Harness 在此專案中使用的指示。`environment-check` 技能只說明一項任務：檢查你的環境設定。",
+      "before": "**工作階段 1：設定環境。** 在另一個瀏覽器視窗閱讀指南。`main` 包含完整教學和範例。在現有存放庫之外開啟終端機，執行一次以下命令，將初始檔案下載到新的 `video-lab` 資料夾。\n\n```sh\ngit clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab\n```\n\n在 [GitHub Copilot App](https://github.com/features/ai/github-app) 中將 **video-lab** 開啟為本機專案。選擇 **Workspace → Current checkout**，不要選 **New worktree**。先檢閱 `.github/github-app.yml` 和 `environment-check` 技能，再決定是否信任。Microsoft Copilot Harness 使用 YAML 中的專案規則，技能負責檢查環境。\n\n五個實作都使用這個資料夾。等目前的工作完成後再手動建立工作階段。不要使用 `/spawn` 或從對話分支，以免帶入先前的指示。",
       "prompt": "執行 environment-check 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。",
-      "body": "1. 閱讀報告。**Missing** 表示找不到該工具。**Needs attention** 表示檢查失敗或版本不相容。**Not checked** 表示你還需要確認存取權限。\n2. 檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。\n3. 如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。\n4. 若要測試旁白，請允許 Copilot 將「The Moon orbits Earth.」傳送至 EdgeTTS。在更新後的報告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 偵測到了可聽見的音訊，而不只是安裝了套件。\n5. 請 Copilot 確認 `video-studio` 畫布和 `life-beyond-earth` 動態工作流程是否可用。先不要執行。",
-      "checks": ["開啟 `work/model.txt`，確認裡面的模型 ID 與你選擇的一致。"],
+      "body": "1. 閱讀報告。**Missing** 表示找不到該工具。**Needs attention** 表示檢查失敗或版本不相容。**Not checked** 表示你還需要確認存取權限。\n2. 檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。\n3. 如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。\n4. 若要測試旁白，請允許 Copilot 將「The Moon orbits Earth.」傳送至 EdgeTTS。在更新後的報告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 偵測到了可聽見的音訊，而不只是安裝了套件。",
+      "checks": ["開啟 `work/model.txt`，確認裡面的模型 ID 與你選擇的一致。", "確認分支為 `production-engine`。傳送 `/skills`，確認專案技能只有 `environment-check`。如果已有 `produce-video`，請使用全新的初始工作副本。"],
       "troubles": "如果模型清單是空的，請確認你是否已登入 Copilot CLI。如果到了第 10 分鐘還是無法繼續，接下來的實作請搭配預先算繪的範例進行。"
     },
     {
       "objective": "不指定工具，看看 Copilot 會如何解讀你的需求。",
-      "before": "只傳送下面這則提示詞。先讓 Copilot 自己找出做法，再提供協助。",
+      "before": "**工作階段 2：只用提示詞。** 在 **video-lab → Current checkout** 手動建立工作階段。兩次嘗試使用相同的 App 模型、模式和權限。不要附加指南、範例或先前的對話。開始計時，只傳送下方的要求。",
       "prompt": "生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻",
-      "body": "閱讀 Copilot 的說明，觀察它如何呼叫工具。它在找哪些工具？在哪些地方猶豫或向你求助？比對它執行的命令和開啟的檔案，看看它是製作了影片、撰寫了程式碼，還是找到一個範例。",
+      "body": "閱讀 Copilot 的說明，觀察它如何呼叫工具。它在找哪些工具？在哪些地方猶豫或向你求助？比對它執行的命令和開啟的檔案，看看它是製作了影片、撰寫了程式碼，還是找到一個範例。\n\n在工作副本之外記錄耗時、工具、分鏡核准、旁白、字幕、播放情況、驗證步驟和你提供協助的次數。在追問前停止計時。失敗也要記錄。",
       "checks": ["播放新產生的 MP4。確認畫面是否採用駕駛艙視角、是否為直式，片長是否為 30 秒。", "記下一項你希望 Copilot 在實作 3 中記住的決定。"],
-      "troubles": "如果沒有產生可以播放的新影片，請接著傳送：\n\n> 請用專案的 Python 直譯器執行 engine/render.py --project baseline --lang zh-TW --output-dir work/first-attempt。開啟新產生的 MP4，檢查片長和直式格式。如果無法完成，請告訴我哪個步驟出了問題。\n\n如果還是失敗，請開啟下方的本機 MP4，記下這次實作停在哪個步驟。"
+      "troubles": "如果沒有可播放的影片，請記錄首次結果後再傳送：\n\n> 請用原始要求、--project baseline、--lang zh-TW 和我選定的模型執行 engine/director.mjs。先讓我檢閱分鏡腳本。核准後，用 engine/render.py --plan 和 --output-dir work/first-attempt 算繪並檢查 MP4 和字幕。\n\n如果仍然失敗，請在瀏覽器中播放下方範例。不要將追問或範例計入首次結果。"
     },
     {
       "objective": "建立一個技能，讓 Copilot 等你核准分鏡腳本後再製作影片。",
-      "before": "分鏡腳本會列出每個場景中你會看到和聽到的內容。閱讀 [NASA 的月球知識介紹](https://science.nasa.gov/moon/facts/)，挑一項事實，稍後用來核對初稿。接著請 Copilot 把製作流程儲存為技能。",
+      "before": "**工作階段 3：建立技能。** 等首次嘗試結束，用檔案管理員將這次產生的檔案、草稿和快取移到 `video-lab` 之外。保留 `.venv`、`node_modules`、`work/model.txt` 和 `work/setup.html`。檢查其他變更，包括新增的指令碼。先在資料夾外保存要保留的工作，只復原這次嘗試造成的變更。如果無法恢復相同的初始條件，請記下差異。\n\n在同一個資料夾選擇 **Current checkout**，建立工作階段並傳送以下要求。",
       "prompt": "建立 .github/skills/produce-video/SKILL.md，填寫 name 和 description。只要求我提供製作需求。參考資料、專案、語言和風格指示都可省略。如果沒有指定專案，就選擇最符合需求的現有專案。如果支援我的語言，就使用我的語言，否則用英語。只有在我明確要求時才建立新專案。新專案需要簡介和分鏡腳本。更新導演和算繪程式以支援新專案，並在 engine/player.js 中加入動畫。\n使用我選定的模型，帶入 --model、--project、--lang、--request 和 --output 執行 engine/director.mjs。如果我提供了參考資料和風格檔案，分別用 --source-notes 和 --style 指定。向我展示專案、語言和六個場景，詢問我的意見。修訂時，用 --revision 指定前一版草稿，用 --feedback 傳入修改意見。翻譯時，用 --revision 指定修訂後的英文 JSON，用 --lang 指定目標語言。每次修訂後都要讓我看過新版，等我明確核准。如果我取消，就停止。\n使用 engine/render.py --plan 和 --output-dir 算繪每個核准的檔案，分別存到 work/runs 底下的獨立資料夾。保留先前的影片版本。檢查 MP4 和字幕，再開啟成品。現在只建立技能，不要執行。",
-      "body": "1. 檢閱已儲存的檔案。在同一個對話中傳送 `/skills reload`，再另外傳送一則 `/skills`。確認清單中有 `produce-video`。不需要提交變更、切換分支或另開工作階段。\n2. 傳送：**請使用 produce-video，用英語說明火箭如何抵達月球。請加入這項 NASA 資料：[貼上你選的事實]。** 確認 Copilot 選擇了 `science`。這個專案用程式預先設定了六個場景，每個場景長 5 秒。修改字幕不會改變動畫。\n3. 請 Copilot 把引擎關閉後靠慣性滑行的那句旁白說得更清楚。對照參考資料和畫面檢查修訂稿。核准後，聽聽修改過的旁白，並核對相應的字幕。\n4. 傳送：**請再次使用 produce-video，用日常用語解釋什麼是軌道。保留第一版影片，並根據修訂後的英文文稿製作英語、簡體中文和繁體中文三個版本。** 先檢閱三個版本的分鏡腳本，再核准製作。",
+      "body": "分鏡腳本會列出每個場景中你會看到和聽到的內容。閱讀 [NASA 的月球知識介紹](https://science.nasa.gov/moon/facts/)，挑一項事實，稍後用來核對初稿。\n\n1. 傳送：**請使用 produce-video，用英語說明火箭如何抵達月球。請加入這項 NASA 資料：[貼上你選的事實]。** 確認 Copilot 選擇了 `science`。這個專案用程式預先設定了六個場景，每個場景長 5 秒。修改字幕不會改變動畫。\n2. 請 Copilot 把引擎關閉後靠慣性滑行的那句旁白說得更清楚。對照參考資料和畫面檢查修訂稿。核准後，聽聽修改過的旁白，並核對相應的字幕。\n3. 傳送：**請再次使用 produce-video，用日常用語解釋什麼是軌道。保留第一版影片，並根據修訂後的英文文稿製作英語、簡體中文和繁體中文三個版本。** 先檢閱三個版本的分鏡腳本，再核准製作。",
       "checks": ["比較三支影片中的同一個場景。檢查旁白是否遭截斷、字幕是否清楚易讀。保留修訂後的英語版 MP4 和對應的 SRT 與 VTT 字幕檔，供實作 4 使用。"],
       "troubles": "如果到第 38 分鐘還在算繪，請用下方範例比較。如果清單中沒有這個技能，請檢查技能資料夾的名稱，以及 `SKILL.md` 開頭的 `name` 和 `description`。儲存後重新載入。如果某句旁白太長，請縮短後再檢閱新稿。"
     },
     {
       "objective": "將你的創作偏好寫成可重複使用的指示，再把兩個章節串成一支一分鐘的短片。",
-      "before": "觀看一小段 [NASA 的 Artemis II 動畫](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，記下你喜歡的一個細節和它出現的時間。若無法播放，請說明自己的偏好，並註明這是你的想法。[實際任務](https://www.nasa.gov/mission/artemis-ii/)是飛掠月球。你的第二章將想像在月球上著陸的情景。",
+      "before": "**工作階段 5：選擇風格。** 用 **Current checkout** 建立最後一個工作階段，實作 5 繼續使用它。觀看一小段 [NASA 的 Artemis II 動畫](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，記下你喜歡的一個細節和它出現的時間。若無法播放，請說明自己的偏好，並註明這是你的想法。[實際任務](https://www.nasa.gov/mission/artemis-ii/)是飛掠月球。你的第二章將想像在月球上著陸的情景。",
       "prompt": "建立 .github/skills/reference-style/SKILL.md，填寫 name 和 description。請根據我提供的參考影片，說明你實際看到或聽到的內容。如果無法播放，請我描述自己的觀察。問我喜歡哪些片段、為什麼喜歡，以及想避開哪些內容。將我的選擇整理成指示，供我檢閱。把我核准的指示儲存到 work/style.md。使用專案的原創配樂。不要下載或複製參考影片及其音訊。",
       "body": "1. 檢閱檔案。在同一個對話中先傳送 `/skills reload`，再傳送 `/skills`。確認清單中有 `reference-style`。\n2. 傳送：**請使用 reference-style 分析這支影片：https://www.youtube.com/watch?v=Ke6XX8FHOHM** 告訴 Copilot 你記下的時間碼和偏好。例如，你可以要求在抵達月球前用一句簡短的旁白，留點時間讓觀眾聽清楚配樂。檢閱並核准 `work/style.md`。\n3. 傳送：**請使用 produce-video，依照 work/style.md 的指示製作 cinematic 專案。接續我的 science 章節，不要重複開場白。請用英語、簡體中文和繁體中文說明如何減速、假設要著陸時如何下降，以及月球重力。** 逐一檢閱並核准各個計畫。比較成品和你選擇的風格。\n4. 確認兩支英語版 MP4 都有對應的 SRT 和 VTT。到第 48 分鐘若有缺漏，請用下方的備用方案。傳送：**請執行 engine/recap.py，先傳入我修訂後的英語版 science MP4，再傳入新產生的英語版 cinematic MP4，並指定 --output-dir work/recap。開啟 work/recap/recap.mp4。**",
       "checks": ["從 00:30 前開始播放，看看兩個章節如何銜接。確認故事是否連貫、字幕是否同步、配樂是否蓋過旁白。短片應在 01:00 結束。"],
-      "troubles": "如果缺少某個章節，請使用 `docs/media/` 中對應的英語版範例和字幕。請註明使用了範例。原有範例會重複發射場景，只適合檢查時間。"
+      "troubles": "如果缺少章節，請從[實作 3 英語版](../03-science-engine/README.md)或[實作 4 英語版](../04-cinematic-mission/README.md)下載對應的 MP4、SRT 和 VTT。保留配套檔名，放在 `work/examples/`，告訴 Copilot 使用哪個檔案。範例會重複發射場景，請標為片長測試範例。"
     },
     {
       "objective": "用相同的技能製作一個新故事，看看動態工作流程如何協調各項任務。",
-      "before": "繼續使用目前的本機工作階段。請 Copilot **開啟 Video Studio 畫布**。選擇語言，檢閱 `work/style.md` 中的風格指示。在畫布中輸入下方的提示詞。",
+      "before": "**現在加入 Video Studio。** 將 [Video Studio](../../docs/assets/video-studio.zip) 下載到工作副本之外。解壓縮並檢閱四個檔案，再決定是否信任。將 `video-studio` 資料夾複製到 `video-lab/.github/extensions/`，必要時建立 `extensions`。確認 `.github/extensions/video-studio/extension.mjs` 存在。不要覆寫現有擴充功能。\n\n在工作階段 5 請 Copilot **重新載入擴充功能，確認 video-studio 畫布和 life-beyond-earth 工作流程已註冊，再開啟 Video Studio**。選擇語言，檢閱 `work/style.md`，在畫布中輸入下方的要求。",
       "prompt": "製作一支 30 秒的喜劇短片，描述 2046 年的生活。開場是一杯在軌道上漂浮的密封咖啡，接著依序呈現在月球上跳躍、溫室，以及和地球通話時的延遲。用「晚安，地球。」收尾。請清楚說明故事純屬虛構。",
       "body": "1. 啟動工作流程。導演撰寫分鏡腳本初稿時，跟著反白顯示的步驟查看進度。你也可以選取對話方塊上方的 **Workflows**，查看這次執行的詳細資料。\n2. 閱讀六個場景的內容。在畫布中要求把咖啡台詞改得更好笑，選擇**送出修改意見**。比較兩個版本。\n3. 選擇**確認並算繪**來製作影片，或選擇**取消**來停止執行，不算繪影片。如果你確認了腳本，請查看算繪和檢查進度，再於畫布中播放影片並開啟字幕檔。",
       "checks": ["聽聽修改後的台詞。確認咖啡在軌道上漂浮，太空人在月球上跳起來後會落回月面。如果換個故事，工作流程中的哪些部分還能重複使用？"],

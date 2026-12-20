@@ -4,7 +4,7 @@
 
 **8 minutes · See how Copilot interprets a request when you don't tell it which tools to use.**
 
-Send only the request below. Give Copilot a chance to find its own approach before you help.
+**Session 2: try the plain prompt.** Start a new session manually in **video-lab → Current checkout**. Keep the same App model, mode and permissions for both attempts. Leave the guide, examples and previous chats out of the session. Start a timer and send only this request.
 
 ## Send this in Copilot
 
@@ -14,6 +14,8 @@ Create a 30-second, first-person animated rocket journey to a lunar landing in 9
 
 Read Copilot's explanation and watch the tool calls. Which tools does it look for? Where does it hesitate or ask for help? Compare the command it ran with the file it opens. Did it make a video, write code or find a sample?
 
+Record the time, tools, storyboard approval, narration, subtitles, playback, validation and number of times you helped. Stop timing before any follow-up. Record a failed attempt too. Keep your notes outside the checkout.
+
 ## Check your result
 
 - [ ] Play the new MP4. Look for a cockpit view, a portrait frame and a 30-second running time.
@@ -21,11 +23,11 @@ Read Copilot's explanation and watch the tool calls. Which tools does it look fo
 
 ## If you're stuck
 
-If you don't get a playable new video, send this follow-up:
+If you don’t get a playable video, try this after recording the first result:
 
-> Run engine/render.py --project baseline --lang en --output-dir work/first-attempt with the project Python interpreter. Open the new MP4 and check its duration and portrait format. Tell me where it failed if you can't finish.
+> Use engine/director.mjs with the original request, --project baseline, --lang en and my chosen model. Show me the storyboard. After approval, use engine/render.py --plan with --output-dir work/first-attempt. Check the MP4 and subtitles.
 
-If that also fails, open the local MP4 below. Record where the live attempt stopped.
+If that fails, play the example below in your browser. Don’t count the follow-up or example as the first result.
 
 ## Pre-rendered examples
 

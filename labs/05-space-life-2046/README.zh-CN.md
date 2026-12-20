@@ -4,7 +4,9 @@
 
 **10 分钟 · 用相同的技能制作一个新故事，看看动态工作流如何协调各项任务。**
 
-继续使用当前的本地会话。请 Copilot **打开 Video Studio 画布**。选择语言，查看 `work/style.md` 中的风格说明。在画布中输入下面的提示词。
+**现在添加 Video Studio。** 将 [Video Studio](../../docs/assets/video-studio.zip) 下载到工作副本之外。解压并查看四个文件，再决定是否信任它们。把 `video-studio` 文件夹复制到 `video-lab/.github/extensions/`，必要时创建 `extensions`。确认 `.github/extensions/video-studio/extension.mjs` 存在。不要覆盖已有扩展。
+
+在会话 5 中请 Copilot **重新加载扩展，确认 video-studio 画布和 life-beyond-earth 工作流已注册，再打开 Video Studio**。选择语言，查看 `work/style.md`，在画布中输入下面的请求。
 
 ## 在 Video Studio 中输入
 

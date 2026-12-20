@@ -4,7 +4,7 @@
 
 **12 minutes · Turn a creative choice into reusable instructions, then join two chapters into a one-minute recap.**
 
-Watch part of [NASA's Artemis II animation](https://www.youtube.com/watch?v=Ke6XX8FHOHM). Note a time and a detail you like. If playback fails, describe your own preference and label it as your idea. The [real mission](https://www.nasa.gov/mission/artemis-ii/) is a lunar flyby. Your second chapter imagines a landing.
+**Session 5: choose a style.** Start one last **Current checkout** session. Keep it for Lab 5. Watch part of [NASA's Artemis II animation](https://www.youtube.com/watch?v=Ke6XX8FHOHM). Note a time and a detail you like. If playback fails, describe your own preference and label it as your idea. The [real mission](https://www.nasa.gov/mission/artemis-ii/) is a lunar flyby. Your second chapter imagines a landing.
 
 ## Send this in Copilot
 
@@ -23,7 +23,7 @@ Create .github/skills/reference-style/SKILL.md with name and description. Take a
 
 ## If you're stuck
 
-If a chapter is missing, use the corresponding English example in `docs/media/` with its subtitles. Label it as an example. The original samples repeat the launch, so use them to check timing only.
+If a chapter is missing, download the English MP4, SRT and VTT from [Lab 3](../03-science-engine/README.md) or the English Lab 4 examples below. Keep matching filenames together under `work/examples/` and tell Copilot which file to use. The examples repeat the launch. Label the recap as a timing example.
 
 ## Pre-rendered examples
 

@@ -747,6 +747,30 @@
       "passed": true
     },
     {
+      "check": "Lab 5 download matches video-studio/extension.mjs",
+      "passed": true
+    },
+    {
+      "check": "Lab 5 download matches video-studio/server.mjs",
+      "passed": true
+    },
+    {
+      "check": "Lab 5 download matches video-studio/workflow.mjs",
+      "passed": true
+    },
+    {
+      "check": "Lab 5 download matches video-studio/index.html",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 2 uses the comparison request",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 3 uses the comparison request",
+      "passed": true
+    },
+    {
       "check": "zh-CN lab 1 is published",
       "passed": true
     },
@@ -791,6 +815,14 @@
       "passed": true
     },
     {
+      "check": "zh-TW lab 2 uses the comparison request",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 3 uses the comparison request",
+      "passed": true
+    },
+    {
       "check": "zh-TW lab 1 is published",
       "passed": true
     },
@@ -832,6 +864,14 @@
     },
     {
       "check": "zh-TW teaching deck contains at least 20 pages",
+      "passed": true
+    },
+    {
+      "check": "en lab 2 uses the comparison request",
+      "passed": true
+    },
+    {
+      "check": "en lab 3 uses the comparison request",
       "passed": true
     },
     {
@@ -1131,6 +1171,10 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/video-studio.zip",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.mp4",
       "passed": true
     },
@@ -1243,6 +1287,14 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: zh-CN/lab-04.html → ../media/cinematic.zh-CN.mp4",
       "passed": true
     },
@@ -1275,7 +1327,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-04.html → lab-05.html",
+      "check": "Local link resolves: zh-CN/lab-04.html → ../zh-CN/lab-05.html",
       "passed": true
     },
     {
@@ -1687,7 +1739,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-03.html → lab-04.html",
+      "check": "Local link resolves: zh-CN/lab-03.html → ../zh-CN/lab-04.html",
       "passed": true
     },
     {
@@ -1799,7 +1851,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-02.html → lab-03.html",
+      "check": "Local link resolves: zh-CN/lab-02.html → ../zh-CN/lab-03.html",
       "passed": true
     },
     {
@@ -1935,7 +1987,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-01.html → lab-02.html",
+      "check": "Local link resolves: zh-CN/lab-01.html → ../zh-CN/lab-02.html",
       "passed": true
     },
     {
@@ -2119,6 +2171,10 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/video-studio.zip",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.mp4",
       "passed": true
     },
@@ -2231,6 +2287,14 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../en/lab-04.html",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: zh-TW/lab-04.html → ../media/cinematic.zh-TW.mp4",
       "passed": true
     },
@@ -2263,7 +2327,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-04.html → lab-05.html",
+      "check": "Local link resolves: zh-TW/lab-04.html → ../zh-TW/lab-05.html",
       "passed": true
     },
     {
@@ -2675,7 +2739,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-03.html → lab-04.html",
+      "check": "Local link resolves: zh-TW/lab-03.html → ../zh-TW/lab-04.html",
       "passed": true
     },
     {
@@ -2787,7 +2851,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-02.html → lab-03.html",
+      "check": "Local link resolves: zh-TW/lab-02.html → ../zh-TW/lab-03.html",
       "passed": true
     },
     {
@@ -2923,7 +2987,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-01.html → lab-02.html",
+      "check": "Local link resolves: zh-TW/lab-01.html → ../zh-TW/lab-02.html",
       "passed": true
     },
     {
@@ -3107,6 +3171,10 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: en/lab-05.html → ../assets/video-studio.zip",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: en/lab-05.html → ../media/future.en.mp4",
       "passed": true
     },
@@ -3219,6 +3287,10 @@
       "passed": true
     },
     {
+      "check": "Local link resolves: en/lab-04.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
       "check": "Local link resolves: en/lab-04.html → ../media/cinematic.en.mp4",
       "passed": true
     },
@@ -3251,7 +3323,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-04.html → lab-05.html",
+      "check": "Local link resolves: en/lab-04.html → ../en/lab-05.html",
       "passed": true
     },
     {
@@ -3663,7 +3735,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-03.html → lab-04.html",
+      "check": "Local link resolves: en/lab-03.html → ../en/lab-04.html",
       "passed": true
     },
     {
@@ -3775,7 +3847,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-02.html → lab-03.html",
+      "check": "Local link resolves: en/lab-02.html → ../en/lab-03.html",
       "passed": true
     },
     {
@@ -3911,7 +3983,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-01.html → lab-02.html",
+      "check": "Local link resolves: en/lab-01.html → ../en/lab-02.html",
       "passed": true
     },
     {

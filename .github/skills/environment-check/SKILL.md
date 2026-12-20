@@ -7,18 +7,18 @@ description: Run Lab 1 of the video workshop. Check this computer, show a local 
 
 ## Check the checkout and computer
 
-1. Ask the participant to review the repository source, `.github/github-app.yml`, this skill and the local extension before they decide whether to trust the project in GitHub Copilot App. Never grant trust or request blanket permission. If trust is declined, stop and offer observation mode.
+1. Ask the participant to review the repository source, `.github/github-app.yml` and this skill before deciding whether to trust the project in GitHub Copilot App. Never grant trust or request blanket permission. If trust is declined, stop and offer observation mode.
 2. Work from the repository root. Explain that the first pass runs local version checks and writes only `work/setup.html`. Do not install, download, sign in or call online services during this pass. Never ask for tokens, display credentials or include private paths in the report.
 3. Identify the OS. Use `command -v` on macOS/Linux or `Get-Command` on Windows to check Git, Python (`python3`, `python` or `py -3`), Node.js, npm, Copilot CLI, FFmpeg and ffprobe independently. Skip Windows Store aliases and decline installer prompts. Check for `.venv/bin/python` or `.venv\Scripts\python.exe`. Do not use `npm run doctor` to bootstrap: it requires Node.js, npm and `.venv`.
 4. Prefer the project interpreter, otherwise use a working Python 3.11+ interpreter: `python3 engine/doctor.py --html` (substitute the detected interpreter). Exit 1 means a local check needs attention. Confirm the file was refreshed, even on failure. If the interpreter or report fails, use the fallback below.
 
 ### Fallback without Python or Node.js
 
-Use the App's file editor to **write** `work/setup.html` from current observations. Follow the dark Lab 1 layout from `docs/en/studio-01.html` with the local Moon illustration, a timestamped JSON summary and a table: Requirement, Detected version, Status, Suggested action. Escape text, omit raw logs and use no scripts or external resources. Never reuse recorded example results.
+Use the App's file editor to **write** `work/setup.html` from current observations. Follow the layout in `engine/doctor.py` with the local Moon illustration, a timestamped JSON summary and a table: Requirement, Detected version, Status, Suggested action. Escape text, omit raw logs and use no scripts or external resources. Never reuse recorded example results.
 
 - Check available executables with `--version` (`-version` for FFmpeg and ffprobe). Require Python 3.11+ and Node.js 22.19+. Check Chrome or Chromium via PATH, macOS application metadata or Windows application file properties.
 - Check `.venv` and its EdgeTTS distribution metadata, `node_modules/hyperframes/package.json`, the local Hyperframes executable and `node_modules/@github/copilot-sdk/package.json`. Compare versions with `requirements.txt` and `package.json`. Do not use `npx` to probe packages.
-- Give each item a row. Use **Ready** for verified versions, **Missing** for confirmed absences, **Needs attention** for failures or unsupported versions and **Not checked** when blocked. Use `—` for unknown versions. Add separate **Not checked** rows for App sign-in, App model picker, CLI sign-in, SDK model access, EdgeTTS connectivity, the video-studio canvas and the dynamic workflow.
+- Give each item a row. Use **Ready** for verified versions, **Missing** for confirmed absences, **Needs attention** for failures or unsupported versions and **Not checked** when blocked. Use `—` for unknown versions. Add separate **Not checked** rows for App sign-in, App model picker, CLI sign-in, SDK model access and EdgeTTS connectivity.
 
 ## Show results before making changes
 
@@ -33,7 +33,7 @@ Use the App's file editor to **write** `work/setup.html` from current observatio
 ## Confirm access and model choice
 
 1. Ask the participant to confirm App sign-in and inspect the App model picker separately. Have them check CLI sign-in through its own account controls. Use browser authorization if needed. Neither an installed CLI nor an App model proves SDK access.
-2. Use this App prompt: “Inspect the available canvas types and list registered dynamic workflows. Can you find the prebuilt video-studio canvas and the Lab 5 video workflow? Report their actual names without running, installing or authoring anything.” Check the App's canvas capabilities and workflow list, not just files. Report unavailable components to the presenter.
+2. Keep the same checkout for later sessions. Do not reinstall working dependencies or add workshop extensions during setup.
 3. Offer a separate EdgeTTS test. Ask before sending “The Moon orbits Earth.” to the speech service. If approved, run `engine/doctor.py --html --test-speech` with the project Python interpreter, then refresh the viewer. This regenerates the report, verifies the audio with FFmpeg and deletes the test clip. Leave connectivity **Not checked** if skipped. Ask before sending private material.
 4. Explain that `node engine/director.mjs --list` contacts Copilot using CLI authentication. Ask before running it. Later drafts send storyboard text and can consume plan allowance.
 5. Read the returned SDK IDs and names. If `gemini-4-neon` is listed, ask the participant to confirm it or choose another listed ID. Otherwise show the actual returned choices and ask which to use. If the call fails, the list is empty or permission is declined, report the blocker, do not invent choices or treat an old selection as verified, and stop before drafting.

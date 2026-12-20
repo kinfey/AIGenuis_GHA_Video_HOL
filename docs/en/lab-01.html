@@ -16,7 +16,11 @@
 <article class="prose"><h1>01 · Environment check</h1>
 <p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
 <p><strong>10 minutes · Find out what’s installed and choose a model before you start making videos.</strong></p>
-<p>Sign in to <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>. Open this repository in a local session. Review <code>.github/github-app.yml</code> and the Video Studio extension before you decide whether to trust them. The YAML gives the Microsoft Copilot Harness instructions for this project. The <code>environment-check</code> skill describes one task: checking your setup.</p>
+<p><strong>Session 1: set up one checkout.</strong> Keep this guide open in a separate browser. <code>main</code> contains the walkthrough and examples. Run this command once in a terminal outside any existing repository to download just the starter into a new <code>video-lab</code> folder.</p>
+<pre><code class="language-sh">git clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab
+</code></pre>
+<p>Open <strong>video-lab</strong> as a local project in <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>. Choose <strong>Workspace → Current checkout</strong>, not <strong>New worktree</strong>. Review <code>.github/github-app.yml</code> and the <code>environment-check</code> skill before deciding whether to trust them. The Microsoft Copilot Harness uses the YAML for project rules. The skill checks your setup.</p>
+<p>Keep this folder for all five labs. Finish each session before starting the next. Don’t use <code>/spawn</code> or fork a chat: those can carry instructions into the next attempt.</p>
 <h2>Send this in Copilot</h2>
 <pre><code class="language-text">Run the environment-check skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.
 </code></pre>
@@ -25,16 +29,16 @@
 <li>Review the proposed commands. Approve only the changes you want, then ask Copilot to refresh the report.</li>
 <li>Allow the model check if you're ready to connect to Copilot. Choose Gemini 4 Neon if available, or pick another model from the SDK list. The App's model picker is separate.</li>
 <li>To test narration, let Copilot send “The Moon orbits Earth.” to EdgeTTS. Check <strong>EdgeTTS connectivity</strong> in the refreshed report. <strong>Ready</strong> means FFmpeg detected audible audio, not just that the package is installed.</li>
-<li>Ask Copilot to confirm that the <code>video-studio</code> canvas and <code>life-beyond-earth</code> dynamic workflow are available. Don't run them yet.</li>
 </ol>
 <h2>Check your result</h2>
 <ul>
 <li>[ ] Open <code>work/model.txt</code> and confirm it contains the model ID you chose.</li>
+<li>[ ] Check that the branch is <code>production-engine</code>. Run <code>/skills</code> and confirm <code>environment-check</code> is the only project skill. If you see <code>produce-video</code>, start with a clean starter checkout.</li>
 </ul>
 <h2>If you're stuck</h2>
 <p>If the model list is empty, check your Copilot CLI sign-in. If you’re still blocked at minute 10, follow along with the pre-rendered examples in the remaining labs.</p>
 <hr />
-<p><a href="lab-02.html">Next lab</a></p><button class="complete-button" data-complete="01" aria-pressed="false">Mark mission complete</button>
+<p><a href="../en/lab-02.html">Next lab</a></p><button class="complete-button" data-complete="01" aria-pressed="false">Mark mission complete</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>Independent educational workshop. Not affiliated with or endorsed by NASA. Model availability and App controls may vary. All visuals are illustrations; time and geometry are simplified.</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>
