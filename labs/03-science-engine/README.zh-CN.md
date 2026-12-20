@@ -1,57 +1,37 @@
-# 03 · 让科学上船：三语视频引擎
+# 03 · 太空科普：创建视频制作技能
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [返回总览](../../README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [工作坊概览](../../README.zh-CN.md)
 
-**17 分钟 · 科学编辑／工程师／配音**
+**20 分钟 · 创建一个技能，让 Copilot 等你批准分镜脚本后再制作视频。**
 
-## 任务目标
+分镜脚本列出每个场景中你会看到和听到的内容。阅读 [NASA 的月球知识介绍](https://science.nasa.gov/moon/facts/)，选一条事实，稍后用来核对初稿。然后让 Copilot 把制作流程保存为技能。
 
-建立分镜、科学审稿、语音、动画与三语输出的可复现引擎。
-
-## 逐步操作
-
-1. **0–3 分钟｜科学审稿。** 打开 `content/plans/science.*.json`，六镜各五秒。核对动量守恒、横向入轨、熄火滑行、平均 384,400 km、真空不传声、月球重力约 1/6。月面不是零重力，来源见总览。
-2. **3–6 分钟｜SDK 编排。** 让 App 执行 `npm run plan -- --project science --lang zh-CN`，打开 `work/plans/` 的真实草稿与 provenance，逐句审核。SDK 是可调用的分镜编辑，不生成影像；草稿会话禁用工具，不能擅自操作电脑。
-3. **6–9 分钟｜查看流水线。** 打开 `director.mjs`、`render.py`、`player.js`，说明 JSON → HTML Canvas → Hyperframes 时间 seek → EdgeTTS 逐镜配音 → FFmpeg 五秒对齐与混音。不必逐行学代码；旁白和字幕使用同一文本源。
-4. **9–14 分钟｜渲染和本地化。** 先单语，再执行下方三语配方。简中 Xiaoxiao、繁中 HsiaoChen、英文 Aria。若使用新草稿，审核后执行 `--plan work/plans/science.zh-CN.json`；其他语言须分别生成并审稿。
-5. **14–17 分钟｜质检。** 每种语言播放开头和结尾，检查缺字、安全区、旁白截断、英文过长。执行 `npm run check`，查看影片同名 JSON 的引擎和声音来源。三语渲染超时则单语现场制作加三语预制片验收，明确哪些没有现场重制。
-
-```bash
-.venv/bin/python engine/render.py --project science --lang zh-CN
-.venv/bin/python engine/render.py --project science --lang all
-```
-
-**责任分工**：App 是人的工作台；SDK 是模型编排；Gemini 负责分镜与代码协作；Hyperframes 负责画面；EdgeTTS 负责合成语音；FFmpeg 负责时长、编码和混音。免费语音网络端点不等于有 SLA 的商业服务。
-
-
-## 粘贴到 Copilot App 的 Prompt
+## 在 Copilot 中发送以下提示词
 
 ```text
-你是科学编辑与视频工程师。使用现有 Hyperframes + EdgeTTS + GitHub Copilot SDK 引擎审核 science 三语分镜：六镜各五秒，可信天文科普，匹配旁白字幕，保留时间压缩与非比例标示。先列审核结果，再通过 SDK 使用 gemini-4-neon 生成简中草稿，审核后渲染。不能把 Artemis II 写成登月，不能说月面或轨道没有引力。实际交付三语 MP4、SRT、VTT 和来源 metadata。
+创建 .github/skills/produce-video/SKILL.md，填写 name 和 description。只要求我提供制作需求。参考资料、项目、语言和风格说明均为可选项。如果没指定项目，就选择最符合需求的现有项目。如果支持我的语言，就用我的语言，否则用英语。只有我明确要求时才创建新项目。新项目需要简介和分镜脚本。更新导演和渲染程序以支持新项目，并在 engine/player.js 中添加动画。
+使用我选定的模型，带上 --model、--project、--lang、--request 和 --output 运行 engine/director.mjs。如果我提供了参考资料和风格文件，分别用 --source-notes 和 --style 指定。向我展示项目、语言和六个场景，征求我的反馈。修改时，用 --revision 指定上一稿，用 --feedback 传入修改意见。翻译时，用 --revision 指定修改后的英文 JSON，用 --lang 指定目标语言。每次修改后都要向我展示新稿，等待我明确批准。如果我取消，就停止。
+用 engine/render.py --plan 和 --output-dir 渲染每个获批的文件，分别存入 work/runs 下的独立文件夹。保留之前的版本。检查 MP4 和字幕，然后打开成片。现在只创建技能，不要运行。
 ```
 
-## 关键步骤截图
+1. 查看保存的文件。在同一个聊天中发送 `/skills reload`，再单独发送 `/skills`。确认列表中有 `produce-video`。无需提交更改、切换分支或新建会话。
+2. 发送：**请使用 produce-video，用英语讲解火箭如何抵达月球。请加入这条 NASA 资料：[粘贴你选的事实]。** 确认 Copilot 选择了 `science`。这个项目用代码预设了六个场景，每个场景持续 5 秒。修改字幕不会改变动画。
+3. 请 Copilot 把发动机关闭后靠惯性滑行的那句旁白讲得更清楚。对照参考资料和画面检查修改稿。批准后，听听修改后的旁白，并核对相应的字幕。
+4. 发送：**请再次使用 produce-video，用日常用语解释什么是轨道。保留第一版成片，并根据修改后的英文文稿制作英语、简体中文和繁体中文三个版本。** 先审阅三个版本的分镜脚本，再批准制作。
 
-![让科学上船：三语视频引擎](../../docs/assets/screenshots/lab-03.zh-CN.png)
+## 检查结果
 
-下图是本工作坊真实产物与检查页的浏览器截图，不是模拟的 Copilot App 界面。App 按钮位置随版本变化；以官方入门文档和本机界面为准。
+- [ ] 对比三部视频中的同一个场景。检查旁白是否被截断、字幕是否清晰易读。保留修改后的英语版 MP4 及对应的 SRT 和 VTT 字幕文件，供实验 4 使用。
 
-## 验收清单
+## 遇到问题时
 
-- [ ] 三语均为 30 秒、540×960、H.264 与 AAC。
-- [ ] 旁白字幕同源，三语正确且等价。
-- [ ] 说清六个科学概念和六个组件分工。
+如果到第 38 分钟仍在渲染，请用下方示例进行比较。如果列表中没有这个技能，请检查技能文件夹的名称，以及 `SKILL.md` 顶部的 `name` 和 `description`。保存后重新加载。如果某句旁白太长，请缩短它并审阅新稿。
 
-## 遇到问题
+## 预渲染示例
 
-EdgeTTS 403：确认安装已验证的 7.4.2 并检查网络，不绕过权限；仍失败就用预制片并记录。旁白太长会明确失败，应缩短文字，不截断或伪造静音。中文方框：检查 engine/assets 的 Noto 字体。
-
-## 可播放交付物
-
-[MP4](../../docs/media/science.zh-CN.mp4) · [SRT](../../docs/media/science.zh-CN.srt) · [VTT](../../docs/media/science.zh-CN.vtt) · [Metadata](../../docs/media/science.zh-CN.json) · [Storyboard](../../content/plans/science.zh-CN.json)
+[MP4](../../docs/media/science.zh-CN.mp4) · [SRT](../../docs/media/science.zh-CN.srt) · [VTT](../../docs/media/science.zh-CN.vtt) · [JSON](../../docs/media/science.zh-CN.json) · [Storyboard](../../content/plans/science.zh-CN.json)
 
 <video controls playsinline preload="none" width="270" poster="../../docs/media/science.zh-CN.jpg" src="../../docs/media/science.zh-CN.mp4"></video>
-
 
 ---
 

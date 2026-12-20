@@ -1131,10 +1131,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/screenshots/lab-05.zh-CN.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-CN/lab-05.html → ../media/future.zh-CN.mp4",
       "passed": true
     },
@@ -1244,10 +1240,6 @@
     },
     {
       "check": "Local link resolves: zh-CN/lab-04.html → ../zh-CN/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-CN/lab-04.html → ../assets/screenshots/lab-04.zh-CN.png",
       "passed": true
     },
     {
@@ -1667,10 +1659,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-03.html → ../assets/screenshots/lab-03.zh-CN.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.mp4",
       "passed": true
     },
@@ -1780,10 +1768,6 @@
     },
     {
       "check": "Local link resolves: zh-CN/lab-02.html → ../zh-CN/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-CN/lab-02.html → ../assets/screenshots/lab-02.zh-CN.png",
       "passed": true
     },
     {
@@ -1948,10 +1932,6 @@
     },
     {
       "check": "Local link resolves: zh-CN/lab-01.html → ../zh-CN/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-CN/lab-01.html → ../assets/screenshots/lab-01.zh-CN.png",
       "passed": true
     },
     {
@@ -2139,10 +2119,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/screenshots/lab-05.zh-TW.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-TW/lab-05.html → ../media/future.zh-TW.mp4",
       "passed": true
     },
@@ -2252,10 +2228,6 @@
     },
     {
       "check": "Local link resolves: zh-TW/lab-04.html → ../zh-TW/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-TW/lab-04.html → ../assets/screenshots/lab-04.zh-TW.png",
       "passed": true
     },
     {
@@ -2675,10 +2647,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-03.html → ../assets/screenshots/lab-03.zh-TW.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.mp4",
       "passed": true
     },
@@ -2788,10 +2756,6 @@
     },
     {
       "check": "Local link resolves: zh-TW/lab-02.html → ../zh-TW/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-TW/lab-02.html → ../assets/screenshots/lab-02.zh-TW.png",
       "passed": true
     },
     {
@@ -2956,10 +2920,6 @@
     },
     {
       "check": "Local link resolves: zh-TW/lab-01.html → ../zh-TW/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-TW/lab-01.html → ../assets/screenshots/lab-01.zh-TW.png",
       "passed": true
     },
     {
@@ -3147,10 +3107,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-05.html → ../assets/screenshots/lab-05.en.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: en/lab-05.html → ../media/future.en.mp4",
       "passed": true
     },
@@ -3260,10 +3216,6 @@
     },
     {
       "check": "Local link resolves: en/lab-04.html → ../en/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: en/lab-04.html → ../assets/screenshots/lab-04.en.png",
       "passed": true
     },
     {
@@ -3683,10 +3635,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-03.html → ../assets/screenshots/lab-03.en.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: en/lab-03.html → ../media/science.en.mp4",
       "passed": true
     },
@@ -3796,10 +3744,6 @@
     },
     {
       "check": "Local link resolves: en/lab-02.html → ../en/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: en/lab-02.html → ../assets/screenshots/lab-02.en.png",
       "passed": true
     },
     {
@@ -3964,10 +3908,6 @@
     },
     {
       "check": "Local link resolves: en/lab-01.html → ../en/index.html",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: en/lab-01.html → ../assets/screenshots/lab-01.en.png",
       "passed": true
     },
     {

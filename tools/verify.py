@@ -144,7 +144,8 @@ def verify(static=False):
         if folder.is_dir():
             check((folder / "README.md").read_text() == (folder / "README.en.md").read_text(),
                   f"Default guide in {folder.name} is English")
-    check(sum((10, 8, 17, 15, 10)) == 60, "Five documented timeboxes sum to sixty minutes")
+    minutes = json.loads((ROOT / "content/workshop.json").read_text())["minutes"]
+    check(len(minutes) == 5 and sum(minutes) == 60, "Five documented timeboxes sum to sixty minutes")
     report["passed"] = not failures
     report["failures"] = failures
     evidence = DOCS / "evidence"

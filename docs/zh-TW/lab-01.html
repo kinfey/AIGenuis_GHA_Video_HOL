@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="從一個 Prompt，到一個可重製、可解釋、可交付的多媒體應用。">
-<meta name="theme-color" content="#070b10"><title>任務控制室：準備工作 · MOONSHOT</title>
+<meta name="description" content="在 GitHub Copilot App 中製作一支 60 秒的探月科普短片。">
+<meta name="theme-color" content="#070b10"><title>任務控制中心：檢查環境設定 · MOONSHOT</title>
 <link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
 </head><body><a class="skip" href="#main">跳至主要內容</a>
@@ -12,43 +12,28 @@
 <nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任務</a><a href="index.html#screening">作品放映室</a>
 <a href="index.html#resources">課程資源</a><div class="language" aria-label="Language"><a href="../en/lab-01.html" lang="en" >EN</a><a href="../zh-CN/lab-01.html" lang="zh-CN" >简</a><a href="../zh-TW/lab-01.html" lang="zh-TW" aria-current="page" >繁</a></div></nav></div></header>
 <main id="main" class="wrap lesson-grid">
-<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任務總覽 ↗</a><a href="lab-01.html" aria-current=page>01 / 任務控制室：準備工作</a><a href="lab-02.html" >02 / 第一次發射：一個 Prompt</a><a href="lab-03.html" >03 / 讓科學上船：三語影片引擎</a><a href="lab-04.html" >04 / 電影感任務：借鑑 NASA</a><a href="lab-05.html" >05 / 2046：太空生活腦洞</a></aside>
-<article class="prose"><h1>01 · 任務控制室：準備工作</h1>
-<p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../zh-TW/index.html">返回總覽</a></p>
-<p><strong>10 分鐘 · 製片／環境管理</strong></p>
-<h2>任務目標</h2>
-<p>建立可用的影片工作區，認識 App 與模型／本機工具的分工，完成環境檢查。</p>
-<h2>逐步操作</h2>
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任務總覽 ↗</a><a href="lab-01.html" aria-current=page>01 / 任務控制中心：檢查環境設定</a><a href="lab-02.html" >02 / 首次發射：試用一則提示詞</a><a href="lab-03.html" >03 / 太空科普：建立影片製作技能</a><a href="lab-04.html" >04 / 用電影鏡頭呈現探月任務：選擇風格</a><a href="lab-05.html" >05 / 地球以外的生活：執行 Video Studio</a></aside>
+<article class="prose"><h1>01 · 任務控制中心：檢查環境設定</h1>
+<p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../zh-TW/index.html">工作坊總覽</a></p>
+<p><strong>10 分鐘 · 開始製作影片前，先確認已安裝哪些工具，並選擇模型。</strong></p>
+<p>登入 <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>，在本機工作階段中開啟這個存放庫。先檢閱 <code>.github/github-app.yml</code> 和 Video Studio 擴充功能，再決定是否信任它們。這份 YAML 檔案提供 Microsoft Copilot Harness 在此專案中使用的指示。<code>mission-control</code> 技能只說明一項任務：檢查你的環境設定。</p>
+<h2>在 Copilot 中傳送以下提示詞</h2>
+<pre><code class="language-text">執行 mission-control 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。
+</code></pre>
 <ol>
-<li><strong>0–2 分鐘｜登入與工作區。</strong> 從 <a href="https://github.com/features/ai/github-app">官方下載頁</a> 安裝 GitHub Copilot App，開啟並選 <strong>Sign in to GitHub</strong>。完成瀏覽器授權，不把 Token 貼進聊天。已安裝者直接進入下一步。</li>
-<li><strong>2–4 分鐘｜連接素材。</strong> 在側欄新增工作階段，選 <strong>Add GitHub repository</strong> 取得本倉庫，或選 <strong>Open local folder</strong> 開啟下載後解壓的資料夾。從倉庫根目錄開始，不能只開 <code>labs/01-mission-control</code>。</li>
-<li><strong>4–7 分鐘｜讓製作助理盤點。</strong> 貼下方 Prompt。先讀取命令，再批准安裝。macOS 可用 Homebrew，Windows 可用 winget，Linux 可用系統套件管理器；App 必須依偵測到的系統提出方案，不能直接把 macOS 命令貼到 Windows。</li>
-<li><strong>7–9 分鐘｜安裝專案依賴。</strong> 讓 App 執行下方配方。Windows 的 Python 請用 <code>py -3</code>，虛擬環境直呼 <code>.venv\Scripts\python.exe</code>；macOS/Linux 用 <code>.venv/bin/python</code>。不需要啟用 shell 的虛擬環境。npm 與 PyPI 已配置 Microsoft 套件代理來源。</li>
-<li><strong>9–10 分鐘｜認識團隊控制台。</strong> 辨認聊天區、模型選擇器、權限確認、檔案／變更檢視及內建瀏覽器。用 <code>node engine/director.mjs --list</code> 確認 <code>gemini-4-neon</code>；沒有權限時明確記錄，改觀摩預製片，不能偷偷換模型卻沿用 Gemini 標籤。</li>
+<li>閱讀報告。<strong>Missing</strong> 表示找不到該工具。<strong>Needs attention</strong> 表示檢查失敗或版本不相容。<strong>Not checked</strong> 表示你還需要確認存取權限。</li>
+<li>檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。</li>
+<li>如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。</li>
+<li>請 Copilot 確認 <code>video-studio</code> 畫布和 <code>life-beyond-earth</code> 動態工作流程是否可用。先不要執行。</li>
 </ol>
-<pre><code class="language-bash">npm ci
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python engine/doctor.py
-node engine/director.mjs --list
-</code></pre>
-<p>不要讓代理直接自動批准整台電腦的所有操作。下載依賴會連線套件服務，SDK 會送出公開分鏡文字，EdgeTTS 會送出旁白文字；不要輸入私人素材、密鑰或未授權聲音。</p>
-<h2>貼到 Copilot App 的 Prompt</h2>
-<pre><code class="language-text">你是我們影片工作室的製作助理。請先唯讀檢查目前系統、Python、Node.js、Git、ffmpeg/ffprobe、Chrome 與 Copilot CLI，再提出最少安裝方案。從專案根目錄使用 .npmrc 和 requirements.txt 的 Microsoft 套件源，建立 .venv 並安裝依賴。系統安裝與網路傳輸前先說明，不要顯示憑證。執行 doctor 與 SDK 模型清單，回報 Gemini 4 Neon 是否真的可用；不要假裝通過。
-</code></pre>
-<h2>關鍵步驟截圖</h2>
-<p><img alt="任務控制室：準備工作" src="../assets/screenshots/lab-01.zh-TW.png" /></p>
-<p>下圖是本工作坊實際產物與檢查頁的瀏覽器截圖，不是模擬的 Copilot App 介面。App 的按鈕位置會隨版本變動；以官方入門文件與本機介面為準。</p>
-<h2>驗收清單</h2>
+<h2>檢查結果</h2>
 <ul>
-<li>[ ] doctor 所有本機項目為 true，或清楚標示觀摩模式。</li>
-<li>[ ] 找得到模型選擇器、檔案、權限確認與瀏覽器。</li>
-<li>[ ] 團隊知道：人負責目標與驗收，模型規劃，工具執行。</li>
+<li>[ ] 開啟 <code>work/model.txt</code>，確認裡面的模型 ID 與你選擇的一致。</li>
 </ul>
-<h2>卡關時</h2>
-<p>找不到 ffmpeg：先重新啟動 App 以載入 PATH。npm 404：確認 registry 結尾為 <code>/npm/</code>；PyPI 是 <code>/pypi/simple</code>。SDK 未登入：在 App 檢查 GitHub 登入，並讓代理確認 CLI/SDK 的登入狀態。十分鐘仍未就緒就改用網站成品。</p>
+<h2>遇到問題時</h2>
+<p>如果模型清單是空的，請確認你是否已登入 Copilot CLI。如果到了第 10 分鐘還是無法繼續，接下來的實作請搭配預先算繪的範例進行。</p>
 <hr />
-<p><a href="lab-02.html">下一個實驗</a></p><button class="complete-button" data-complete="01" aria-pressed="false">標記本關完成</button>
+<p><a href="lab-02.html">下一個實作</a></p><button class="complete-button" data-complete="01" aria-pressed="false">標記本關完成</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>獨立教育工作坊，與 NASA 無隸屬或背書關係。模型供應與 App 介面依帳號、版本而異。畫面均為插畫示意，時間與幾何皆經簡化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。">
-<meta name="theme-color" content="#070b10"><title>MOONSHOT：用 GitHub Copilot App 组建 AI 视频制作团队 · MOONSHOT</title>
+<meta name="description" content="在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。">
+<meta name="theme-color" content="#070b10"><title>AI 视频工作室：从创意到自动化工作流 · MOONSHOT</title>
 <link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
 </head><body><a class="skip" href="#main">跳到主要内容</a>
@@ -13,27 +13,27 @@
 <a href="index.html#resources">课程资源</a><div class="language" aria-label="Language"><a href="../en/index.html" lang="en" >EN</a><a href="../zh-CN/index.html" lang="zh-CN" aria-current="page" >简</a><a href="../zh-TW/index.html" lang="zh-TW" >繁</a></div></nav></div></header>
 <main id="main"><div class="wrap">
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span>一场动手做的太空任务 / GITHUB COPILOT APP</div>
-<h1 class="display">MOONSHOT.</h1><h2>一个小小的 Prompt，<br>一整支制作团队。</h2><p>你带来好奇心，Copilot 协助建立工作室。从构思、科学审稿到配音交付，一起完成三语登月短片。</p>
+<h1 class="display">MOONSHOT.</h1><h2>在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。</h2><p>先用一句话提出需求，再创建两个技能，让 Copilot 根据你的反馈编写分镜脚本、录制旁白、制作动画并配上字幕。最后，复用这两个技能，制作一部以 2046 年为背景的喜剧短片。</p>
 <div class="cta-row"><a class="button primary" href="lab-01.html">开始你的任务<span class="arrow">↗</span></a>
 <a class="button" href="#screening">先看成品<span class="arrow">▷</span></a></div></div>
 <div class="hero-art"><img src="../assets/moon.svg" alt="" width="720" height="720"></div>
 <span class="hero-caption">EST. 2026 &nbsp; / &nbsp; DESTINATION: POSSIBILITY</span></section>
 <div class="stats"><div class="stat"><strong>60</strong><span>分钟完成五站</span></div><div class="stat"><strong>05</strong><span>动手实验</span></div><div class="stat"><strong>03</strong><span>语言，同一个故事</span></div><div class="stat"><strong>30</strong><span>秒竖屏短片</span></div></div>
-<section class="block" id="missions"><div class="section-head"><div><span class="section-index">01 / FLIGHT PLAN</span><h2>你的飞行计划</h2></div><p>五个有时间边界的任务，一套可复现的视频流程。全程在 GitHub Copilot App 内操作。</p></div>
+<section class="block" id="missions"><div class="section-head"><div><span class="section-index">01 / FLIGHT PLAN</span><h2>五个实验</h2></div><p>请全程使用 GitHub Copilot App 的同一个本地会话。</p></div>
 <div class="mission-list"><a class="mission" href="lab-01.html">
-<span class="number">01</span><div><h3>任务控制室：准备工作</h3><span class="role">制片／环境管理</span></div>
-<p>建立可用的视频工作区，理解 App、模型和本机工具的分工，完成环境检查。</p><span class="time">10 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-02.html">
-<span class="number">02</span><div><h3>第一次发射：一个 Prompt</h3><span class="role">导演／模型协作</span></div>
-<p>保留第一次低约束尝试，区分真实视频、代码与文字建议。</p><span class="time">8 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-03.html">
-<span class="number">03</span><div><h3>让科学上船：三语视频引擎</h3><span class="role">科学编辑／工程师／配音</span></div>
-<p>建立分镜、科学审稿、语音、动画与三语输出的可复现引擎。</p><span class="time">17 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-04.html">
-<span class="number">04</span><div><h3>电影感任务：借鉴 NASA</h3><span class="role">美术指导／音乐／剪辑</span></div>
-<p>用可操作的美术语言借鉴参考，制作原创配乐与电影感登月短片。</p><span class="time">15 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-05.html">
-<span class="number">05</span><div><h3>2046：太空生活脑洞</h3><span class="role">编剧／总验收</span></div>
-<p>用同一引擎讲述 2046 年太空日常，保持科学边界并完成总交付。</p><span class="time">10 MIN</span><span class="round">↗</span></a></div><div class="progress-box"><span>你的任务记录 · <span id="progress-count" aria-live="polite">0 / 5</span></span><span>进度只存在此浏览器。</span><button id="reset-progress">清除本机进度</button></div></section>
-<section class="block" id="team"><div class="section-head"><div><span class="section-index">02 / MEET YOUR CREW</span><h2>不只属于程序员。</h2></div><p>给每位把想法变成作品的人。你负责方向，让 AI 和工具完成可以检查的工作。</p></div>
-<div class="team-grid"><article class="team-card"><span class="tag">制片</span><h3>把需求变成制作计划</h3><p>定义观众、时限、交付物，审核工具操作权限。</p></article><article class="team-card"><span class="tag">科学编辑</span><h3>让惊奇有可信的根据</h3><p>查证知识、标记时间压缩，分清绕月与登月。</p></article><article class="team-card"><span class="tag">编剧</span><h3>找到人的视角</h3><p>设计开场与六个镜头，想象 2046 太空日常。</p></article><article class="team-card"><span class="tag">动效设计师</span><h3>做能继续修改的画面</h3><p>描述运动、检查真实画帧，保留确定性时间轴。</p></article><article class="team-card"><span class="tag">配音制作</span><h3>让故事跨越语言</h3><p>翻译字幕与合成旁白，不改变科学含义。</p></article><article class="team-card"><span class="tag">质量工程师</span><h3>交付证据而非成功宣言</h3><p>核对编码、时长、声音、许可与素材来源。</p></article></div><div class="pipeline"><div>Copilot App<span>人的工作台</span></div><div>Gemini 4 Neon<span>分镜编辑</span></div><div>Copilot SDK<span>模型编排</span></div><div>Hyperframes<span>动画画面</span></div><div>EdgeTTS<span>合成旁白</span></div><div>FFmpeg<span>编码与混音</span></div></div></section>
-<section class="block" id="screening"><div class="section-head"><div><span class="section-index">03 / NOW PLAYING</span><h2>作品放映室</h2></div><p>这不是企划书，而是已经制作的影片。四种剪辑、三种语言；选好语言，打开声音观看。</p></div>
+<span class="number">01</span><div><h3>任务控制中心：检查环境</h3><span class="role">检查工具</span></div>
+<p>开始制作视频前，先检查已安装的工具并选择模型。</p><span class="time">10 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-02.html">
+<span class="number">02</span><div><h3>首次发射：试用一条提示词</h3><span class="role">观察 Copilot 如何工作</span></div>
+<p>不指定工具，看看 Copilot 会如何理解你的需求。</p><span class="time">8 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-03.html">
+<span class="number">03</span><div><h3>太空科普：创建视频制作技能</h3><span class="role">审核并翻译分镜脚本</span></div>
+<p>创建一个技能，让 Copilot 等你批准分镜脚本后再制作视频。</p><span class="time">20 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-04.html">
+<span class="number">04</span><div><h3>用电影镜头讲述探月任务：选择风格</h3><span class="role">合并两个章节</span></div>
+<p>将你的创作偏好写成可复用的说明，再把两个章节合成一部一分钟的短片。</p><span class="time">12 MIN</span><span class="round">↗</span></a><a class="mission" href="lab-05.html">
+<span class="number">05</span><div><h3>地球之外的生活：运行 Video Studio</h3><span class="role">运行动态工作流</span></div>
+<p>用相同的技能制作一个新故事，看看动态工作流如何协调各项任务。</p><span class="time">10 MIN</span><span class="round">↗</span></a></div><div class="progress-box"><span>你的任务记录 · <span id="progress-count" aria-live="polite">0 / 5</span></span><span>进度只存在此浏览器。</span><button id="reset-progress">清除本机进度</button></div></section>
+<section class="block" id="team"><div class="section-head"><div><span class="section-index">02 / MEET YOUR CREW</span><h2>制作时的分工</h2></div><p>你负责挑选资料、批准脚本和检查成片。</p></div>
+<div class="team-grid"><article class="team-card"><span class="tag">制片</span><h3>把需求变成制作计划</h3><p>定义观众、时限、交付物，审核工具操作权限。</p></article><article class="team-card"><span class="tag">科学编辑</span><h3>让惊奇有可信的根据</h3><p>查证知识、标记时间压缩，分清绕月与登月。</p></article><article class="team-card"><span class="tag">编剧</span><h3>找到人的视角</h3><p>设计开场与六个镜头，想象 2046 太空日常。</p></article><article class="team-card"><span class="tag">动效设计师</span><h3>做能继续修改的画面</h3><p>描述运动、检查真实画帧，保留确定性时间轴。</p></article><article class="team-card"><span class="tag">配音制作</span><h3>让故事跨越语言</h3><p>翻译字幕与合成旁白，不改变科学含义。</p></article><article class="team-card"><span class="tag">质量工程师</span><h3>交付证据而非成功宣言</h3><p>核对编码、时长、声音、许可与素材来源。</p></article></div><div class="pipeline"><div>Copilot App<span>人的工作台</span></div><div>director.mjs<span>分镜编辑</span></div><div>Copilot SDK<span>模型编排</span></div><div>Hyperframes<span>动画画面</span></div><div>EdgeTTS<span>合成旁白</span></div><div>FFmpeg<span>编码与混音</span></div></div></section>
+<section class="block" id="screening"><div class="section-head"><div><span class="section-index">03 / NOW PLAYING</span><h2>预渲染示例</h2></div><p>选择语言，将示例与你在 App 中制作的视频进行比较。</p></div>
 <div class="screening-tools"><label for="film-language">视频语言</label><select id="film-language"><option value="en" >English</option><option value="zh-CN" selected>简体中文</option><option value="zh-TW" >繁體中文</option></select><span class="mono">H.264 / AAC / CAPTIONS</span></div><br>
 <div class="film-grid"><article class="film-card" data-project="baseline">
 <video controls playsinline preload="none" poster="../media/baseline.zh-CN.jpg" aria-label="第一次发射">
@@ -67,10 +67,10 @@
 <section class="block"><div class="reference"><div><span class="section-index">04 / REFERENCE ≠ REPLICATION</span><h3>因探索而启发，<br>以诚实为底线。</h3><p>NASA 的 Artemis II 动画是链接参考。Artemis II 绕月不登月，本实验登月为虚构。不把未完成的逐镜或听觉分析说成已完成。</p>
 <a class="button" href="https://www.youtube.com/watch?v=Ke6XX8FHOHM" target="_blank" rel="noopener noreferrer">打开 NASA 参考片 ↗</a></div><dl><dt>参考</dt><dd>NASA / Artemis II to the Moon: Launch to Splashdown</dd><dt>我们的美术方向</dt><dd>任务章节、冷色 HUD、安静滑行、抵达后留白。</dd><dt>我们的声音</dt><dd>原创程序合成氛围配乐，不提取原片音轨。</dd><dt>我们的边界</dt><dd>不用 NASA 标志、不复制原片、不暗示官方背书。</dd></dl></div></section>
 <section class="block" id="resources"><div class="section-head"><div><span class="section-index">05 / MISSION ASSETS</span><h2>把整间工作室带走</h2></div><p>逐步教材、可编辑分镜、课件讲义与真实制作证据。</p></div>
-<div class="download-grid"><article class="download-card"><h3>五站完整教材</h3><a href="lab-01.html">打开 ↗</a> · <a href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL/blob/main/README.zh-CN.md">README ↗</a></article>
-<article class="download-card"><h3>教学课件</h3><div class="pptx-downloads"><a class="pptx-link" href="../ppt/moonshot.en.pptx" download="moonshot.en.pptx"><span>English</span><span>PPTX ↓</span></a><a class="pptx-link" href="../ppt/moonshot.zh-CN.pptx" download="moonshot.zh-CN.pptx"><span>简体中文</span><span>PPTX ↓</span></a><a class="pptx-link" href="../ppt/moonshot.zh-TW.pptx" download="moonshot.zh-TW.pptx"><span>繁體中文</span><span>PPTX ↓</span></a></div>
-<a href="../slides/moonshot.zh-CN.html">31 SLIDES ↗</a> · <a href="../slides/moonshot.zh-CN.md">MARKDOWN ↓</a><p style="font-size:11px;color:var(--muted)">下载新版 AI Genius 三语 PPTX：各 31 页，含官方产品标志、可编辑图表、真实实验截图与淡入过场。</p></article>
-<article class="download-card"><h3>制作检查证据</h3><a href="studio-03.html">打开 ↗</a> · <a href="../evidence/production.json">JSON ↓</a></article></div></section>
+<div class="download-grid"><article class="download-card"><h3>五个实验指南</h3><a href="lab-01.html">打开 ↗</a> · <a href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL/blob/main/README.zh-CN.md">README ↗</a></article>
+<article class="download-card"><h3>旧版工作坊幻灯片</h3><div class="pptx-downloads"><a class="pptx-link" href="../ppt/moonshot.en.pptx" download="moonshot.en.pptx"><span>English</span><span>PPTX ↓</span></a><a class="pptx-link" href="../ppt/moonshot.zh-CN.pptx" download="moonshot.zh-CN.pptx"><span>简体中文</span><span>PPTX ↓</span></a><a class="pptx-link" href="../ppt/moonshot.zh-TW.pptx" download="moonshot.zh-TW.pptx"><span>繁體中文</span><span>PPTX ↓</span></a></div>
+<a href="../slides/moonshot.zh-CN.html">31 SLIDES ↗</a> · <a href="../slides/moonshot.zh-CN.md">MARKDOWN ↓</a></article>
+<article class="download-card"><h3>示例视频详情</h3><a href="studio-03.html">打开 ↗</a> · <a href="../evidence/production.json">JSON ↓</a></article></div></section>
 </div></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>独立教育工作坊，与 NASA 无隶属或背书关系。模型供应和 App 界面因账号与版本而异。画面为插画示意，时间与几何经过简化。</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

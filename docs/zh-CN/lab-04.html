@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。">
-<meta name="theme-color" content="#070b10"><title>电影感任务：借鉴 NASA · MOONSHOT</title>
+<meta name="description" content="在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。">
+<meta name="theme-color" content="#070b10"><title>用电影镜头讲述探月任务：选择风格 · MOONSHOT</title>
 <link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
 </head><body><a class="skip" href="#main">跳到主要内容</a>
@@ -12,43 +12,31 @@
 <nav class="navlinks" aria-label="Main"><a href="index.html#missions">五站任务</a><a href="index.html#screening">作品放映室</a>
 <a href="index.html#resources">课程资源</a><div class="language" aria-label="Language"><a href="../en/lab-04.html" lang="en" >EN</a><a href="../zh-CN/lab-04.html" lang="zh-CN" aria-current="page" >简</a><a href="../zh-TW/lab-04.html" lang="zh-TW" >繁</a></div></nav></div></header>
 <main id="main" class="wrap lesson-grid">
-<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任务总览 ↗</a><a href="lab-01.html" >01 / 任务控制室：准备工作</a><a href="lab-02.html" >02 / 第一次发射：一个 Prompt</a><a href="lab-03.html" >03 / 让科学上船：三语视频引擎</a><a href="lab-04.html" aria-current=page>04 / 电影感任务：借鉴 NASA</a><a href="lab-05.html" >05 / 2046：太空生活脑洞</a></aside>
-<article class="prose"><h1>04 · 电影感任务：借鉴 NASA</h1>
-<p><a href="../en/lab-04.html">English</a> · <a href="../zh-CN/lab-04.html">简体中文</a> · <a href="../zh-TW/lab-04.html">繁體中文</a> · <a href="../zh-CN/index.html">返回总览</a></p>
-<p><strong>15 分钟 · 美术指导／音乐／剪辑</strong></p>
-<h2>任务目标</h2>
-<p>用可操作的美术语言借鉴参考，制作原创配乐与电影感登月短片。</p>
-<h2>逐步操作</h2>
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任务总览 ↗</a><a href="lab-01.html" >01 / 任务控制中心：检查环境</a><a href="lab-02.html" >02 / 首次发射：试用一条提示词</a><a href="lab-03.html" >03 / 太空科普：创建视频制作技能</a><a href="lab-04.html" aria-current=page>04 / 用电影镜头讲述探月任务：选择风格</a><a href="lab-05.html" >05 / 地球之外的生活：运行 Video Studio</a></aside>
+<article class="prose"><h1>04 · 用电影镜头讲述探月任务：选择风格</h1>
+<p><a href="../en/lab-04.html">English</a> · <a href="../zh-CN/lab-04.html">简体中文</a> · <a href="../zh-TW/lab-04.html">繁體中文</a> · <a href="../zh-CN/index.html">工作坊概览</a></p>
+<p><strong>12 分钟 · 将你的创作偏好写成可复用的说明，再把两个章节合成一部一分钟的短片。</strong></p>
+<p>观看一段 <a href="https://www.youtube.com/watch?v=Ke6XX8FHOHM">NASA 的 Artemis II 动画</a>，记下你喜欢的一个细节及其出现的时间。如果无法播放，请说明自己的偏好，并标明这是你的想法。<a href="https://www.nasa.gov/mission/artemis-ii/">实际任务</a>是飞掠月球。你的第二章将设想一次月球着陆。</p>
+<h2>在 Copilot 中发送以下提示词</h2>
+<pre><code class="language-text">创建 .github/skills/reference-style/SKILL.md，填写 name 和 description。接收一段参考视频，说明你实际看到或听到了什么。如果无法播放，请让我描述自己的观察。问我喜欢哪些片段、为什么喜欢，以及想避开什么。把我的选择整理成说明供我审阅。将我批准的说明保存到 work/style.md。使用项目的原创配乐。不要下载或复制参考视频及其音频。
+</code></pre>
 <ol>
-<li><strong>0–3 分钟｜看参考。</strong> 在 App 浏览器打开 <a href="https://www.youtube.com/watch?v=Ke6XX8FHOHM">NASA 参考片</a>。标题是 <em>Artemis II to the Moon: Launch to Splashdown (NASA Mission Animation)</em>，内容主题是绕月与返航，不是登月。不能播放时只根据核实的标题和任务资料讨论，不假装看过镜头或听过音乐。</li>
-<li><strong>3–5 分钟｜写风格简报。</strong> 学员实际观看后记录时间码、镜头尺度、任务章节、字幕留白和音乐强弱。只写真实观察。本项目独立选择“任务章节／冷色 HUD／安静滑行／抵达留白”，不声称精确重现原片。</li>
-<li><strong>5–8 分钟｜权利检查。</strong> 粘贴 Prompt，保留“虚构登月／非 NASA 官方”。配乐由 <code>engine/render.py::score</code> 自行合成正弦波、和弦与琶音，不下载原音轨，不复制旋律。外部音乐须先记录作品、作者、许可和来源。</li>
-<li><strong>8–12 分钟｜重新制作。</strong> 先用 SDK 生成 cinematic 草稿、审稿，再执行三语命令。电影版在 10–15 秒降低原创配乐，旁白保持清晰。音乐是叙事声音，不是真空中的现场声。</li>
-<li><strong>12–15 分钟｜A/B 评片。</strong> 同语言对比 science 和 cinematic，从章节、节奏、镜头、文字、音乐五项说具体差异。保存 style brief，并记录参考片是否真正观看。</li>
+<li>查看文件。在同一个聊天中先发送 <code>/skills reload</code>，再发送 <code>/skills</code>。确认列表中有 <code>reference-style</code>。</li>
+<li>发送：<strong>请使用 reference-style 分析这段视频：https://www.youtube.com/watch?v=Ke6XX8FHOHM</strong> 告诉 Copilot 你记下的时间码和偏好。例如，你可以要求在抵达月球前用一句简短的旁白，留出时间让观众听清配乐。审核并批准 <code>work/style.md</code>。</li>
+<li>发送：<strong>请使用 produce-video，按照 work/style.md 的说明制作 cinematic 项目。接着我的 science 章节往下讲，不要重复开场白。请用英语、简体中文和繁体中文讲解如何减速、假设着陆时如何下降，以及月球引力。</strong> 逐一审阅并批准各个方案。对照你选择的风格检查成片。</li>
+<li>确认两个英语版 MP4 都有配套的 SRT 和 VTT。到第 48 分钟若有缺失，请使用下方的备用方案。发送：<strong>请运行 engine/recap.py，先传入我修改后的英语版 science MP4，再传入新生成的英语版 cinematic MP4，并指定 --output-dir work/recap。打开 work/recap/recap.mp4。</strong></li>
 </ol>
-<pre><code class="language-bash">npm run plan -- --project cinematic --lang zh-CN
-.venv/bin/python engine/render.py --project cinematic --lang all
-</code></pre>
-<p><strong>证据边界</strong>：本仓库制作时核实了 NASA oEmbed 标题、作者及官方媒体规范，未声称逐镜或听觉分析原片；仓库没有原片影音副本。</p>
-<h2>粘贴到 Copilot App 的 Prompt</h2>
-<pre><code class="language-text">参考 NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM 的任务动画方向，用 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 制作三语 9:16 虚构登月片。先确认能否实际观看和聆听，不能就明说，不编造分析。把实际可观察的章节、节奏、镜头、留白写成独立 style brief，不逐镜复制。用项目原创配乐，不提取或复制原片音乐。Artemis II 是绕月不是登月。实际输出影片和音乐来源。
-</code></pre>
-<h2>关键步骤截图</h2>
-<p><img alt="电影感任务：借鉴 NASA" src="../assets/screenshots/lab-04.zh-CN.png" /></p>
-<p>下图是本工作坊真实产物与检查页的浏览器截图，不是模拟的 Copilot App 界面。App 按钮位置随版本变化；以官方入门文档和本机界面为准。</p>
-<h2>验收清单</h2>
+<h2>检查结果</h2>
 <ul>
-<li>[ ] 未使用原片音轨、画面、标志或暗示官方背书。</li>
-<li>[ ] 三语均有原创配乐且旁白清晰。</li>
-<li>[ ] 风格简报区分观察、已确认资料和原创设计。</li>
+<li>[ ] 从 00:30 前开始播放，看看两个章节如何衔接。检查故事是否连贯、字幕是否同步、配乐是否盖过旁白。短片应在 01:00 结束。</li>
 </ul>
-<h2>遇到问题</h2>
-<p>YouTube 不可用：仅依标题、官方任务资料和独立创作方向继续。音乐盖旁白：降低配乐增益重新混音，不仅提高总音量。等待渲染时可用预制片评片。</p>
-<h2>可播放交付物</h2>
-<p><a href="../media/cinematic.zh-CN.mp4">MP4</a> · <a href="../media/cinematic.zh-CN.srt">SRT</a> · <a href="../media/cinematic.zh-CN.vtt">VTT</a> · <a href="../media/cinematic.zh-CN.json">Metadata</a> · <a href="../data/plans/cinematic.zh-CN.json">Storyboard</a></p>
+<h2>遇到问题时</h2>
+<p>如果缺少某个章节，请使用 <code>docs/media/</code> 中对应的英语版示例及其字幕。请标明使用了示例。原有示例会重复发射场景，只适合检查时间。</p>
+<h2>预渲染示例</h2>
+<p><a href="../media/cinematic.zh-CN.mp4">MP4</a> · <a href="../media/cinematic.zh-CN.srt">SRT</a> · <a href="../media/cinematic.zh-CN.vtt">VTT</a> · <a href="../media/cinematic.zh-CN.json">JSON</a> · <a href="../data/plans/cinematic.zh-CN.json">Storyboard</a></p>
 <video controls playsinline preload="none" width="270" poster="../media/cinematic.zh-CN.jpg" src="../media/cinematic.zh-CN.mp4"></video>
 
-<p><a href="../media/original-score.wav">Original score / 原創配樂 / 原创配乐</a></p>
+<p><a href="../media/original-score.wav">Original score / 原创配乐 / 原創配樂</a></p>
 <hr />
 <p><a href="lab-05.html">下一个实验</a></p><button class="complete-button" data-complete="04" aria-pressed="false">标记本关完成</button>
 <p id="progress-count" aria-live="polite"></p></article></main>

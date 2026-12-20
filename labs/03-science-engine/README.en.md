@@ -1,58 +1,38 @@
-# 03 · Science aboard: the video engine
+# 03 · Science aboard: create a production skill
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Workshop overview](../../README.md)
 
-**17 minutes · Science editor / engineer / voice**
+**20 minutes · Create a skill that waits for your approval before turning a storyboard into a video.**
 
-## Mission objective
+A storyboard lists what you'll see and hear in each scene. Read [NASA's Moon facts](https://science.nasa.gov/moon/facts/) and pick a fact to check in the draft. Then ask Copilot to save the process as a skill.
 
-Build a reproducible engine: storyboard → science review → voice → motion → localization.
-
-## Step by step
-
-1. **Minutes 0–3 | Science edit.** Open `content/plans/science.*.json`: six five-second shots. Verify momentum, sideways orbital speed, coasting, average distance 384,400 km, silence in vacuum, and lunar gravity about 1/6 Earth. The lunar surface is not zero gravity. Sources are linked from the overview.
-2. **Minutes 3–6 | SDK orchestration.** Have the App run `npm run plan -- --project science --lang en`. Inspect the actual draft and provenance under `work/plans/`, line by line. The SDK makes storyboard editing callable; it does not generate pixels. The draft session has tools disabled and cannot operate the machine.
-3. **Minutes 6–9 | Trace production.** Open `director.mjs`, `render.py`, and `player.js`. Trace JSON → HTML Canvas → Hyperframes time seeking → per-shot EdgeTTS → FFmpeg five-second alignment/mixing. No line-by-line coding lecture is needed. Narration and captions share one text source.
-4. **Minutes 9–14 | Render/localize.** Run one language, then all three. Voices: Xiaoxiao for Simplified, HsiaoChen for Traditional, Aria for English. To use your new draft, review it and pass `--plan work/plans/science.en.json`; other languages need their own generated/reviewed drafts.
-5. **Minutes 14–17 | Quality check.** Play the beginning/end in every language. Inspect missing glyphs, caption safe area, cut-off speech, and long English. Run `npm run check`; inspect the same-name JSON for actual render/audio provenance. If full localization exceeds the timebox, render one language and inspect the three cached examples, explicitly noting what was not rebuilt live.
-
-```bash
-.venv/bin/python engine/render.py --project science --lang en
-.venv/bin/python engine/render.py --project science --lang all
-```
-
-**Responsibilities**: App = human workspace; SDK = repeatable model orchestration; Gemini = storyboard/code collaboration; Hyperframes = frames; EdgeTTS = synthetic voice; FFmpeg = timing, encoding and mixing. A free online speech endpoint is not a production service with an SLA.
-
-
-## Paste into Copilot App
+## Send this in Copilot
 
 ```text
-Act as science editor and video engineer. Use the existing Hyperframes + EdgeTTS + GitHub Copilot SDK engine to review the three science storyboards: six five-second shots, accurate astronomy for everyone, matched narration/captions, explicit time compression and non-scale geometry. Report your review, then use gemini-4-neon via SDK to make an English draft, review it and render it. Artemis II is not a landing; orbit and the lunar surface are not free of gravity. Actually deliver three-language MP4, SRT, VTT and provenance metadata.
+Create .github/skills/produce-video/SKILL.md with name and description. Require only a request. Accept optional source notes, project, languages and style instructions. Choose the closest existing project if omitted. Use my language if supported, otherwise English. Only create a new project if I explicitly ask. For a new project, add its brief and storyboards, update the director and renderer to accept it and add the animation to engine/player.js.
+Run engine/director.mjs with my chosen model, --model, --project, --lang, --request and --output. Use --source-notes and --style for supplied files. Show the project, languages and six scenes. Ask for feedback. Use --revision with the previous draft and --feedback for changes. For translations, pass the revised English JSON to --revision with the target --lang. Show each revision and wait for explicit approval. Stop if I cancel.
+Render each approved file with engine/render.py --plan and --output-dir in a separate work/runs folder. Keep earlier cuts. Check the MP4 and subtitles, then open the result. Create the skill now without running it.
 ```
 
-## Key-step screenshot
+1. Review the saved file. In this same chat, send `/skills reload`, then `/skills` as a separate message. Look for `produce-video`. You don't need to commit, switch branches or start another session.
+2. Send **Use produce-video to explain how a rocket reaches the Moon in English. Include this NASA fact: [paste your fact].** Check that Copilot chose `science`. Its six programmed scenes each last five seconds. Changing a caption won't change the animation.
+3. Ask for a clearer line about coasting with the engine off. Check the revision against your source and the visuals. Approve it, then listen for the new line and check its subtitle.
+4. Send **Use produce-video again. Explain orbit in everyday language. Keep the first cut and make English, Simplified Chinese and Traditional Chinese versions from the revised English copy.** Review all three storyboards before approving them.
 
-![Science aboard: the video engine](../../docs/assets/screenshots/lab-03.en.png)
+## Check your result
 
-This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.
+- [ ] Compare the same scene in all three videos. Check for clipped speech and unreadable captions. Keep the revised English MP4 and its SRT and VTT files for Lab 4.
 
-## Acceptance checklist
+## If you're stuck
 
-- [ ] All three cuts are 30 seconds, 540×960, H.264 video plus AAC speech.
-- [ ] Captions match narration; translations are correct and equivalent.
-- [ ] Explain six science concepts and six component responsibilities.
+If rendering is still running at minute 38, use the examples below for comparison. If the skill isn't listed, check its folder name and the `name` and `description` at the top of `SKILL.md`. Save and reload again. If a line is too long, shorten it and review the new draft.
 
-## If you get stuck
+## Pre-rendered examples
 
-EdgeTTS 403: confirm the verified 7.4.2 dependency and connectivity; do not bypass access restrictions. If still blocked, use cached examples and record it. Long speech fails explicitly: shorten it, never truncate or substitute fake silence. Missing CJK: check the bundled Noto subset.
-
-## Playable deliverables
-
-[MP4](../../docs/media/science.en.mp4) · [SRT](../../docs/media/science.en.srt) · [VTT](../../docs/media/science.en.vtt) · [Metadata](../../docs/media/science.en.json) · [Storyboard](../../content/plans/science.en.json)
+[MP4](../../docs/media/science.en.mp4) · [SRT](../../docs/media/science.en.srt) · [VTT](../../docs/media/science.en.vtt) · [JSON](../../docs/media/science.en.json) · [Storyboard](../../content/plans/science.en.json)
 
 <video controls playsinline preload="none" width="270" poster="../../docs/media/science.en.jpg" src="../../docs/media/science.en.mp4"></video>
 
-
 ---
 
-[Next mission](../04-cinematic-mission/README.md)
+[Next lab](../04-cinematic-mission/README.md)

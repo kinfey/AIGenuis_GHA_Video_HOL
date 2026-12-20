@@ -1,60 +1,38 @@
-# 04 · 電影感任務：借鑑 NASA
+# 04 · 用電影鏡頭呈現探月任務：選擇風格
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [返回總覽](../../README.zh-TW.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [工作坊總覽](../../README.zh-TW.md)
 
-**15 分鐘 · 美術指導／音樂／剪輯**
+**12 分鐘 · 將你的創作偏好寫成可重複使用的指示，再把兩個章節串成一支一分鐘的短片。**
 
-## 任務目標
+觀看一小段 [NASA 的 Artemis II 動畫](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，記下你喜歡的一個細節和它出現的時間。若無法播放，請說明自己的偏好，並註明這是你的想法。[實際任務](https://www.nasa.gov/mission/artemis-ii/)是飛掠月球。你的第二章將想像在月球上著陸的情景。
 
-做有節奏與音樂的原創登月短片，學會把參考影片拆成可操作的美術語言。
-
-## 逐步操作
-
-1. **0–3 分鐘｜看懂參考。** 在 App 內建瀏覽器開啟 [NASA 參考片](https://www.youtube.com/watch?v=Ke6XX8FHOHM)。其標題是 *Artemis II to the Moon: Launch to Splashdown (NASA Mission Animation)*；它呈現繞月與返航，不是登月。若無法播放，僅根據已核對標題與官方任務資料討論，不能聲稱看過鏡頭或聽過配樂。
-2. **3–5 分鐘｜建立風格簡報。** 由學員觀看後填：時間碼、鏡頭尺度、任務章節、字幕留白、音樂強弱。只能記錄實際觀察。接著選用本工作坊的「任務章節／冷色 HUD／安靜滑行／抵達留白」作為獨立創作方向，不宣稱精確還原 NASA 原片。
-3. **5–8 分鐘｜明確權利與範圍。** 貼下方 Prompt。保留「虛構登月」與「非 NASA 官方」標籤。配樂由 `engine/render.py::score` 以正弦波、和弦與琶音自行合成，不下載 NASA 音軌，不複製其旋律。若改用外部音樂，先記錄作品、作者、授權及來源，未授權不得發佈。
-4. **8–12 分鐘｜重新製作。** 先讓 SDK 生成 cinematic 草稿並審稿；再執行下方三語配方。電影版在 10–15 秒降低原創配樂音量，旁白保持清晰；這是敘事配樂，不是宇宙中的聲音。檢視旁白與配樂的混音圖，不用全片最大音量。
-5. **12–15 分鐘｜A/B 評片。** 在同一語言依序播放 science 與 cinematic。從章節、節奏、鏡頭、文字、音樂五項說出具體差異，而不是給「更有感覺」的空泛評語。保存 style brief，記錄參考片是否真的看過。
-
-```bash
-npm run plan -- --project cinematic --lang zh-TW
-.venv/bin/python engine/render.py --project cinematic --lang all
-```
-
-**已確認與未確認**：製作本倉庫時已核對 NASA oEmbed 標題與作者及官方媒體規範；未聲稱完成原片逐鏡或聽覺分析。本倉庫沒有其影像或音訊副本。
-
-
-## 貼到 Copilot App 的 Prompt
+## 在 Copilot 中傳送以下提示詞
 
 ```text
-參考 NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM 的任務動畫方向，使用 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 重新製作三語 9:16 假想登月影片。先確認能否實際觀看並聆聽；不能就明說，不要編造分析。將可觀察的章節、節奏、鏡頭、留白轉成獨立的 style brief，別逐鏡複製。使用本專案原創配樂，不能擷取或複製原片音樂。Artemis II 是繞月，不是登月。輸出三語影片及音樂來源。
+建立 .github/skills/reference-style/SKILL.md，填寫 name 和 description。請根據我提供的參考影片，說明你實際看到或聽到的內容。如果無法播放，請我描述自己的觀察。問我喜歡哪些片段、為什麼喜歡，以及想避開哪些內容。將我的選擇整理成指示，供我檢閱。把我核准的指示儲存到 work/style.md。使用專案的原創配樂。不要下載或複製參考影片及其音訊。
 ```
 
-## 關鍵步驟截圖
+1. 檢閱檔案。在同一個對話中先傳送 `/skills reload`，再傳送 `/skills`。確認清單中有 `reference-style`。
+2. 傳送：**請使用 reference-style 分析這支影片：https://www.youtube.com/watch?v=Ke6XX8FHOHM** 告訴 Copilot 你記下的時間碼和偏好。例如，你可以要求在抵達月球前用一句簡短的旁白，留點時間讓觀眾聽清楚配樂。檢閱並核准 `work/style.md`。
+3. 傳送：**請使用 produce-video，依照 work/style.md 的指示製作 cinematic 專案。接續我的 science 章節，不要重複開場白。請用英語、簡體中文和繁體中文說明如何減速、假設要著陸時如何下降，以及月球重力。** 逐一檢閱並核准各個計畫。比較成品和你選擇的風格。
+4. 確認兩支英語版 MP4 都有對應的 SRT 和 VTT。到第 48 分鐘若有缺漏，請用下方的備用方案。傳送：**請執行 engine/recap.py，先傳入我修訂後的英語版 science MP4，再傳入新產生的英語版 cinematic MP4，並指定 --output-dir work/recap。開啟 work/recap/recap.mp4。**
 
-![電影感任務：借鑑 NASA](../../docs/assets/screenshots/lab-04.zh-TW.png)
+## 檢查結果
 
-下圖是本工作坊實際產物與檢查頁的瀏覽器截圖，不是模擬的 Copilot App 介面。App 的按鈕位置會隨版本變動；以官方入門文件與本機介面為準。
+- [ ] 從 00:30 前開始播放，看看兩個章節如何銜接。確認故事是否連貫、字幕是否同步、配樂是否蓋過旁白。短片應在 01:00 結束。
 
-## 驗收清單
+## 遇到問題時
 
-- [ ] 沒有 NASA 原片音軌、畫面、標誌或誤導背書。
-- [ ] 三語電影版都有原創配樂，旁白仍清楚。
-- [ ] style brief 區分實際觀察、已確認資料及原創設計。
+如果缺少某個章節，請使用 `docs/media/` 中對應的英語版範例和字幕。請註明使用了範例。原有範例會重複發射場景，只適合檢查時間。
 
-## 卡關時
+## 預先算繪的範例
 
-YouTube 不可用：只使用標題、官方任務資料與本專案獨立風格，不假裝看過。音樂蓋過旁白：降低 score 混音增益後重製；不可只提高總音量。渲染等候時用 A/B 預製片做評片。
-
-## 可播放交付物
-
-[MP4](../../docs/media/cinematic.zh-TW.mp4) · [SRT](../../docs/media/cinematic.zh-TW.srt) · [VTT](../../docs/media/cinematic.zh-TW.vtt) · [Metadata](../../docs/media/cinematic.zh-TW.json) · [Storyboard](../../content/plans/cinematic.zh-TW.json)
+[MP4](../../docs/media/cinematic.zh-TW.mp4) · [SRT](../../docs/media/cinematic.zh-TW.srt) · [VTT](../../docs/media/cinematic.zh-TW.vtt) · [JSON](../../docs/media/cinematic.zh-TW.json) · [Storyboard](../../content/plans/cinematic.zh-TW.json)
 
 <video controls playsinline preload="none" width="270" poster="../../docs/media/cinematic.zh-TW.jpg" src="../../docs/media/cinematic.zh-TW.mp4"></video>
 
-[Original score / 原創配樂 / 原创配乐](../../docs/media/original-score.wav)
-
+[Original score / 原创配乐 / 原創配樂](../../docs/media/original-score.wav)
 
 ---
 
-[下一個實驗](../05-space-life-2046/README.zh-TW.md)
+[下一個實作](../05-space-life-2046/README.zh-TW.md)

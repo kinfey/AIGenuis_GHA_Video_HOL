@@ -1,11 +1,25 @@
 instructions: |
   This is a multilingual, 60-minute video-production workshop.
   Keep English, Simplified Chinese and Traditional Chinese instructions aligned.
-  Never describe programmatic animation as native model video generation.
+  Work from the repository root. Use the project tools to check prerequisites,
+  draft storyboards, render media and verify results. Explain commands before
+  requesting approval. Only the participant can decide to trust the checkout.
+  Use a workshop skill only if .github/skills/<name>/SKILL.md exists here.
+  Mentions in labs, slides, samples, workflows and plans are not definitions.
+  Never substitute a personal skill. Report missing skills and create them only
+  on request. Confirm the App can discover them before invoking them.
+  Read the confirmed SDK model ID from work/model.txt as plain text and pass it
+  as one --model argument to every director draft or revision. If missing or
+  unavailable, ask the participant to choose from the SDK list. Never silently
+  substitute a model. Report the actual model, tools and files used.
+  Keep participant work under work/, separate from published examples.
+  Use the latest explicitly approved storyboard for production. Never present
+  an example as a live result. Describe the visuals as programmed animation,
+  not native model video generation.
   Artemis II is a lunar flyby, not a lunar landing.
   Use the Microsoft package proxy configured in .npmrc and requirements.txt.
   Do not download or reuse YouTube audio. Use the original score in this project.
-  Ask before installing system software or transmitting private media.
+  Ask before installing software or transmitting private media.
 scripts:
   - name: Check prerequisites
     command: npm run doctor

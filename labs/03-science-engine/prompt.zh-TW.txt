@@ -1,1 +1,3 @@
-你是科學編輯與影片工程師。請使用現有 Hyperframes + EdgeTTS + GitHub Copilot SDK 引擎，審查 science 三語分鏡。六鏡各五秒，加入可信天文科普、匹配旁白與字幕，保留時間壓縮和非比例標示。先列科學審查結果，再透過 SDK 用 gemini-4-neon 生成一份繁中草稿，審核後渲染。不得把 Artemis II 寫成登月，不得把軌道或月面說成沒有重力。實際產生三語 MP4、SRT、VTT 與來源 metadata。
+建立 .github/skills/produce-video/SKILL.md，填寫 name 和 description。只要求我提供製作需求。參考資料、專案、語言和風格指示都可省略。如果沒有指定專案，就選擇最符合需求的現有專案。如果支援我的語言，就使用我的語言，否則用英語。只有在我明確要求時才建立新專案。新專案需要簡介和分鏡腳本。更新導演和算繪程式以支援新專案，並在 engine/player.js 中加入動畫。
+使用我選定的模型，帶入 --model、--project、--lang、--request 和 --output 執行 engine/director.mjs。如果我提供了參考資料和風格檔案，分別用 --source-notes 和 --style 指定。向我展示專案、語言和六個場景，詢問我的意見。修訂時，用 --revision 指定前一版草稿，用 --feedback 傳入修改意見。翻譯時，用 --revision 指定修訂後的英文 JSON，用 --lang 指定目標語言。每次修訂後都要讓我看過新版，等我明確核准。如果我取消，就停止。
+使用 engine/render.py --plan 和 --output-dir 算繪每個核准的檔案，分別存到 work/runs 底下的獨立資料夾。保留先前的影片版本。檢查 MP4 和字幕，再開啟成品。現在只建立技能，不要執行。

@@ -98,6 +98,27 @@ function cockpit(t) {
     line(90 + i * 135, 861, 176 + i * 135, 839 + Math.sin(t + i) * 8, "#60e8d0", 2);
   }
 }
+function landingScene(shot, u, t) {
+  if (shot < 3) {
+    earth(85, 330, 24);
+    moon(360, 530 + shot * 70, 110 + (shot + u) * 80);
+    if (shot === 1) {
+      ctx.save();
+      ctx.translate(120 + 160 * (1 - (1 - u) ** 2), 370);
+      ctx.rotate(-Math.PI / 2);
+      capsule(0, 0, .65, true);
+      ctx.restore();
+    }
+  } else {
+    earth(420, 330, 40);
+    surface(t);
+    if (shot === 5) astronaut(175 + u * 150, 606 - Math.sin(Math.PI * u) * 95, 1, t);
+    else {
+      const y = shot === 3 ? 340 + 220 * u : 560 + 60 * (1 - (1 - u) ** 2);
+      capsule(270, y, .85, shot === 3 || u < .75);
+    }
+  }
+}
 function futureScene(shot, u, t) {
   earth(420, 250, 48);
   if (shot === 1) {
@@ -138,7 +159,11 @@ window.renderAt = function (time) {
     ctx.translate(270, 480); ctx.scale(zoom, zoom); ctx.translate(-270, -480);
   }
   for (const s of stars) circle(s.x, (s.y + t * (shot < 2 ? 10 : 1)) % H, s.r, "#d5e5ea");
-  if (plan.project === "future") futureScene(shot, u, t);
+  if (plan.sequence === "landing") landingScene(shot, u, t);
+  else if (plan.project === "future") {
+    const scene = plan.sequence === "coffee-first" ? [1, 2, 3, 4, 4, 5][shot] : shot;
+    futureScene(scene, u, t);
+  }
   else {
     if (shot === 0) {
       earth(270, 1080 + u * 120, 560);
@@ -154,6 +179,11 @@ window.renderAt = function (time) {
       capsule(180 + u * 200, 430 - Math.sin(u * 3) * 80, .35, false);
     } else if (shot === 3) {
       moon(280, 430, 100 + u * 140); earth(65, 265, 26 - u * 10);
+    } else if (plan.sequence === "journey") {
+      const progress = (shot - 4 + u) / 2;
+      moon(280, 430, 240 - 150 * progress);
+      earth(65, 265, 16);
+      capsule(55 + progress * 430, 590 - 165 * Math.sin(progress * Math.PI), .5);
     } else {
       earth(420, 330, 40); surface(t);
       if (shot === 4 && plan.project !== "baseline") capsule(270, 435 + u * 135, .85, true);

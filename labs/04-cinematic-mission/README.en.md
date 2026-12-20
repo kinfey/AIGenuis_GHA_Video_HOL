@@ -1,60 +1,38 @@
-# 04 · A cinematic mission: learning from NASA
+# 04 · A cinematic mission: choose a style
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Workshop overview](../../README.md)
 
-**15 minutes · Art director / score / editing**
+**12 minutes · Turn a creative choice into reusable instructions, then join two chapters into a one-minute recap.**
 
-## Mission objective
+Watch part of [NASA's Artemis II animation](https://www.youtube.com/watch?v=Ke6XX8FHOHM). Note a time and a detail you like. If playback fails, describe your own preference and label it as your idea. The [real mission](https://www.nasa.gov/mission/artemis-ii/) is a lunar flyby. Your second chapter imagines a landing.
 
-Translate a reference into an actionable style brief and create an original cinematic cut.
-
-## Step by step
-
-1. **Minutes 0–3 | Inspect the reference.** Open the [NASA film](https://www.youtube.com/watch?v=Ke6XX8FHOHM) in the App browser. Its title is *Artemis II to the Moon: Launch to Splashdown (NASA Mission Animation)*. It concerns a lunar flyby and return, not a landing. If playback is unavailable, discuss only verified metadata/mission facts, not imagined shots or music.
-2. **Minutes 3–5 | Art direction.** After personally watching, record timecodes, shot scale, mission chapters, caption space, and musical intensity. Record only observed details. This workshop independently chooses “chapter cards / cool HUD / quiet coasting / space at arrival”; it does not claim an exact reconstruction.
-3. **Minutes 5–8 | Rights review.** Paste the prompt. Keep fictional-landing and unofficial labels. `engine/render.py::score` synthesizes an original sine-wave chord/arpeggio cue. No original soundtrack is downloaded or melody copied. For external music, record title, author, license and source before publishing.
-4. **Minutes 8–12 | Rebuild.** Generate/review a cinematic SDK draft, then render three languages. The original music recedes at 10–15 seconds; narration remains intelligible. This is narrative sound, not sound travelling through space.
-5. **Minutes 12–15 | A/B review.** Compare science and cinematic in one language. Identify specific differences in chapters, pacing, framing, copy and sound. Save a style brief and record whether the reference was actually watched.
-
-```bash
-npm run plan -- --project cinematic --lang en
-.venv/bin/python engine/render.py --project cinematic --lang all
-```
-
-**Evidence boundary**: this repository's production verified NASA oEmbed title/author and official media guidance. It does not claim a shot-by-shot or auditory analysis of the source. No source video/audio copy is included.
-
-
-## Paste into Copilot App
+## Send this in Copilot
 
 ```text
-Use NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM as a mission-animation reference for a three-language fictional 9:16 landing using Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK. First state whether you can actually watch/listen; if not, do not invent analysis. Translate observed chapters, pacing, framing and negative space into an independent style brief, not a shot-for-shot copy. Use this project's original score; never extract or copy the reference soundtrack. Artemis II is a flyby, not a landing. Deliver real videos and music provenance.
+Create .github/skills/reference-style/SKILL.md with name and description. Take a video reference and explain what you can actually see or hear. If you can't play it, ask for my observations. Ask which moments I like, why and what to avoid. Turn my choices into instructions I can review. Save the approved instructions in work/style.md. Use the project's original score. Don't download or copy the film or its audio.
 ```
 
-## Key-step screenshot
+1. Review the file. Send `/skills reload`, then `/skills` in the same chat. Check that `reference-style` appears.
+2. Ask **Use reference-style with https://www.youtube.com/watch?v=Ke6XX8FHOHM.** Share your timecode and preference. For example, ask for a short sentence before arrival so you can hear the music. Approve `work/style.md`.
+3. Ask **Use produce-video with work/style.md and the cinematic project. Continue my science chapter without repeating the introduction. Explain slowing down, a hypothetical descent and lunar gravity in English, Simplified Chinese and Traditional Chinese.** Review and approve each plan. Compare the result with your style choice.
+4. Check both English MP4s have matching SRT and VTT files. If either is missing at minute 48, use the fallback below. Ask **Run engine/recap.py with my revised English science MP4 first, then the new English cinematic MP4 and --output-dir work/recap. Open work/recap/recap.mp4.**
 
-![A cinematic mission: learning from NASA](../../docs/assets/screenshots/lab-04.en.png)
+## Check your result
 
-This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.
+- [ ] Play across 00:30. Check that the story continues, the subtitles stay in sync and the music doesn't cover the voice. The recap should end at 01:00.
 
-## Acceptance checklist
+## If you're stuck
 
-- [ ] No copied NASA footage, soundtrack, insignia, or implied endorsement.
-- [ ] Three cinematic cuts contain original music and clear narration.
-- [ ] The style brief separates observations, verified metadata, and original choices.
+If a chapter is missing, use the corresponding English example in `docs/media/` with its subtitles. Label it as an example. The original samples repeat the launch, so use them to check timing only.
 
-## If you get stuck
+## Pre-rendered examples
 
-YouTube unavailable? Use verified metadata, official mission facts and independent art direction only. Music masking speech? Lower the music gain and remix, not just overall volume. Use cached A/B cuts while rendering.
-
-## Playable deliverables
-
-[MP4](../../docs/media/cinematic.en.mp4) · [SRT](../../docs/media/cinematic.en.srt) · [VTT](../../docs/media/cinematic.en.vtt) · [Metadata](../../docs/media/cinematic.en.json) · [Storyboard](../../content/plans/cinematic.en.json)
+[MP4](../../docs/media/cinematic.en.mp4) · [SRT](../../docs/media/cinematic.en.srt) · [VTT](../../docs/media/cinematic.en.vtt) · [JSON](../../docs/media/cinematic.en.json) · [Storyboard](../../content/plans/cinematic.en.json)
 
 <video controls playsinline preload="none" width="270" poster="../../docs/media/cinematic.en.jpg" src="../../docs/media/cinematic.en.mp4"></video>
 
-[Original score / 原創配樂 / 原创配乐](../../docs/media/original-score.wav)
-
+[Original score / 原创配乐 / 原創配樂](../../docs/media/original-score.wav)
 
 ---
 
-[Next mission](../05-space-life-2046/README.md)
+[Next lab](../05-space-life-2046/README.md)

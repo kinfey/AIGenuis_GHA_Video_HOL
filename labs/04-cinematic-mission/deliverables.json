@@ -1,6 +1,6 @@
 {
   "lab": 4,
-  "minutes": 15,
+  "minutes": 12,
   "project": "cinematic",
   "languages": [
     "en",
@@ -9,5 +9,5 @@
   ],
   "mediaDirectory": "../../docs/media/",
   "evidence": "../../docs/evidence/production.json",
-  "note": "Media is stored once and linked from each localized lab."
+  "note": "Pre-rendered examples only. Participant output stays under work/."
 }

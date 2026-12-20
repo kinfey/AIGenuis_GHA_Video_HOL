@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px;max-width:760px;background:#0c1725;color:#edf4fb;font:15px/1.5 system-ui}
+header{background:radial-gradient(ellipse 120px 115px at 92% 120%,#428486 0%,#164458 70%,#7cdccc 71%,transparent 73%),#14273b;padding:20px;border-radius:14px}
+small,a{color:#98e5cf}h1{margin:4px 0;font-size:26px}p{overflow-wrap:anywhere}textarea,select,button{font:inherit;border-radius:8px;padding:9px;border:1px solid #59718a;background:#14273b;color:inherit}
+textarea{width:100%;resize:vertical}button,a{display:inline-block;margin:5px 6px 5px 0}button{cursor:pointer}button.primary{background:#9ae5ce;color:#082536;font-weight:650}button:disabled{opacity:.5;cursor:default}
+label,details{display:block;margin:14px 0}summary{cursor:pointer}#style{white-space:pre-wrap}ol{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0}li{padding:6px 9px;border-radius:6px;background:#203346;font-size:13px}
+li.active{background:#ffce8c;color:#241604}li.done{color:#98e5cf}article{border-top:1px solid #354860;padding:10px 0;overflow-wrap:anywhere}article p{margin:3px 0}del{color:#c5cbd3}video{display:block;width:min(100%,280px);border-radius:8px}#error{color:#ffbbaa}
+</style>
+<header><small>MOONSHOT &nbsp; / &nbsp; 05</small><h1>Life beyond Earth</h1></header>
+<button id="refresh" hidden>Refresh · 刷新 · 重新整理</button>
+<p id="error" role="alert"></p>
+<form>
+  <label><span id="brief"></span><textarea id="request" rows="4" required></textarea></label>
+  <label><span id="language"></span> <select id="lang"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option></select></label>
+  <details><summary id="guidance"></summary><p id="style"></p></details>
+  <small id="notice"></small><br>
+  <button id="start" class="primary" disabled></button>
+</form>
+<ol id="steps" aria-live="polite"></ol>
+<div id="scenes"></div>
+<section id="review" hidden>
+  <label><span id="change"></span><textarea id="feedback" rows="2"></textarea></label>
+  <button id="revise"></button><button id="approve" class="primary"></button><button id="cancel"></button>
+</section>
+<div id="output"></div>
+<script type="module">
+const el = id => document.getElementById(id);
+el("refresh").onclick = () => location.reload();
+const copy = {
+  en: ["Your story","Language","Approved style · work/style.md","Your story, skill text and style go to the model. Approval sends narration to EdgeTTS.","Start workflow","What would you change?","Request revision","Approve and render","Cancel","Draft","Review","Render","Check","Ready","Cancelled","Stopped"],
+  "zh-CN": ["你的故事","语言","已确认的风格 · work/style.md","故事、技能文本和风格会发送给模型。确认后，旁白会发送给 EdgeTTS。","启动工作流","你想修改什么？","提交修改意见","确认并渲染","取消","起草","审核","渲染","检查","完成","已取消","已停止"],
+  "zh-TW": ["你的故事","語言","已確認的風格 · work/style.md","故事、技能文字和風格會傳給模型。確認後，旁白會傳給 EdgeTTS。","啟動工作流程","你想修改什麼？","送出修改意見","確認並算繪","取消","起草","審閱","算繪","檢查","完成","已取消","已停止"]
+};
+let setup, state, pending = false;
+const lang = el("lang");
+lang.value = /^zh/i.test(navigator.language) ? (/TW|HK|Hant/i.test(navigator.language) ? "zh-TW" : "zh-CN") : "en";
+function labels() {
+  document.documentElement.lang = lang.value;
+  ["brief","language","guidance","notice","start","change","revise","approve","cancel"].forEach((id,i) => el(id).textContent = copy[lang.value][i]);
+}
+lang.onchange = labels;
+labels();
+async function api(path, data) {
+  const response = await fetch(path, data ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)} : {});
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || response.statusText);
+  return result;
+}
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function display(next) {
+  const active = setup.phases.indexOf(next.phase);
+  const busy = active >= 0 && next.phase !== "Ready";
+  el("start").disabled = pending || busy;
+  el("request").disabled = lang.disabled = busy;
+  el("review").hidden = pending || !next.reviewing;
+  if (JSON.stringify(next) === JSON.stringify(state)) return;
+  state = next;
+  if (next.lang) lang.value = next.lang;
+  labels();
+  el("error").textContent = next.error || "";
+  for (const id of ["steps","scenes","output"]) el(id).replaceChildren();
+  if (!next.ticket) return;
+  const words = copy[lang.value];
+  if (active < 0) add(el("steps"), "li", words[next.phase === "Cancelled" ? 14 : 15]);
+  else setup.phases.forEach((phase,i) => {
+    const node = add(el("steps"), "li", `${i+1} · ${words[i+9]}`);
+    node.className = i === active ? "active" : i < active ? "done" : "";
+  });
+  next.plan?.scenes.forEach((scene,i) => {
+    const card = add(el("scenes"),"article","");
+    add(card,"strong",`${i*5}–${i*5+5}s · ${scene.title}`);
+    const old = next.previous?.scenes[i].narration;
+    if (old && old !== scene.narration) add(card,"del",old);
+    add(card,"p",scene.narration);
+    add(card,"small",scene.caption);
+  });
+  if (next.phase === "Ready") {
+    const output = el("output");
+    const video = add(output,"video","");
+    video.controls = true;
+    video.src = `${next.ticket}/future.${next.lang}.mp4`;
+    for (const ext of ["mp4","srt","vtt","json"]) {
+      const link = add(output,"a",ext.toUpperCase());
+      link.download = ext === "json" ? "approved.json" : `future.${next.lang}.${ext}`;
+      link.href = `${next.ticket}/${link.download}`;
+    }
+    add(output,"p",next.dir);
+  }
+}
+async function send(action) {
+  if (pending) return;
+  pending = true;
+  display(state);
+  try {
+    await api(action, {request:el("request").value, lang:lang.value, model:setup.model, style:setup.style,
+      version:state.version, ticket:state.ticket, feedback:el("feedback").value});
+    display(await api("state"));
+    el("feedback").value = "";
+    el("error").textContent = "";
+  } catch (error) { el("error").textContent = error.message; }
+  finally { pending = false; display(state); }
+}
+document.querySelector("form").onsubmit = event => { event.preventDefault(); send("start"); };
+for (const action of ["approve","revise","cancel"]) el(action).onclick = () => send(action);
+try {
+  setup = await api("setup");
+  el("style").textContent = `${setup.model}\n${setup.style}`;
+  while (true) {
+    display(await api("state"));
+    await new Promise(resolve => setTimeout(resolve, 650));
+  }
+} catch (error) { el("error").textContent = error.message; el("start").disabled = true; el("refresh").hidden = false; }
+</script>
+</html>
