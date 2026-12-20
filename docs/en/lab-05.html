@@ -15,23 +15,41 @@
 <aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" >01 / Environment check</a><a href="lab-02.html" >02 / First launch: try one prompt</a><a href="lab-03.html" >03 / Science aboard: create a production skill</a><a href="lab-04.html" >04 / A cinematic mission: choose a style</a><a href="lab-05.html" aria-current=page>05 / Life beyond Earth: run Video Studio</a></aside>
 <article class="prose"><h1>05 · Life beyond Earth: run Video Studio</h1>
 <p><a href="../en/lab-05.html">English</a> · <a href="../zh-CN/lab-05.html">简体中文</a> · <a href="../zh-TW/lab-05.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
-<p><strong>10 minutes · Use the same skills and a new story to see how a dynamic workflow coordinates the work.</strong></p>
-<p><strong>Add Video Studio now.</strong> Download <a href="../assets/video-studio.zip">Video Studio</a> outside the checkout. Unzip it and review the four files before deciding whether to trust them. Copy the <code>video-studio</code> folder into <code>.github/extensions/</code> in your Lab 1 worktree (create <code>extensions</code> if needed). Check that <code>.github/extensions/video-studio/extension.mjs</code> exists. Don’t overwrite an existing extension.</p>
-<p>In Session 5, ask Copilot to <strong>reload extensions, confirm the video-studio canvas and life-beyond-earth workflow are registered, then open Video Studio</strong>. Choose a language and review <code>work/style.md</code>. Enter the request below in the canvas.</p>
+<p><strong>10 minutes · Use Video Studio to preview, revise and render a 30-second story with a dynamic workflow.</strong></p>
+<p>Continue in your <strong>production-engine</strong> worktree. Video Studio uses the SDK model you chose in Lab 1 (<code>work/model.txt</code>). It replaces <code>produce-video</code> for this lab and doesn’t require either skill from Labs 3 and 4.</p>
+<h2>Open Video Studio</h2>
+<p>Download <a href="../assets/video-studio.zip">Video Studio</a>. Leave the ZIP file compressed. Replace <code>PATH_TO_ZIP</code> below with the full path to the downloaded file and send the prompt in Copilot.</p>
+<pre><code class="language-text">Open the local ZIP at &quot;PATH_TO_ZIP&quot;. Check that video-studio contains only extension.mjs, workflow.mjs, server.mjs and index.html. Show me what the files do and ask me to review and approve them before installing or running anything.
+
+After I approve, extract those files directly into .github/extensions/video-studio/ in this worktree. If an existing version differs, ask before replacing it and back it up under work/ first. Leave the engine unchanged.
+
+Reload extensions. Confirm that the video-studio canvas and the video-production dynamic workflow are registered, then open Video Studio in this session. Don’t start a video.
+</code></pre>
+<p>Only approve installation if you trust the extension.</p>
+<h2>Find the dynamic workflow</h2>
+<p>The Copilot dynamic workflow is part of the extension Copilot just installed. Open <code>.github/extensions/video-studio/extension.mjs</code> and find <code>defineWorkflow()</code>. It defines <code>video-production</code>. At the bottom of the file, <code>joinSession()</code> registers the workflow and the canvas with Copilot.</p>
+<p>Open <code>workflow.mjs</code> in the same folder and find <code>produce()</code>. It calls <code>engine/director.mjs</code> to draft the storyboard and <code>engine/shotlist.py</code> to preview it. It waits for your approval before calling <code>engine/render.py</code>.</p>
+<p>The canvas is the part you interact with. <code>index.html</code> displays the storyboard and controls. <code>server.mjs</code> passes your request, revisions and approval to the workflow.</p>
+<p>Choose your language. To reuse Lab 4’s style, enter <code>work/style.md</code> in <strong>Style file</strong> and select <strong>Load style</strong>. You can use another <code>.md</code> or <code>.txt</code> path relative to the project root or leave it blank. Check the text before starting. Copilot receives the story, any source notes and the loaded style.</p>
+<p>For this example, select <code>future</code> under <strong>Animation</strong> and paste the prompt below into <strong>Your story</strong>. For your own story, choose <strong>Find a match</strong> and add any facts you want the script to use under <strong>Source notes</strong>.</p>
 <h2>Enter this in Video Studio</h2>
 <pre><code class="language-text">Create a 30-second comedy about life in 2046. Start with a sealed coffee cup in orbit, then show a lunar hop, a greenhouse and a delay in calling Earth. End with “Goodnight, Earth.” Make it clear this is fiction.
 </code></pre>
-<ol>
-<li>Start the workflow. Follow the highlighted steps as the director drafts your storyboard. You can also select <strong>Workflows</strong> above the chat box to inspect the run.</li>
-<li>Read the six scenes. Ask for a funnier coffee line in the canvas and select <strong>Request revision</strong>. Compare both versions.</li>
-<li>Choose <strong>Approve and render</strong> to make the video or <strong>Cancel</strong> to stop without rendering. If you approve, follow the render and checks, then play the video in the canvas and open the subtitle files.</li>
-</ol>
+<p>Select <strong>Start workflow</strong>. Follow the highlighted steps as Copilot drafts the storyboard. You can also select <strong>Workflows</strong> above the chat box to follow the run.</p>
+<p>If no animation matches, choose <strong>Cancel</strong> to change your brief or <strong>Ask Copilot to add animation</strong> to let Copilot extend <code>engine/player.js</code>, <code>engine/director.mjs</code> and <code>engine/render.py</code> for a new programmed animation. Once Copilot confirms it’s registered in <code>engine/animations.json</code>, select <strong>Refresh animations</strong>, choose the new ID and start again. This doesn’t approve the video.</p>
+<p>During <strong>Review</strong>, play the silent preview and compare the animation with the six shots. Each shot shows its timing, title, narration and caption. Only <strong>Approve and render</strong> sends the latest narration to EdgeTTS for voiceover.</p>
+<p>Read all six shots. Enter the following prompt in <strong>What would you change?</strong></p>
+<pre><code class="language-text">Make the opening line a joke about my coffee floating away before I can drink it. Keep the other five shots the same.
+</code></pre>
+<p>Select <strong>Request revision</strong> and compare the two versions. Choose <strong>Approve and render</strong> to make the video or <strong>Cancel</strong> to stop without rendering.</p>
+<p>After you approve, the workflow runs <code>engine/render.py</code> to generate the voiceover and video, then checks the result. When the canvas shows <strong>Ready</strong>, play the MP4 and open the SRT or VTT subtitles.</p>
 <h2>Check your result</h2>
 <ul>
 <li>[ ] Listen for your revised line. Check that coffee floats in orbit and the astronaut lands after jumping on the Moon. Which parts of the workflow could you reuse for a different story?</li>
 </ul>
 <h2>If you're stuck</h2>
-<p>If a skill is missing, return to Lab 3 or 4 in this checkout and reload the saved skill. Select <strong>Refresh</strong> in the canvas after fixing any setup issues. If the extension or dynamic workflows are unavailable, ask <code>produce-video</code> to use the <code>future</code> project with <code>work/style.md</code> in chat. If you can't render, watch the example below. Its opening and closing lines differ from your request.</p>
+<p>If Video Studio won’t open, check that the four extension files are directly inside <code>.github/extensions/video-studio/</code> and that your worktree includes <code>engine/shotlist.py</code>. Reload the extension. If the model is missing or unavailable, use Lab 1 to choose an available model and refresh the canvas.</p>
+<p>If you can’t render the video, watch the example below. Its opening and closing lines differ from your request.</p>
 <h2>Pre-rendered examples</h2>
 <p><a href="../media/future.en.mp4">MP4</a> · <a href="../media/future.en.srt">SRT</a> · <a href="../media/future.en.vtt">VTT</a> · <a href="../media/future.en.json">JSON</a> · <a href="../data/plans/future.en.json">Storyboard</a></p>
 <video controls playsinline preload="none" width="270" poster="../media/future.en.jpg" src="../media/future.en.mp4"></video>

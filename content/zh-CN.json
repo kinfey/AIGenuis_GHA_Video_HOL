@@ -2,7 +2,7 @@
   "name": "简体中文",
   "title": "AI 视频工作室：从创意到自动化工作流",
   "tagline": "在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。",
-  "intro": "先用一句话提出需求，再创建两个技能，让 Copilot 根据你的反馈编写分镜脚本、录制旁白、制作动画并配上字幕。最后，复用这两个技能，制作一部以 2046 年为背景的喜剧短片。",
+  "intro": "先用一句话提出需求，再创建两个技能，让 Copilot 根据你的反馈编写分镜脚本、录制旁白、制作动画并配上字幕。最后，用 Video Studio 制作一部以 2046 年为背景的喜剧短片。",
   "titles": ["环境检查", "首次发射：试用一条提示词", "太空科普：创建视频制作技能", "用电影镜头讲述探月任务：选择风格", "地球之外的生活：运行 Video Studio"],
   "roles": ["检查工具", "观察 Copilot 如何工作", "审核并翻译分镜脚本", "合并两个章节", "运行动态工作流"],
   "setup": "## 开始之前\n\n请预留 60 分钟，其中包括环境配置时间。你需要一个 GitHub 账号、Copilot 使用权限、网络连接和约 2 GB 的可用磁盘空间。在单独的浏览器中阅读 `main` 分支上的指南或工作坊网站。在实验 1 中选择 **Add from URL**，从 `production-engine` 创建一个工作树。五个实验共用这个工作树，只需安装一次依赖项。\n\n分镜脚本会发送给你选择的模型，旁白文本会发送给 EdgeTTS。请使用公开资料。调用模型可能会消耗你套餐中的额度。如果配置环境超过 10 分钟，请对照下方的示例继续练习。",
@@ -15,7 +15,7 @@
   "prompt": "在 Copilot 中发送以下提示词",
   "check": "检查结果",
   "trouble": "遇到问题时",
-  "comparison": {"prefix": "请使用 produce-video：", "review": "查看保存的技能。依次单独发送 `/skills reload` 和 `/skills`，确认列表中有 `produce-video`。重新加载无需提交或新建会话。\n\n**会话 4：重复请求。** 在同一工作树中发送 `/clear`，避免带入创建技能时的对话。用 `/skills` 检查技能，沿用实验 2 的设置并开始计时。只有调用技能的前缀不同。", "measure": "审核分镜脚本，符合要求再批准。首次得到结果或失败时停止计时。在工作副本之外填写两列。正常审批与卡住时提供的帮助分开记录。一次对比只能说明这次的情况。", "header": "观察项", "plain": "只用提示词", "rows": ["工具和调用顺序", "是否要求审核分镜脚本？", "是否有旁白和字幕？", "能否播放 30 秒竖屏 MP4？", "Copilot 验证了什么？", "额外干预次数", "耗时"], "reuse": "复用技能制作科普视频"},
+  "comparison": {"prefix": "请使用 produce-video：", "review": "查看保存的技能。依次单独发送 `/skills reload` 和 `/skills`，确认列表中有 `produce-video`。重新加载无需提交或新建会话。\n\n**会话 4：重复请求。** 在同一工作树中发送 `/clear`，避免带入创建技能时的对话。用 `/skills` 检查技能，沿用实验 2 的设置并开始计时。只有调用技能的前缀不同。", "measure": "在浏览器画布中选择时间，预览对应的镜头。查看“镜头”下的画面文字和“旁白”中的台词。在聊天中提出修改意见、批准最新版本或取消。批准制作前，预览没有声音。\n\n首次得到结果或失败时停止计时。在工作副本之外填写两列。正常审批与卡住时提供的帮助分开记录。一次对比只能说明这次的情况。", "header": "观察项", "plain": "只用提示词", "rows": ["工具和调用顺序", "是否要求审核分镜脚本？", "是否有旁白和字幕？", "能否播放 30 秒竖屏 MP4？", "Copilot 验证了什么？", "额外干预次数", "耗时"], "reuse": "复用技能制作科普视频"},
   "labs": [
     {
       "objective": "开始制作视频前，先检查已安装的工具并选择模型。",
@@ -35,27 +35,28 @@
     },
     {
       "objective": "创建一个技能，让 Copilot 等你批准分镜脚本后再制作视频。",
-      "before": "**会话 3：创建技能。** 等首次尝试结束，用文件管理器把这次生成的文件、草稿和缓存移到 工作树之外。保留 `.venv`、`node_modules`、`work/model.txt` 和 `work/setup.html`。检查其他改动，包括新增脚本。先在文件夹外保存想保留的工作，只撤销这次尝试产生的改动。如果无法恢复相同的初始条件，请记下差异。\n\n在同一工作树中单独发送 `/clear`，再发送以下请求。",
-      "prompt": "创建 .github/skills/produce-video/SKILL.md，填写 name 和 description。只要求我提供制作需求。参考资料、项目、语言和风格说明均为可选项。如果没指定项目，就选择最符合需求的现有项目。如果支持我的语言，就用我的语言，否则用英语。只有我明确要求时才创建新项目。新项目需要简介和分镜脚本。更新导演和渲染程序以支持新项目，并在 engine/player.js 中添加动画。\n使用我选定的模型，带上 --model、--project、--lang、--request 和 --output 运行 engine/director.mjs。如果我提供了参考资料和风格文件，分别用 --source-notes 和 --style 指定。向我展示项目、语言和六个场景，征求我的反馈。修改时，用 --revision 指定上一稿，用 --feedback 传入修改意见。翻译时，用 --revision 指定修改后的英文 JSON，用 --lang 指定目标语言。每次修改后都要向我展示新稿，等待我明确批准。如果我取消，就停止。\n用 engine/render.py --plan 和 --output-dir 渲染每个获批的文件，分别存入 work/runs 下的独立文件夹。保留之前的版本。检查 MP4 和字幕，然后打开成片。现在只创建技能，不要运行。",
+      "before": "**会话 3：创建技能。** 完成只用提示词的尝试后，在同一个 `production-engine` 工作树中启动新会话。保留实验 1 的环境，把首次尝试生成的文件移到工作树之外。\n\n将下方整段内容作为一条消息发送。Copilot 只需创建 `SKILL.md`。项目中已有分镜预览工具 `engine/shotlist.py`，它与 `engine/director.mjs` 位于同一目录。",
+      "try": "使用技能重复请求",
+      "prompt": "只创建 .github/skills/produce-video/SKILL.md。从第一个单独占一行的 --- 开始，将直到消息末尾的内容原样保存。不要运行技能。说明每个输入项的用途以及省略时会怎样。",
       "body": "分镜脚本列出每个场景中你会看到和听到的内容。阅读 [NASA 的月球知识介绍](https://science.nasa.gov/moon/facts/)，选一条事实，稍后用来核对初稿。\n\n1. 发送：**请使用 produce-video，用英语讲解火箭如何抵达月球。请加入这条 NASA 资料：[粘贴你选的事实]。** 确认 Copilot 选择了 `science`。这个项目用代码预设了六个场景，每个场景持续 5 秒。修改字幕不会改变动画。\n2. 请 Copilot 把发动机关闭后靠惯性滑行的那句旁白讲得更清楚。对照参考资料和画面检查修改稿。批准后，听听修改后的旁白，并核对相应的字幕。\n3. 发送：**请再次使用 produce-video，用日常用语解释什么是轨道。保留第一版成片，并根据修改后的英文文稿制作英语、简体中文和繁体中文三个版本。** 先审阅三个版本的分镜脚本，再批准制作。",
       "checks": ["对比三部视频中的同一个场景。检查旁白是否被截断、字幕是否清晰易读。保留修改后的英语版 MP4 及对应的 SRT 和 VTT 字幕文件，供实验 4 使用。"],
       "troubles": "如果到第 38 分钟仍在渲染，请用下方示例进行比较。如果列表中没有这个技能，请检查技能文件夹的名称，以及 `SKILL.md` 顶部的 `name` 和 `description`。保存后重新加载。如果某句旁白太长，请缩短它并审阅新稿。"
     },
     {
       "objective": "将你的创作偏好写成可复用的说明，再把两个章节合成一部一分钟的短片。",
-      "before": "**会话 5：选择风格。** 在同一工作树中再发送一次 `/clear`，实验 5 继续使用它。观看一段 [NASA 的 Artemis II 动画](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，记下你喜欢的一个细节及其出现的时间。如果无法播放，请说明自己的偏好，并标明这是你的想法。[实际任务](https://www.nasa.gov/mission/artemis-ii/)是飞掠月球。你的第二章将设想一次月球着陆。",
-      "prompt": "创建 .github/skills/reference-style/SKILL.md，填写 name 和 description。接收一段参考视频，说明你实际看到或听到了什么。如果无法播放，请让我描述自己的观察。问我喜欢哪些片段、为什么喜欢，以及想避开什么。把我的选择整理成说明供我审阅。将我批准的说明保存到 work/style.md。使用项目的原创配乐。不要下载或复制参考视频及其音频。",
-      "body": "1. 查看文件。在同一个聊天中先发送 `/skills reload`，再发送 `/skills`。确认列表中有 `reference-style`。\n2. 发送：**请使用 reference-style 分析这段视频：https://www.youtube.com/watch?v=Ke6XX8FHOHM** 告诉 Copilot 你记下的时间码和偏好。例如，你可以要求在抵达月球前用一句简短的旁白，留出时间让观众听清配乐。审核并批准 `work/style.md`。\n3. 发送：**请使用 produce-video，按照 work/style.md 的说明制作 cinematic 项目。接着我的 science 章节往下讲，不要重复开场白。请用英语、简体中文和繁体中文讲解如何减速、假设着陆时如何下降，以及月球引力。** 逐一审阅并批准各个方案。对照你选择的风格检查成片。\n4. 确认两个英语版 MP4 都有配套的 SRT 和 VTT。到第 48 分钟若有缺失，请使用下方的备用方案。发送：**请运行 engine/recap.py，先传入我修改后的英语版 science MP4，再传入新生成的英语版 cinematic MP4，并指定 --output-dir work/recap。打开 work/recap/recap.mp4。**",
+      "before": "在实验 3 中，你决定了旁白要说什么。现在，你要决定怎么说，以及给配乐留多少时间。实验 5 还会用到这些偏好。\n\n## 创建风格技能\n\n在 **production-engine** 分支上新建会话。保持 **New worktree** 关闭，这样就能继续使用实验 3 的文件。\n\n观看一段 [NASA 的 Artemis II 动画](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，记下你喜欢的一个细节和它出现的时间。如果无法播放，可以告诉 Copilot 你自己的想法，并说明这不是视频里的内容。\n\n[Artemis II](https://www.nasa.gov/mission/artemis-ii/) 是一次飞掠月球的任务。第二章中的登月情节是虚构的。\n\n将下方整段内容作为一条消息发送。Copilot 只需创建 `SKILL.md`。",
+      "prompt": "只创建 .github/skills/reference-style/SKILL.md。从第一个单独占一行的 --- 开始，将直到消息末尾的内容原样保存。不要运行技能。说明每个输入项的用途以及省略时会怎样。",
+      "body": "查看保存的文件。依次单独发送以下命令：\n\n```text\n/skills reload\n```\n\n```text\n/skills\n```\n\n确认列表中有 `reference-style` 和 `produce-video`。\n\n## 选择风格\n\n```text\n请使用 reference-style，参考 https://www.youtube.com/watch?v=Ke6XX8FHOHM 。问我喜欢哪些细节，想改哪些地方。\n```\n\n告诉 Copilot 你记下的时间和喜欢那个片段的原因。例如，你可以要求在抵达前缩短旁白，留出时间听配乐。审阅风格说明，提出修改意见。批准后，确认 Copilot 已将说明保存到 `work/style.md`。\n\n## 制作第二章\n\n```text\n请使用 produce-video，选择 cinematic 项目，按照 work/style.md 中的说明继续修改后的科普故事，不要重复开场白。解释飞船如何减速，设想一次月球着陆，并展示月球引力如何影响宇航员跳跃。制作英语、简体中文和繁体中文三个版本。\n```\n\n逐一审阅分镜脚本，再决定是否批准。播放三个版本中的同一个镜头。你能听出所选风格带来的变化吗？\n\n## 合并两个英语章节\n\n检查每个英语 MP4 是否都有配套的 SRT 和 VTT 文件。如果到第 48 分钟还缺少章节，请查看下方的解决方法。\n\n```text\n请运行 engine/recap.py，先用修改后的英语版 science MP4，再用新制作的英语版 cinematic MP4。如果找到多个版本，先问我用哪一个。使用 --output-dir work/recap。打开 work/recap/recap.mp4。\n```",
       "checks": ["从 00:30 前开始播放，看看两个章节如何衔接。检查故事是否连贯、字幕是否同步、配乐是否盖过旁白。短片应在 01:00 结束。"],
       "troubles": "如果缺少章节，请从[实验 3 英语版](../03-science-engine/README.md)或[实验 4 英语版](../04-cinematic-mission/README.md)下载对应的 MP4、SRT 和 VTT。保留配套文件名，放在 `work/examples/`，告诉 Copilot 使用哪个文件。示例会重复发射场景，请标为时长测试示例。"
     },
     {
-      "objective": "用相同的技能制作一个新故事，看看动态工作流如何协调各项任务。",
-      "before": "**现在添加 Video Studio。** 将 [Video Studio](../../docs/assets/video-studio.zip) 下载到工作副本之外。解压并查看四个文件，再决定是否信任它们。把 `video-studio` 文件夹复制到 实验 1 工作树中的 `.github/extensions/`，必要时创建 `extensions`。确认 `.github/extensions/video-studio/extension.mjs` 存在。不要覆盖已有扩展。\n\n在会话 5 中请 Copilot **重新加载扩展，确认 video-studio 画布和 life-beyond-earth 工作流已注册，再打开 Video Studio**。选择语言，查看 `work/style.md`，在画布中输入下面的请求。",
+      "objective": "使用 Video Studio 的动态工作流预览、修改并渲染一部 30 秒的短片。",
+      "before": "继续使用 **production-engine** 工作树。Video Studio 使用你在实验 1 中选择的 SDK 模型（`work/model.txt`）。本实验用 Video Studio 代替 `produce-video`，不需要实验 3 和 4 的技能。\n\n## 打开 Video Studio\n\n下载 [Video Studio](../../docs/assets/video-studio.zip)，无需解压。将下方的 `PATH_TO_ZIP` 替换为下载文件的完整路径，然后在 Copilot 中发送提示。\n\n```text\n打开本地 ZIP 文件 \"PATH_TO_ZIP\"。确认 video-studio 中只有 extension.mjs、workflow.mjs、server.mjs 和 index.html。说明每个文件的用途，等我查看并批准后再安装或运行。\n\n我批准后，将这四个文件直接解压到当前工作树的 .github/extensions/video-studio/ 下。如果已有版本不同，请先征得我的同意，将原版本备份到 work/ 后再替换。不要修改引擎。\n\n重新加载扩展。确认 video-studio 画布和 video-production 动态工作流已注册，然后在当前会话中打开 Video Studio。不要开始制作视频。\n```\n\n只有在你信任此扩展时才批准安装。\n\n## 找到动态工作流\n\nCopilot 动态工作流就在Copilot 刚安装的扩展中。打开 `.github/extensions/video-studio/extension.mjs`，找到 `defineWorkflow()`。它定义了 `video-production` 工作流。文件末尾的 `joinSession()` 会向 Copilot 注册工作流和画布。\n\n打开同一目录下的 `workflow.mjs`，找到 `produce()`。它调用 `engine/director.mjs` 起草分镜脚本，用 `engine/shotlist.py` 生成预览，等你批准后才调用 `engine/render.py`。\n\n你通过画布与工作流交互。`index.html` 显示分镜脚本和操作按钮。`server.mjs` 将你的请求、修改意见和审批决定传给工作流。\n\n选择语言。要复用实验 4 的风格，请在**风格文件**中输入 `work/style.md`，选择**加载风格**。也可以输入其他 `.md` 或 `.txt` 文件相对于项目根目录的路径，或留空。启动前请核对内容。Copilot 会收到故事、参考资料和加载的风格说明。\n\n本例请在**动画**中选择 `future`，将下方提示粘贴到**你的故事**。如果使用自己的故事，请选择**自动匹配**，并在**参考资料**中补充脚本需要的事实。",
       "prompt": "制作一部 30 秒的喜剧短片，讲述 2046 年的生活。开场是一杯在轨道上漂浮的密封咖啡，接着依次展示在月球上跳跃、温室和与地球通话时的延迟。用“晚安，地球。”收尾。请明确说明故事纯属虚构。",
-      "body": "1. 启动工作流。导演起草分镜脚本时，跟着高亮显示的步骤查看进度。你也可以选择聊天框上方的 **Workflows**，查看本次运行的详情。\n2. 阅读六个场景的内容。在画布中要求把咖啡台词改得更好笑，选择**提交修改意见**。比较两个版本。\n3. 选择**确认并渲染**来制作视频，或选择**取消**来停止运行，不渲染视频。如果你确认了脚本，请查看渲染和检查进度，然后在画布中播放视频并打开字幕文件。",
+      "body": "选择**启动工作流**。在 Copilot 起草分镜脚本时，跟随高亮显示的步骤查看进度。也可以选择聊天框上方的 **Workflows** 查看运行情况。\n\n如果没有匹配的动画，选择**取消**后修改故事，或选择**请 Copilot 添加动画**，允许它修改 `engine/player.js`、`engine/director.mjs` 和 `engine/render.py` 以支持新动画。等 Copilot 确认已在 `engine/animations.json` 中注册后，选择**刷新动画列表**，选中新的 ID 并重新启动。这不代表批准渲染。\n\n在**审核**时播放无声预览，对照六个镜头的时间、标题、旁白和字幕。只有选择**确认并渲染**后，工作流才会将最新版旁白发送给 EdgeTTS 配音。\n\n读完六个镜头，在**你想修改什么？**中输入：\n\n```text\n请把开场白改成一个笑话，讲我还没喝上一口，咖啡就飘走了。其他五个镜头保持不变。\n```\n\n选择**提交修改意见**，比较两个版本。选择**确认并渲染**来制作视频，或选择**取消**来停止运行，不渲染视频。\n\n批准后，工作流会运行 `engine/render.py` 生成旁白和视频，然后检查成片。画布显示**完成**时，播放 MP4 并打开 SRT 或 VTT 字幕文件。",
       "checks": ["听听修改后的台词。确认咖啡在轨道上漂浮，宇航员在月球上跳起后会落回月面。如果换个故事，工作流中的哪些部分还可以复用？"],
-      "troubles": "如果缺少技能，请回到当前仓库工作副本中的实验 3 或 4，重新加载已保存的技能。解决设置问题后，在画布中选择**刷新**。如果扩展或动态工作流不可用，请在聊天中让 `produce-video` 使用 `future` 项目和 `work/style.md`。如果无法渲染，请观看下方的示例。它的开场和结尾与本次要求不同。"
+      "troubles": "如果无法打开 Video Studio，请确认四个扩展文件直接位于 `.github/extensions/video-studio/` 下，且工作树中有 `engine/shotlist.py`。重新加载扩展。如果模型缺失或不可用，请按实验 1 的步骤选择可用模型，然后刷新画布。\n\n如果无法渲染，请观看下方示例。它的开场和结尾与本次要求不同。"
     }
   ]
 }

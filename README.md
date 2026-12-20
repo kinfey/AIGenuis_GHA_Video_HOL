@@ -4,7 +4,7 @@
 
 **Build a 60-second lunar science recap in GitHub Copilot App.**
 
-Start with a one-line request. Then create two skills that turn your feedback into a storyboard, voiceover, animation and subtitles. Use them again to make a comedy set in 2046.
+Start with a one-line request. Then create two skills that turn your feedback into a storyboard, voiceover, animation and subtitles. Use Video Studio to make a comedy set in 2046.
 
 ## Before you start
 

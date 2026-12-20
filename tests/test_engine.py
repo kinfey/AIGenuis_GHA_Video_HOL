@@ -7,6 +7,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from engine.recap import assemble, chapter_lines
+from engine.shotlist import build
 from engine.render import render, run, score, timestamp, validate_plan, verify_render
 
 
@@ -22,6 +23,25 @@ class EngineTests(unittest.TestCase):
         self.plan["scenes"][2]["duration"] = 6
         with self.assertRaisesRegex(ValueError, "five seconds"):
             validate_plan(self.plan)
+
+    def test_shot_list_previews_revisions_without_speech_or_rendering(self):
+        draft = self.out / "draft.json"
+        with patch("engine.render.speech") as speech, patch("engine.render.render") as render_video:
+            for line in ("Our first draft.", "Revised <flight> & orbit."):
+                self.plan["scenes"][0]["narration"] = line
+                draft.write_text(json.dumps(self.plan), encoding="utf-8")
+                build(draft)
+            speech.assert_not_called()
+            render_video.assert_not_called()
+        page = (self.out / "preview/shots.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count("<button data-time="), 6)
+        self.assertIn("Revised &lt;flight&gt; &amp; orbit.", page)
+        self.assertNotIn("Our first draft.", page)
+        self.assertNotIn("<video ", page)
+        shutil.copy("docs/media/science.en.json", self.out)
+        with self.assertRaisesRegex(ValueError, "does not match the reviewed plan"):
+            build(draft, self.out)
+        self.assertFalse((self.out / "delivery.html").exists())
 
     def test_wrong_language_and_missing_narration_fail(self):
         self.plan["lang"] = "wrong"

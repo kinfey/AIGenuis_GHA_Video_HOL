@@ -142,6 +142,13 @@ def verify(static=False):
             check(local.is_relative_to(DOCS.resolve()) and local.exists(),
                   f"Local link resolves: {path.relative_to(DOCS)} → {url}")
     for lang, filename in (("en","README.md"),("zh-CN","README.zh-CN.md"),("zh-TW","README.zh-TW.md")):
+        for number, path in ((3, "03-science-engine/produce-video"), (4, "04-cinematic-mission/reference-style")):
+            folder, name = path.split("/")
+            lab = ROOT / "labs" / folder
+            prompt = (lab / f"prompt.{lang}.txt").read_text()
+            guide = (lab / filename).read_text()
+            check(prompt.endswith((ROOT / "content/skills" / f"{name}.md").read_text()) and f"```text\n{prompt}```" in guide,
+                  f"{lang} lab {number} includes the complete {name} skill")
         check((ROOT / filename).exists(), f"{lang} root README exists")
         for folder in (ROOT / "labs").iterdir():
             if folder.is_dir():

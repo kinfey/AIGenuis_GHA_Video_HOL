@@ -16,16 +16,67 @@
 <article class="prose"><h1>04 · 用電影鏡頭呈現探月任務：選擇風格</h1>
 <p><a href="../en/lab-04.html">English</a> · <a href="../zh-CN/lab-04.html">简体中文</a> · <a href="../zh-TW/lab-04.html">繁體中文</a> · <a href="../zh-TW/index.html">工作坊總覽</a></p>
 <p><strong>12 分鐘 · 將你的創作偏好寫成可重複使用的指示，再把兩個章節串成一支一分鐘的短片。</strong></p>
-<p><strong>工作階段 5：選擇風格。</strong> 在同一個工作樹中再傳送一次 <code>/clear</code>，實作 5 繼續使用它。觀看一小段 <a href="https://www.youtube.com/watch?v=Ke6XX8FHOHM">NASA 的 Artemis II 動畫</a>，記下你喜歡的一個細節和它出現的時間。若無法播放，請說明自己的偏好，並註明這是你的想法。<a href="https://www.nasa.gov/mission/artemis-ii/">實際任務</a>是飛掠月球。你的第二章將想像在月球上著陸的情景。</p>
+<p>在實作 3 中，你決定了旁白要說什麼。現在，你要決定怎麼說，以及給配樂留多少時間。實作 5 還會用到這些偏好。</p>
+<h2>建立風格技能</h2>
+<p>在 <strong>production-engine</strong> 分支上建立新的工作階段。讓 <strong>New worktree</strong> 保持關閉，這樣就能繼續使用實作 3 的檔案。</p>
+<p>觀看一段 <a href="https://www.youtube.com/watch?v=Ke6XX8FHOHM">NASA 的 Artemis II 動畫</a>，記下你喜歡的一個細節和它出現的時間。若無法播放，可以告訴 Copilot 你自己的想法，並說明這不是影片中的內容。</p>
+<p><a href="https://www.nasa.gov/mission/artemis-ii/">Artemis II</a> 是一次飛掠月球的任務。第二章中的登月情節是虛構的。</p>
+<p>將下方整段內容當作一則訊息傳送。Copilot 只需建立 <code>SKILL.md</code>。</p>
 <h2>在 Copilot 中傳送以下提示詞</h2>
-<pre><code class="language-text">建立 .github/skills/reference-style/SKILL.md，填寫 name 和 description。請根據我提供的參考影片，說明你實際看到或聽到的內容。如果無法播放，請我描述自己的觀察。問我喜歡哪些片段、為什麼喜歡，以及想避開哪些內容。將我的選擇整理成指示，供我檢閱。把我核准的指示儲存到 work/style.md。使用專案的原創配樂。不要下載或複製參考影片及其音訊。
+<pre><code class="language-text">只建立 .github/skills/reference-style/SKILL.md。從第一個單獨占一行的 --- 開始，將直到訊息結尾的內容原樣儲存。不要執行技能。說明每個輸入項目的用途以及省略時會怎樣。
+
+---
+name: reference-style
+description: Turn a participant's observations about a reference video or their own preferences into reusable video style instructions. Save only the approved version to work/style.md.
+---
+
+# Choose a video style
+
+## Inputs
+
+| Input | What it means | If omitted |
+|---|---|---|
+| `reference` | A link to a video or a description of a moment in it. | Ask for a preference in the participant's own words. A video is optional. |
+| `moment` | A timestamp or scene and the detail the participant noticed. | Ask which moment stood out. Skip this if there is no reference. |
+| `preference` | What the participant likes and why, such as a short line that leaves room for music. | Ask what they want the audience to notice or feel. |
+| `avoid` | Anything to leave out, such as a long introduction. | Ask once. If they have no preference, omit this section. |
+
+## Discuss the reference
+
+1. Respond in the participant's language. Use what they already told you. Ask only for missing details.
+2. Describe only what you can see or hear. If you cannot play the reference, say so and ask what the participant noticed. Distinguish their observations from your suggestions.
+3. Do not download or copy the reference video, narration or audio. Ask before sharing private media. Use only the workshop's original score where the project includes music.
+
+## Draft the instructions
+
+1. Show a short draft in chat. Turn each preference into a direction the next storyboard can follow. For example, &quot;I like hearing the music before arrival&quot; could become &quot;Use one short sentence just before arrival.&quot;
+2. Cover the participant's choices about tone, pacing, wording and what to avoid. Keep the directions reusable across stories and languages. Leave out reference links, timestamps and private details.
+3. Keep each shot to five seconds. Explain when a request would require changing the programmed animation or audio mix. Do not promise those changes or edit the engine.
+
+## Review and save
+
+1. Ask whether to revise, approve or cancel. Show the complete draft after each change. Wait for explicit approval of the latest version.
+2. If the participant cancels, leave any existing file untouched. If `work/style.md` already exists, confirm replacement before overwriting it.
+3. Save the approved directions as UTF-8 Markdown in `work/style.md`. Show the path and stop. Do not draft a storyboard or render a video.
 </code></pre>
-<ol>
-<li>檢閱檔案。在同一個對話中先傳送 <code>/skills reload</code>，再傳送 <code>/skills</code>。確認清單中有 <code>reference-style</code>。</li>
-<li>傳送：<strong>請使用 reference-style 分析這支影片：https://www.youtube.com/watch?v=Ke6XX8FHOHM</strong> 告訴 Copilot 你記下的時間碼和偏好。例如，你可以要求在抵達月球前用一句簡短的旁白，留點時間讓觀眾聽清楚配樂。檢閱並核准 <code>work/style.md</code>。</li>
-<li>傳送：<strong>請使用 produce-video，依照 work/style.md 的指示製作 cinematic 專案。接續我的 science 章節，不要重複開場白。請用英語、簡體中文和繁體中文說明如何減速、假設要著陸時如何下降，以及月球重力。</strong> 逐一檢閱並核准各個計畫。比較成品和你選擇的風格。</li>
-<li>確認兩支英語版 MP4 都有對應的 SRT 和 VTT。到第 48 分鐘若有缺漏，請用下方的備用方案。傳送：<strong>請執行 engine/recap.py，先傳入我修訂後的英語版 science MP4，再傳入新產生的英語版 cinematic MP4，並指定 --output-dir work/recap。開啟 work/recap/recap.mp4。</strong></li>
-</ol>
+<p>檢閱儲存的檔案。依序分別傳送以下命令：</p>
+<pre><code class="language-text">/skills reload
+</code></pre>
+<pre><code class="language-text">/skills
+</code></pre>
+<p>確認清單中有 <code>reference-style</code> 和 <code>produce-video</code>。</p>
+<h2>選擇風格</h2>
+<pre><code class="language-text">請使用 reference-style，參考 https://www.youtube.com/watch?v=Ke6XX8FHOHM 。問我喜歡哪些細節，想改哪些地方。
+</code></pre>
+<p>告訴 Copilot 你記下的時間和喜歡那個片段的原因。例如，你可以要求在抵達前縮短旁白，留點時間聽配樂。檢閱風格指示，提出修改意見。核准後，確認 Copilot 已將指示儲存到 <code>work/style.md</code>。</p>
+<h2>製作第二章</h2>
+<pre><code class="language-text">請使用 produce-video，選擇 cinematic 專案，依照 work/style.md 的指示接續修訂後的科普故事，不要重複開場白。解釋太空船如何減速，想像一次月球著陸，並呈現月球引力如何影響太空人跳躍。製作英語、簡體中文和繁體中文三個版本。
+</code></pre>
+<p>逐一檢閱分鏡腳本，再決定是否核准。播放三個版本中的同一個鏡頭。你能聽出所選風格帶來的變化嗎？</p>
+<h2>串接兩個英語章節</h2>
+<p>檢查每個英語 MP4 是否都有配套的 SRT 和 VTT 檔案。如果到了第 48 分鐘還缺少章節，請查看下方的解決方法。</p>
+<pre><code class="language-text">請執行 engine/recap.py，先用修訂後的英語版 science MP4，再用新製作的英語版 cinematic MP4。如果找到多個版本，先問我用哪一個。使用 --output-dir work/recap。開啟 work/recap/recap.mp4。
+</code></pre>
 <h2>檢查結果</h2>
 <ul>
 <li>[ ] 從 00:30 前開始播放，看看兩個章節如何銜接。確認故事是否連貫、字幕是否同步、配樂是否蓋過旁白。短片應在 01:00 結束。</li>

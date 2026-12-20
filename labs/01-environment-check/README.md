@@ -6,12 +6,10 @@
 
 **Session 1: create your workshop worktree.** Keep this guide open in a separate browser. The `main` branch contains the guides and examples. You’ll work from `production-engine`, which contains the tools without the walkthrough.
 
-1. Sign in to [GitHub Copilot App](https://github.com/features/ai/github-app). Below the prompt box, select **Computer**, then open the **Chat** or repository menu.
+1. Download, open and sign in to [GitHub Copilot App](https://github.com/features/ai/github-app). Below the prompt box, select **Computer**, then open the **Chat** or repository menu.
 2. Choose **Add from URL**, paste `https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git` and wait for the repository to open. If you’ve already added it, select `AIGenuis_GHA_Video_HOL` instead.
-3. Open **Worktree** below the prompt box. Under **Where to work**, turn on **New worktree**. Select **Branch**, search for `production-engine` and select it instead of `main`. If it’s missing, check the repository URL and ask the workshop host before continuing.
-4. Check that the selector shows **Worktree production-engine** before sending the prompt below. The App creates your own branch from this starting point, so its name may change. Review `.github/github-app.yml` and the `environment-check` skill before deciding whether to trust them.
-
-Keep this worktree open for all five labs. When a lab asks for a fresh session, save your notes outside the worktree and send [`/clear`](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) on its own. It clears the conversation, not your installed tools or files. Don’t create another worktree, fork the chat or use `/spawn`.
+3. Open the branch below the prompt box. Under **Where to work**, turn off **New worktree**. Select **Branch**, search for `production-engine` and select it instead of `main`. If it’s missing, check the repository URL and ask the workshop host before continuing.
+4. Check that the selector shows **production-engine** branch before sending the prompt below. The GHCP app will work on your local version of `production-engine` moving forward Review `.github/github-app.yml` and the `environment-check` skill before deciding whether to trust them.
 
 ## Send this in Copilot
 

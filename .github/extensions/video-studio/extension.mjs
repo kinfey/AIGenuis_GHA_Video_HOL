@@ -7,8 +7,8 @@ const root = fileURLToPath(new URL("../../../", import.meta.url));
 const servers = new Map();
 const workflow = defineWorkflow({
   meta: {
-    name: "life-beyond-earth",
-    description: "Start from the Video Studio canvas to review and render the 2046 story.",
+    name: "video-production",
+    description: "Match a brief to an animation, review the storyboard and render an approved video in Video Studio.",
     phases: phases.map(title => ({ title })),
     argsSchema: { type: "object", properties: { ticket: { type: "string" } }, required: ["ticket"] }
   },
@@ -23,7 +23,7 @@ const workflow = defineWorkflow({
 const canvas = createCanvas({
   id: "video-studio",
   displayName: "Video Studio",
-  description: "Review a storyboard and make Life beyond Earth in Lab 5.",
+  description: "Create a narrated video from a brief, optional notes and a style file.",
   actions: [{
     name: "status", description: "Check the current production phase.",
     inputSchema: { type: "object", properties: {} },
@@ -31,7 +31,9 @@ const canvas = createCanvas({
   }],
   async open(ctx) {
     if (!servers.has(ctx.instanceId)) {
-      const entry = await startServer(root, ticket => ctx.session.workflow.run(workflow, { args: { ticket } }));
+      const entry = await startServer(root,
+        ticket => ctx.session.workflow.run(workflow, { args: { ticket } }),
+        prompt => ctx.session.send({ prompt }));
       servers.set(ctx.instanceId, entry);
     }
     return { title: "Video Studio", url: servers.get(ctx.instanceId).url };

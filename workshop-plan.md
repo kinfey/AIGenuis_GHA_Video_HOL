@@ -66,11 +66,11 @@ The [recap script](engine/recap.py) combines the two approved English cuts and s
 
 ### Lab 5: Life beyond Earth
 
-The [Video Studio extension](.github/extensions/video-studio/extension.mjs) supplies the canvas and the `life-beyond-earth` dynamic workflow. You don't need to build an interface or install another workflow tool. The workflow reads both local skill definitions as guidance, along with your model choice and approved style. It calls the director and renderer directly rather than invoking chat slash commands.
+The [Video Studio extension](.github/extensions/video-studio/extension.mjs) registers the `video-production` dynamic workflow. It calls the existing director, silent preview and renderer without loading either skill. The canvas accepts a brief, optional source notes and an optional style file. If no animation matches, you can ask Copilot to extend the player, director and renderer and register the new animation in `engine/animations.json`. You still approve the storyboard separately.
 
 | Time | In the canvas | What to look for |
 |---|---|---|
-| 50–52 | Review and copy the [Lab 5 download](docs/assets/video-studio.zip) into `.github/extensions/`. Ask Copilot to reload extensions and open Video Studio. | Both skills, `work/model.txt` and `work/style.md` must be present. |
+| 50–52 | Download [Video Studio](docs/assets/video-studio.zip) and give Copilot the ZIP path in the Lab 5 prompt. Review the files before approving installation. Copilot then reloads the extension and opens the canvas. | Check the model from `work/model.txt`. To reuse Lab 4’s style, enter `work/style.md` and select **Load style**. |
 | 52–53 | Enter the 2046 comedy request and start the workflow. | The draft uses the existing `future` project. |
 | 53–55 | Ask for a funnier coffee line and compare the two versions. | The workflow waits for your decision. Cancelling ends the run without rendering. |
 | 55–58 | Approve the latest storyboard. | Follow **Render** and **Check** in the canvas. The App's **Workflows** panel also shows run status. |

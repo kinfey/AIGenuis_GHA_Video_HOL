@@ -4035,6 +4035,14 @@
       "passed": true
     },
     {
+      "check": "en lab 3 includes the complete produce-video skill",
+      "passed": true
+    },
+    {
+      "check": "en lab 4 includes the complete reference-style skill",
+      "passed": true
+    },
+    {
       "check": "en root README exists",
       "passed": true
     },
@@ -4059,6 +4067,14 @@
       "passed": true
     },
     {
+      "check": "zh-CN lab 3 includes the complete produce-video skill",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 4 includes the complete reference-style skill",
+      "passed": true
+    },
+    {
       "check": "zh-CN root README exists",
       "passed": true
     },
@@ -4080,6 +4096,14 @@
     },
     {
       "check": "zh-CN guide exists in 04-cinematic-mission",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 3 includes the complete produce-video skill",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 4 includes the complete reference-style skill",
       "passed": true
     },
     {
@@ -4116,15 +4140,15 @@
     },
     {
       "check": "Default guide in 02-first-launch is English",
-      "passed": true
+      "passed": false
     },
     {
       "check": "Default guide in 03-science-engine is English",
-      "passed": true
+      "passed": false
     },
     {
       "check": "Default guide in 01-environment-check is English",
-      "passed": true
+      "passed": false
     },
     {
       "check": "Default guide in 05-space-life-2046 is English",
@@ -4132,13 +4156,18 @@
     },
     {
       "check": "Default guide in 04-cinematic-mission is English",
-      "passed": true
+      "passed": false
     },
     {
       "check": "Five documented timeboxes sum to sixty minutes",
       "passed": true
     }
   ],
-  "passed": true,
-  "failures": []
+  "passed": false,
+  "failures": [
+    "Default guide in 02-first-launch is English",
+    "Default guide in 03-science-engine is English",
+    "Default guide in 01-environment-check is English",
+    "Default guide in 04-cinematic-mission is English"
+  ]
 }

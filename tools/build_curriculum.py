@@ -10,6 +10,15 @@ FILES = {"en": "README.md", "zh-CN": "README.zh-CN.md", "zh-TW": "README.zh-TW.m
 COPY = {lang: json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8")) for lang in FILES}
 LANGUAGES = " · ".join(f"[{COPY[key]['name']}]({name})" for key, name in FILES.items())
 CANVAS = {"en": "Enter this in Video Studio", "zh-CN": "在 Video Studio 中输入", "zh-TW": "在 Video Studio 中輸入"}
+SKILLS = {2: "produce-video", 3: "reference-style"}
+
+
+def prompt_for(c, i):
+    prompt = c["labs"][i]["prompt"]
+    if i not in SKILLS:
+        return prompt
+    skill = ROOT / "content/skills" / f"{SKILLS[i]}.md"
+    return f"{prompt}\n\n{skill.read_text(encoding='utf-8').rstrip()}"
 
 
 def save(folder, lang, body):
@@ -79,7 +88,9 @@ def lesson(lang, c, i):
         comparison = c["comparison"]
         request = f"{comparison['prefix']} {c['labs'][1]['prompt']}"
         table = "\n".join(f"| {row} | | |" for row in comparison["rows"])
-        body = f"""{comparison['review']}
+        body = f"""## {lab['try']}
+
+{comparison['review']}
 
 ```text
 {request}
@@ -105,7 +116,7 @@ def lesson(lang, c, i):
 ## {CANVAS[lang] if i == 4 else c['prompt']}
 
 ```text
-{lab['prompt']}
+{prompt_for(c, i)}
 ```
 
 {body}
@@ -133,7 +144,7 @@ def main():
             directory = ROOT / "labs" / folder
             directory.mkdir(parents=True, exist_ok=True)
             save(directory, lang, lesson(lang, c, i))
-            (directory / f"prompt.{lang}.txt").write_text(c["labs"][i]["prompt"] + "\n", encoding="utf-8")
+            (directory / f"prompt.{lang}.txt").write_text(prompt_for(c, i) + "\n", encoding="utf-8")
     for i, folder in enumerate(FOLDERS):
         (ROOT / "labs" / folder / "deliverables.json").write_text(json.dumps({
             "lab": i + 1, "minutes": MINUTES[i], "project": PROJECTS[i],

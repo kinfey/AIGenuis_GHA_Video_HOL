@@ -15,23 +15,41 @@
 <aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">任務總覽 ↗</a><a href="lab-01.html" >01 / 環境檢查</a><a href="lab-02.html" >02 / 首次發射：試用一則提示詞</a><a href="lab-03.html" >03 / 太空科普：建立影片製作技能</a><a href="lab-04.html" >04 / 用電影鏡頭呈現探月任務：選擇風格</a><a href="lab-05.html" aria-current=page>05 / 地球以外的生活：執行 Video Studio</a></aside>
 <article class="prose"><h1>05 · 地球以外的生活：執行 Video Studio</h1>
 <p><a href="../en/lab-05.html">English</a> · <a href="../zh-CN/lab-05.html">简体中文</a> · <a href="../zh-TW/lab-05.html">繁體中文</a> · <a href="../zh-TW/index.html">工作坊總覽</a></p>
-<p><strong>10 分鐘 · 用相同的技能製作一個新故事，看看動態工作流程如何協調各項任務。</strong></p>
-<p><strong>現在加入 Video Studio。</strong> 將 <a href="../assets/video-studio.zip">Video Studio</a> 下載到工作副本之外。解壓縮並檢閱四個檔案，再決定是否信任。將 <code>video-studio</code> 資料夾複製到 實作 1 工作樹中的 <code>.github/extensions/</code>，必要時建立 <code>extensions</code>。確認 <code>.github/extensions/video-studio/extension.mjs</code> 存在。不要覆寫現有擴充功能。</p>
-<p>在工作階段 5 請 Copilot <strong>重新載入擴充功能，確認 video-studio 畫布和 life-beyond-earth 工作流程已註冊，再開啟 Video Studio</strong>。選擇語言，檢閱 <code>work/style.md</code>，在畫布中輸入下方的要求。</p>
+<p><strong>10 分鐘 · 使用 Video Studio 的動態工作流程預覽、修改並算繪一部 30 秒的短片。</strong></p>
+<p>繼續使用 <strong>production-engine</strong> 工作樹。Video Studio 使用你在實作 1 選取的 SDK 模型（<code>work/model.txt</code>）。本實作用 Video Studio 取代 <code>produce-video</code>，不需要實作 3 和 4 的技能。</p>
+<h2>開啟 Video Studio</h2>
+<p>下載 <a href="../assets/video-studio.zip">Video Studio</a>，不必解壓縮。將下方的 <code>PATH_TO_ZIP</code> 替換為下載檔案的完整路徑，然後在 Copilot 中傳送提示。</p>
+<pre><code class="language-text">開啟本機 ZIP 檔案 &quot;PATH_TO_ZIP&quot;。確認 video-studio 中只有 extension.mjs、workflow.mjs、server.mjs 和 index.html。說明每個檔案的用途，等我檢閱並核准後再安裝或執行。
+
+我核准後，將這四個檔案直接解壓縮到目前工作樹的 .github/extensions/video-studio/ 下。若已有的版本不同，請先徵得我的同意，將原版本備份到 work/ 後再取代。不要修改引擎。
+
+重新載入擴充功能。確認 video-studio 畫布和 video-production 動態工作流程已註冊，然後在目前的工作階段中開啟 Video Studio。不要開始製作影片。
+</code></pre>
+<p>只有在你信任此擴充功能時才核准安裝。</p>
+<h2>找出動態工作流程</h2>
+<p>Copilot 動態工作流程就在Copilot 剛安裝的擴充功能中。開啟 <code>.github/extensions/video-studio/extension.mjs</code>，找到 <code>defineWorkflow()</code>。它定義了 <code>video-production</code> 工作流程。檔案結尾的 <code>joinSession()</code> 會向 Copilot 註冊工作流程和畫布。</p>
+<p>開啟同一個目錄下的 <code>workflow.mjs</code>，找到 <code>produce()</code>。它呼叫 <code>engine/director.mjs</code> 撰寫分鏡腳本，用 <code>engine/shotlist.py</code> 產生預覽，等你核准後才呼叫 <code>engine/render.py</code>。</p>
+<p>你透過畫布與工作流程互動。<code>index.html</code> 顯示分鏡腳本和操作按鈕。<code>server.mjs</code> 將你的要求、修改意見和審閱決定傳給工作流程。</p>
+<p>選擇語言。若要沿用實作 4 的風格，請在<strong>風格檔案</strong>輸入 <code>work/style.md</code>，選取<strong>載入風格</strong>。也可以輸入其他 <code>.md</code> 或 <code>.txt</code> 檔案相對於專案根目錄的路徑，或留空。啟動前請核對內容。Copilot 會收到故事、參考資料和載入的風格指示。</p>
+<p>本例請在<strong>動畫</strong>選取 <code>future</code>，將下方提示貼到<strong>你的故事</strong>。若使用自己的故事，請選取<strong>自動比對</strong>，並在<strong>參考資料</strong>補充腳本需要的事實。</p>
 <h2>在 Video Studio 中輸入</h2>
 <pre><code class="language-text">製作一支 30 秒的喜劇短片，描述 2046 年的生活。開場是一杯在軌道上漂浮的密封咖啡，接著依序呈現在月球上跳躍、溫室，以及和地球通話時的延遲。用「晚安，地球。」收尾。請清楚說明故事純屬虛構。
 </code></pre>
-<ol>
-<li>啟動工作流程。導演撰寫分鏡腳本初稿時，跟著反白顯示的步驟查看進度。你也可以選取對話方塊上方的 <strong>Workflows</strong>，查看這次執行的詳細資料。</li>
-<li>閱讀六個場景的內容。在畫布中要求把咖啡台詞改得更好笑，選擇<strong>送出修改意見</strong>。比較兩個版本。</li>
-<li>選擇<strong>確認並算繪</strong>來製作影片，或選擇<strong>取消</strong>來停止執行，不算繪影片。如果你確認了腳本，請查看算繪和檢查進度，再於畫布中播放影片並開啟字幕檔。</li>
-</ol>
+<p>選取<strong>啟動工作流程</strong>。在 Copilot 撰寫分鏡腳本初稿時，跟著反白顯示的步驟查看進度。也可以選取對話方塊上方的 <strong>Workflows</strong> 查看執行情況。</p>
+<p>如果沒有符合的動畫，選取<strong>取消</strong>後修改故事，或選取<strong>請 Copilot 加入動畫</strong>，允許它修改 <code>engine/player.js</code>、<code>engine/director.mjs</code> 和 <code>engine/render.py</code> 以支援新動畫。等 Copilot 確認已在 <code>engine/animations.json</code> 中註冊後，選取<strong>重新整理動畫清單</strong>，選取新的 ID 並重新啟動。這不代表核准算繪。</p>
+<p>在<strong>審閱</strong>時播放無聲預覽，對照六個鏡頭的時間、標題、旁白和字幕。只有選取<strong>確認並算繪</strong>後，工作流程才會將最新版旁白傳給 EdgeTTS 配音。</p>
+<p>讀完六個鏡頭，在<strong>你想修改什麼？</strong>中輸入：</p>
+<pre><code class="language-text">請把開場白改成一個笑話，講我還沒喝上一口，咖啡就飄走了。其他五個鏡頭保持不變。
+</code></pre>
+<p>選取<strong>送出修改意見</strong>，比較兩個版本。選取<strong>確認並算繪</strong>來製作影片，或選取<strong>取消</strong>來停止執行，不算繪影片。</p>
+<p>核准後，工作流程會執行 <code>engine/render.py</code> 產生旁白和影片，然後檢查成品。畫布顯示<strong>完成</strong>時，播放 MP4 並開啟 SRT 或 VTT 字幕檔。</p>
 <h2>檢查結果</h2>
 <ul>
 <li>[ ] 聽聽修改後的台詞。確認咖啡在軌道上漂浮，太空人在月球上跳起來後會落回月面。如果換個故事，工作流程中的哪些部分還能重複使用？</li>
 </ul>
 <h2>遇到問題時</h2>
-<p>如果缺少技能，請回到這份本機存放庫中的實作 3 或 4，重新載入已儲存的技能。解決設定問題後，在畫布中選擇<strong>重新整理</strong>。如果無法使用擴充功能或動態工作流程，請在對話中讓 <code>produce-video</code> 使用 <code>future</code> 專案和 <code>work/style.md</code>。如果無法算繪，請觀看下方的範例。它的開場和結尾與這次的要求不同。</p>
+<p>如果無法開啟 Video Studio，請確認四個擴充功能檔案直接位於 <code>.github/extensions/video-studio/</code> 下，且工作樹中有 <code>engine/shotlist.py</code>。重新載入擴充功能。若模型遺失或無法使用，請依實作 1 的步驟選取可用模型，再重新整理畫布。</p>
+<p>如果無法算繪，請觀看下方範例。它的開場和結尾與這次的要求不同。</p>
 <h2>預先算繪的範例</h2>
 <p><a href="../media/future.zh-TW.mp4">MP4</a> · <a href="../media/future.zh-TW.srt">SRT</a> · <a href="../media/future.zh-TW.vtt">VTT</a> · <a href="../media/future.zh-TW.json">JSON</a> · <a href="../data/plans/future.zh-TW.json">Storyboard</a></p>
 <video controls playsinline preload="none" width="270" poster="../media/future.zh-TW.jpg" src="../media/future.zh-TW.mp4"></video>

@@ -12,7 +12,7 @@ FILES = (
     ".gitignore", ".npmrc", "LICENSE", "package-lock.json", "tools/python.mjs",
     ".github/skills/environment-check/SKILL.md", "engine/director.mjs", "engine/doctor.py",
     ".github/skills/environment-check/scripts/check.py", ".github/skills/environment-check/scripts/models.py",
-    "engine/player.js", "engine/recap.py", "engine/render.py", "engine/assets/OFL.txt",
+    "engine/player.js", "engine/recap.py", "engine/render.py", "engine/shotlist.py", "engine/assets/OFL.txt",
     "engine/assets/NotoSansCJKsc-Regular.otf", "docs/assets/site.css", "docs/assets/moon.svg",
 )
 

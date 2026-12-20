@@ -16,16 +16,67 @@
 <article class="prose"><h1>04 · A cinematic mission: choose a style</h1>
 <p><a href="../en/lab-04.html">English</a> · <a href="../zh-CN/lab-04.html">简体中文</a> · <a href="../zh-TW/lab-04.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
 <p><strong>12 minutes · Turn a creative choice into reusable instructions, then join two chapters into a one-minute recap.</strong></p>
-<p><strong>Session 5: choose a style.</strong> Send <code>/clear</code> once more in the same worktree. Keep it for Lab 5. Watch part of <a href="https://www.youtube.com/watch?v=Ke6XX8FHOHM">NASA's Artemis II animation</a>. Note a time and a detail you like. If playback fails, describe your own preference and label it as your idea. The <a href="https://www.nasa.gov/mission/artemis-ii/">real mission</a> is a lunar flyby. Your second chapter imagines a landing.</p>
+<p>In Lab 3, you chose what the narrator would say. Now you’ll decide how to phrase it and how much time to leave for music. You’ll reuse those choices in Lab 5.</p>
+<h2>Create a style skill</h2>
+<p>Create a new session on the <strong>production-engine</strong> branch. Leave <strong>New worktree</strong> off so you can use the files you made in Lab 3.</p>
+<p>Watch part of <a href="https://www.youtube.com/watch?v=Ke6XX8FHOHM">NASA’s Artemis II animation</a>. Note a timestamp and a detail you like. If you can’t play the video, use your own idea and tell Copilot it’s yours.</p>
+<p><a href="https://www.nasa.gov/mission/artemis-ii/">Artemis II</a> is a lunar flyby. The landing in your second chapter is fictional.</p>
+<p>Send the entire block below as one message. Copilot creates only <code>SKILL.md</code>.</p>
 <h2>Send this in Copilot</h2>
-<pre><code class="language-text">Create .github/skills/reference-style/SKILL.md with name and description. Take a video reference and explain what you can actually see or hear. If you can't play it, ask for my observations. Ask which moments I like, why and what to avoid. Turn my choices into instructions I can review. Save the approved instructions in work/style.md. Use the project's original score. Don't download or copy the film or its audio.
+<pre><code class="language-text">Create only .github/skills/reference-style/SKILL.md. Save everything from the first --- line to the end of this message exactly as written. Don’t run the skill. Explain each input and what happens if I leave it out.
+
+---
+name: reference-style
+description: Turn a participant's observations about a reference video or their own preferences into reusable video style instructions. Save only the approved version to work/style.md.
+---
+
+# Choose a video style
+
+## Inputs
+
+| Input | What it means | If omitted |
+|---|---|---|
+| `reference` | A link to a video or a description of a moment in it. | Ask for a preference in the participant's own words. A video is optional. |
+| `moment` | A timestamp or scene and the detail the participant noticed. | Ask which moment stood out. Skip this if there is no reference. |
+| `preference` | What the participant likes and why, such as a short line that leaves room for music. | Ask what they want the audience to notice or feel. |
+| `avoid` | Anything to leave out, such as a long introduction. | Ask once. If they have no preference, omit this section. |
+
+## Discuss the reference
+
+1. Respond in the participant's language. Use what they already told you. Ask only for missing details.
+2. Describe only what you can see or hear. If you cannot play the reference, say so and ask what the participant noticed. Distinguish their observations from your suggestions.
+3. Do not download or copy the reference video, narration or audio. Ask before sharing private media. Use only the workshop's original score where the project includes music.
+
+## Draft the instructions
+
+1. Show a short draft in chat. Turn each preference into a direction the next storyboard can follow. For example, &quot;I like hearing the music before arrival&quot; could become &quot;Use one short sentence just before arrival.&quot;
+2. Cover the participant's choices about tone, pacing, wording and what to avoid. Keep the directions reusable across stories and languages. Leave out reference links, timestamps and private details.
+3. Keep each shot to five seconds. Explain when a request would require changing the programmed animation or audio mix. Do not promise those changes or edit the engine.
+
+## Review and save
+
+1. Ask whether to revise, approve or cancel. Show the complete draft after each change. Wait for explicit approval of the latest version.
+2. If the participant cancels, leave any existing file untouched. If `work/style.md` already exists, confirm replacement before overwriting it.
+3. Save the approved directions as UTF-8 Markdown in `work/style.md`. Show the path and stop. Do not draft a storyboard or render a video.
 </code></pre>
-<ol>
-<li>Review the file. Send <code>/skills reload</code>, then <code>/skills</code> in the same chat. Check that <code>reference-style</code> appears.</li>
-<li>Ask <strong>Use reference-style with https://www.youtube.com/watch?v=Ke6XX8FHOHM.</strong> Share your timecode and preference. For example, ask for a short sentence before arrival so you can hear the music. Approve <code>work/style.md</code>.</li>
-<li>Ask <strong>Use produce-video with work/style.md and the cinematic project. Continue my science chapter without repeating the introduction. Explain slowing down, a hypothetical descent and lunar gravity in English, Simplified Chinese and Traditional Chinese.</strong> Review and approve each plan. Compare the result with your style choice.</li>
-<li>Check both English MP4s have matching SRT and VTT files. If either is missing at minute 48, use the fallback below. Ask <strong>Run engine/recap.py with my revised English science MP4 first, then the new English cinematic MP4 and --output-dir work/recap. Open work/recap/recap.mp4.</strong></li>
-</ol>
+<p>Review the saved file. Send these commands one at a time:</p>
+<pre><code class="language-text">/skills reload
+</code></pre>
+<pre><code class="language-text">/skills
+</code></pre>
+<p>Check that both <code>reference-style</code> and <code>produce-video</code> appear in the list.</p>
+<h2>Choose your style</h2>
+<pre><code class="language-text">Use reference-style with https://www.youtube.com/watch?v=Ke6XX8FHOHM. Ask me what I liked and what I’d change.
+</code></pre>
+<p>Share the moment you noted and explain why you liked it. For example, you might want a shorter line before arrival so you can hear the music. Review the instructions and ask for changes. Once you approve them, check that Copilot saved them in <code>work/style.md</code>.</p>
+<h2>Make the second chapter</h2>
+<pre><code class="language-text">Use produce-video with the cinematic project and work/style.md. Continue my revised science chapter without repeating the introduction. Explain how the spacecraft slows down, imagine a lunar descent and show how lunar gravity affects an astronaut’s jump. Make English, Simplified Chinese and Traditional Chinese versions.
+</code></pre>
+<p>Review each storyboard before you approve it. Play the same shot in each video. Can you hear the difference your style choice made?</p>
+<h2>Join the two English chapters</h2>
+<p>Check that each English MP4 has matching SRT and VTT files. If either chapter is missing at minute 48, see <strong>If you're stuck</strong> below.</p>
+<pre><code class="language-text">Run engine/recap.py with my revised English science MP4 first and the new English cinematic MP4 second. If you find more than one version, ask me which to use. Use --output-dir work/recap. Open work/recap/recap.mp4.
+</code></pre>
 <h2>Check your result</h2>
 <ul>
 <li>[ ] Play across 00:30. Check that the story continues, the subtitles stay in sync and the music doesn't cover the voice. The recap should end at 01:00.</li>
