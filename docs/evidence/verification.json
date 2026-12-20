@@ -747,6 +747,30 @@
       "passed": true
     },
     {
+      "check": "Lab 5 download matches video-studio/extension.mjs",
+      "passed": true
+    },
+    {
+      "check": "Lab 5 download matches video-studio/server.mjs",
+      "passed": true
+    },
+    {
+      "check": "Lab 5 download matches video-studio/workflow.mjs",
+      "passed": true
+    },
+    {
+      "check": "Lab 5 download matches video-studio/index.html",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 2 uses the comparison request",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 3 uses the comparison request",
+      "passed": true
+    },
+    {
       "check": "zh-CN lab 1 is published",
       "passed": true
     },
@@ -791,6 +815,14 @@
       "passed": true
     },
     {
+      "check": "zh-TW lab 2 uses the comparison request",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 3 uses the comparison request",
+      "passed": true
+    },
+    {
       "check": "zh-TW lab 1 is published",
       "passed": true
     },
@@ -832,6 +864,14 @@
     },
     {
       "check": "zh-TW teaching deck contains at least 20 pages",
+      "passed": true
+    },
+    {
+      "check": "en lab 2 uses the comparison request",
+      "passed": true
+    },
+    {
+      "check": "en lab 3 uses the comparison request",
       "passed": true
     },
     {
@@ -1131,7 +1171,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/screenshots/lab-05.zh-CN.png",
+      "check": "Local link resolves: zh-CN/lab-05.html → ../assets/video-studio.zip",
       "passed": true
     },
     {
@@ -1247,7 +1287,11 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-04.html → ../assets/screenshots/lab-04.zh-CN.png",
+      "check": "Local link resolves: zh-CN/lab-04.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-CN/lab-04.html → ../en/lab-04.html",
       "passed": true
     },
     {
@@ -1283,7 +1327,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-04.html → lab-05.html",
+      "check": "Local link resolves: zh-CN/lab-04.html → ../zh-CN/lab-05.html",
       "passed": true
     },
     {
@@ -1667,10 +1711,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-03.html → ../assets/screenshots/lab-03.zh-CN.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-CN/lab-03.html → ../media/science.zh-CN.mp4",
       "passed": true
     },
@@ -1699,7 +1739,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-03.html → lab-04.html",
+      "check": "Local link resolves: zh-CN/lab-03.html → ../zh-CN/lab-04.html",
       "passed": true
     },
     {
@@ -1783,10 +1823,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-02.html → ../assets/screenshots/lab-02.zh-CN.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-CN/lab-02.html → ../media/baseline.zh-CN.mp4",
       "passed": true
     },
@@ -1815,7 +1851,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-02.html → lab-03.html",
+      "check": "Local link resolves: zh-CN/lab-02.html → ../zh-CN/lab-03.html",
       "passed": true
     },
     {
@@ -1951,11 +1987,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-CN/lab-01.html → ../assets/screenshots/lab-01.zh-CN.png",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-CN/lab-01.html → lab-02.html",
+      "check": "Local link resolves: zh-CN/lab-01.html → ../zh-CN/lab-02.html",
       "passed": true
     },
     {
@@ -2139,7 +2171,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/screenshots/lab-05.zh-TW.png",
+      "check": "Local link resolves: zh-TW/lab-05.html → ../assets/video-studio.zip",
       "passed": true
     },
     {
@@ -2255,7 +2287,11 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-04.html → ../assets/screenshots/lab-04.zh-TW.png",
+      "check": "Local link resolves: zh-TW/lab-04.html → ../en/lab-03.html",
+      "passed": true
+    },
+    {
+      "check": "Local link resolves: zh-TW/lab-04.html → ../en/lab-04.html",
       "passed": true
     },
     {
@@ -2291,7 +2327,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-04.html → lab-05.html",
+      "check": "Local link resolves: zh-TW/lab-04.html → ../zh-TW/lab-05.html",
       "passed": true
     },
     {
@@ -2675,10 +2711,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-03.html → ../assets/screenshots/lab-03.zh-TW.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-TW/lab-03.html → ../media/science.zh-TW.mp4",
       "passed": true
     },
@@ -2707,7 +2739,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-03.html → lab-04.html",
+      "check": "Local link resolves: zh-TW/lab-03.html → ../zh-TW/lab-04.html",
       "passed": true
     },
     {
@@ -2791,10 +2823,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-02.html → ../assets/screenshots/lab-02.zh-TW.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: zh-TW/lab-02.html → ../media/baseline.zh-TW.mp4",
       "passed": true
     },
@@ -2823,7 +2851,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-02.html → lab-03.html",
+      "check": "Local link resolves: zh-TW/lab-02.html → ../zh-TW/lab-03.html",
       "passed": true
     },
     {
@@ -2959,11 +2987,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: zh-TW/lab-01.html → ../assets/screenshots/lab-01.zh-TW.png",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: zh-TW/lab-01.html → lab-02.html",
+      "check": "Local link resolves: zh-TW/lab-01.html → ../zh-TW/lab-02.html",
       "passed": true
     },
     {
@@ -3147,7 +3171,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-05.html → ../assets/screenshots/lab-05.en.png",
+      "check": "Local link resolves: en/lab-05.html → ../assets/video-studio.zip",
       "passed": true
     },
     {
@@ -3263,7 +3287,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-04.html → ../assets/screenshots/lab-04.en.png",
+      "check": "Local link resolves: en/lab-04.html → ../en/lab-03.html",
       "passed": true
     },
     {
@@ -3299,7 +3323,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-04.html → lab-05.html",
+      "check": "Local link resolves: en/lab-04.html → ../en/lab-05.html",
       "passed": true
     },
     {
@@ -3683,10 +3707,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-03.html → ../assets/screenshots/lab-03.en.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: en/lab-03.html → ../media/science.en.mp4",
       "passed": true
     },
@@ -3715,7 +3735,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-03.html → lab-04.html",
+      "check": "Local link resolves: en/lab-03.html → ../en/lab-04.html",
       "passed": true
     },
     {
@@ -3799,10 +3819,6 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-02.html → ../assets/screenshots/lab-02.en.png",
-      "passed": true
-    },
-    {
       "check": "Local link resolves: en/lab-02.html → ../media/baseline.en.mp4",
       "passed": true
     },
@@ -3831,7 +3847,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-02.html → lab-03.html",
+      "check": "Local link resolves: en/lab-02.html → ../en/lab-03.html",
       "passed": true
     },
     {
@@ -3967,11 +3983,7 @@
       "passed": true
     },
     {
-      "check": "Local link resolves: en/lab-01.html → ../assets/screenshots/lab-01.en.png",
-      "passed": true
-    },
-    {
-      "check": "Local link resolves: en/lab-01.html → lab-02.html",
+      "check": "Local link resolves: en/lab-01.html → ../en/lab-02.html",
       "passed": true
     },
     {
@@ -4023,6 +4035,14 @@
       "passed": true
     },
     {
+      "check": "en lab 3 includes the complete produce-video skill",
+      "passed": true
+    },
+    {
+      "check": "en lab 4 includes the complete reference-style skill",
+      "passed": true
+    },
+    {
       "check": "en root README exists",
       "passed": true
     },
@@ -4031,11 +4051,11 @@
       "passed": true
     },
     {
-      "check": "en guide exists in 01-mission-control",
+      "check": "en guide exists in 03-science-engine",
       "passed": true
     },
     {
-      "check": "en guide exists in 03-science-engine",
+      "check": "en guide exists in 01-environment-check",
       "passed": true
     },
     {
@@ -4047,6 +4067,14 @@
       "passed": true
     },
     {
+      "check": "zh-CN lab 3 includes the complete produce-video skill",
+      "passed": true
+    },
+    {
+      "check": "zh-CN lab 4 includes the complete reference-style skill",
+      "passed": true
+    },
+    {
       "check": "zh-CN root README exists",
       "passed": true
     },
@@ -4055,11 +4083,11 @@
       "passed": true
     },
     {
-      "check": "zh-CN guide exists in 01-mission-control",
+      "check": "zh-CN guide exists in 03-science-engine",
       "passed": true
     },
     {
-      "check": "zh-CN guide exists in 03-science-engine",
+      "check": "zh-CN guide exists in 01-environment-check",
       "passed": true
     },
     {
@@ -4071,6 +4099,14 @@
       "passed": true
     },
     {
+      "check": "zh-TW lab 3 includes the complete produce-video skill",
+      "passed": true
+    },
+    {
+      "check": "zh-TW lab 4 includes the complete reference-style skill",
+      "passed": true
+    },
+    {
       "check": "zh-TW root README exists",
       "passed": true
     },
@@ -4079,11 +4115,11 @@
       "passed": true
     },
     {
-      "check": "zh-TW guide exists in 01-mission-control",
+      "check": "zh-TW guide exists in 03-science-engine",
       "passed": true
     },
     {
-      "check": "zh-TW guide exists in 03-science-engine",
+      "check": "zh-TW guide exists in 01-environment-check",
       "passed": true
     },
     {
@@ -4104,15 +4140,15 @@
     },
     {
       "check": "Default guide in 02-first-launch is English",
-      "passed": true
-    },
-    {
-      "check": "Default guide in 01-mission-control is English",
-      "passed": true
+      "passed": false
     },
     {
       "check": "Default guide in 03-science-engine is English",
-      "passed": true
+      "passed": false
+    },
+    {
+      "check": "Default guide in 01-environment-check is English",
+      "passed": false
     },
     {
       "check": "Default guide in 05-space-life-2046 is English",
@@ -4120,13 +4156,18 @@
     },
     {
       "check": "Default guide in 04-cinematic-mission is English",
-      "passed": true
+      "passed": false
     },
     {
       "check": "Five documented timeboxes sum to sixty minutes",
       "passed": true
     }
   ],
-  "passed": true,
-  "failures": []
+  "passed": false,
+  "failures": [
+    "Default guide in 02-first-launch is English",
+    "Default guide in 03-science-engine is English",
+    "Default guide in 01-environment-check is English",
+    "Default guide in 04-cinematic-mission is English"
+  ]
 }

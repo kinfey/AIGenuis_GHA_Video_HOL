@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="From one prompt to a reproducible, explainable multimedia application.">
-<meta name="theme-color" content="#070b10"><title>2046: life beyond Earth · MOONSHOT</title>
+<meta name="description" content="Build a 60-second lunar science recap in GitHub Copilot App.">
+<meta name="theme-color" content="#070b10"><title>Life beyond Earth: run Video Studio · MOONSHOT</title>
 <link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
@@ -12,45 +12,50 @@
 <nav class="navlinks" aria-label="Main"><a href="index.html#missions">The missions</a><a href="index.html#screening">Screening room</a>
 <a href="index.html#resources">Resources</a><div class="language" aria-label="Language"><a href="../en/lab-05.html" lang="en" aria-current="page" >EN</a><a href="../zh-CN/lab-05.html" lang="zh-CN" >简</a><a href="../zh-TW/lab-05.html" lang="zh-TW" >繁</a></div></nav></div></header>
 <main id="main" class="wrap lesson-grid">
-<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" >01 / Mission control: get ready</a><a href="lab-02.html" >02 / First launch: one prompt</a><a href="lab-03.html" >03 / Science aboard: the video engine</a><a href="lab-04.html" >04 / A cinematic mission: learning from NASA</a><a href="lab-05.html" aria-current=page>05 / 2046: life beyond Earth</a></aside>
-<article class="prose"><h1>05 · 2046: life beyond Earth</h1>
-<p><a href="../en/lab-05.html">English</a> · <a href="../zh-CN/lab-05.html">简体中文</a> · <a href="../zh-TW/lab-05.html">繁體中文</a> · <a href="../en/index.html">Back to overview</a></p>
-<p><strong>10 minutes · Writer / final acceptance</strong></p>
-<h2>Mission objective</h2>
-<p>Tell an amusing story about 2046 while preserving science boundaries and completing acceptance.</p>
-<h2>Step by step</h2>
-<ol>
-<li><strong>Minutes 0–2 | Writers' room.</strong> The story baseline is 2026; twenty years later is <strong>2046</strong>. Paste the prompt and choose a family-friendly “coffee, stay in your cup” comedy, not a technology forecast.</li>
-<li><strong>Minutes 2–4 | Fact versus fiction.</strong> Inspect the future storyboards. Lunar low gravity still makes you land; orbital microgravity belongs to a different scene. About 1.3 seconds is one-way Earth–Moon light time, excluding network processing. The base, greenhouse and lifestyle are speculative.</li>
-<li><strong>Minutes 4–7 | Final cut.</strong> Generate/review a future SDK draft, then render your selected language. Compare the three completed examples; rebuild all if time allows. Inspect the coffee/low-gravity scene transitions.</li>
-<li><strong>Minutes 7–9 | Producer acceptance.</strong> Run <code>npm run check</code>. Open 12 MP4s, subtitles, storyboards, provenance and teaching-deck links. Check the mobile portrait layout and language switches. Save personal edits separately from the course baseline.</li>
-<li><strong>Minutes 9–10 | One-sentence debrief.</strong> Each team completes “We did not just ask for video; we built a ___ production process.” Name the film and one remaining human-review risk. Browser checklist progress stays local; it is not uploaded.</li>
-</ol>
-<pre><code class="language-bash">npm run plan -- --project future --lang en
-.venv/bin/python engine/render.py --project future --lang en
-npm run check
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" >01 / Environment check</a><a href="lab-02.html" >02 / First launch: try one prompt</a><a href="lab-03.html" >03 / Science aboard: create a production skill</a><a href="lab-04.html" >04 / A cinematic mission: choose a style</a><a href="lab-05.html" aria-current=page>05 / Life beyond Earth: run Video Studio</a></aside>
+<article class="prose"><h1>05 · Life beyond Earth: run Video Studio</h1>
+<p><a href="../en/lab-05.html">English</a> · <a href="../zh-CN/lab-05.html">简体中文</a> · <a href="../zh-TW/lab-05.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
+<p><strong>10 minutes · Use Video Studio to preview, revise and render a 30-second story with a dynamic workflow.</strong></p>
+<p>Continue in your <strong>production-engine</strong> worktree. Video Studio uses the SDK model you chose in Lab 1 (<code>work/model.txt</code>). It replaces <code>produce-video</code> for this lab and doesn’t require either skill from Labs 3 and 4.</p>
+<h2>Open Video Studio</h2>
+<p>Download <a href="../assets/video-studio.zip">Video Studio</a>. Leave the ZIP file compressed. Replace <code>PATH_TO_ZIP</code> below with the full path to the downloaded file and send the prompt in Copilot.</p>
+<pre><code class="language-text">Open the local ZIP at &quot;PATH_TO_ZIP&quot;. Check that video-studio contains only extension.mjs, workflow.mjs, server.mjs and index.html. Show me what the files do and ask me to review and approve them before installing or running anything.
+
+After I approve, extract those files directly into .github/extensions/video-studio/ in this worktree. If an existing version differs, ask before replacing it and back it up under work/ first. Leave the engine unchanged.
+
+Reload extensions. Confirm that the video-studio canvas and the video-production dynamic workflow are registered, then open Video Studio in this session. Don’t start a video.
 </code></pre>
-<p>After-class extensions are not part of the 60-minute requirement: licensed footage, new scenes, a different speech service, or CI batch rendering.</p>
-<h2>Paste into Copilot App</h2>
-<pre><code class="language-text">Act as a science-fiction comedy writer. Starting from 2026, create a 30-second, three-language 9:16 story about space life in 2046 with our Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK engine. Six five-second scenes: sealed coffee, lunar hopping, greenhouse, communication delay, goodnight Earth. Distinguish orbital microgravity from lunar low gravity, label speculative technology as fiction, keep captions/narration aligned, and use original music. Actually render and inspect the output, not just a proposal.
+<p>Only approve installation if you trust the extension.</p>
+<h2>Find the dynamic workflow</h2>
+<p>The Copilot dynamic workflow is part of the extension Copilot just installed. Open <code>.github/extensions/video-studio/extension.mjs</code> and find <code>defineWorkflow()</code>. It defines <code>video-production</code>. At the bottom of the file, <code>joinSession()</code> registers the workflow and the canvas with Copilot.</p>
+<p>Open <code>workflow.mjs</code> in the same folder and find <code>produce()</code>. It calls <code>engine/director.mjs</code> to draft the storyboard and <code>engine/shotlist.py</code> to preview it. It waits for your approval before calling <code>engine/render.py</code>.</p>
+<p>The canvas is the part you interact with. <code>index.html</code> displays the storyboard and controls. <code>server.mjs</code> passes your request, revisions and approval to the workflow.</p>
+<p>Choose your language. To reuse Lab 4’s style, enter <code>work/style.md</code> in <strong>Style file</strong> and select <strong>Load style</strong>. You can use another <code>.md</code> or <code>.txt</code> path relative to the project root or leave it blank. Check the text before starting. Copilot receives the story, any source notes and the loaded style.</p>
+<p>For this example, select <code>future</code> under <strong>Animation</strong> and paste the prompt below into <strong>Your story</strong>. For your own story, choose <strong>Find a match</strong> and add any facts you want the script to use under <strong>Source notes</strong>.</p>
+<h2>Enter this in Video Studio</h2>
+<pre><code class="language-text">Create a 30-second comedy about life in 2046. Start with a sealed coffee cup in orbit, then show a lunar hop, a greenhouse and a delay in calling Earth. End with “Goodnight, Earth.” Make it clear this is fiction.
 </code></pre>
-<h2>Key-step screenshot</h2>
-<p><img alt="2046: life beyond Earth" src="../assets/screenshots/lab-05.en.png" /></p>
-<p>This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.</p>
-<h2>Acceptance checklist</h2>
+<p>Select <strong>Start workflow</strong>. Follow the highlighted steps as Copilot drafts the storyboard. You can also select <strong>Workflows</strong> above the chat box to follow the run.</p>
+<p>If no animation matches, choose <strong>Cancel</strong> to change your brief or <strong>Ask Copilot to add animation</strong> to let Copilot extend <code>engine/player.js</code>, <code>engine/director.mjs</code> and <code>engine/render.py</code> for a new programmed animation. Once Copilot confirms it’s registered in <code>engine/animations.json</code>, select <strong>Refresh animations</strong>, choose the new ID and start again. This doesn’t approve the video.</p>
+<p>During <strong>Review</strong>, play the silent preview and compare the animation with the six shots. Each shot shows its timing, title, narration and caption. Only <strong>Approve and render</strong> sends the latest narration to EdgeTTS for voiceover.</p>
+<p>Read all six shots. Enter the following prompt in <strong>What would you change?</strong></p>
+<pre><code class="language-text">Make the opening line a joke about my coffee floating away before I can drink it. Keep the other five shots the same.
+</code></pre>
+<p>Select <strong>Request revision</strong> and compare the two versions. Choose <strong>Approve and render</strong> to make the video or <strong>Cancel</strong> to stop without rendering.</p>
+<p>After you approve, the workflow runs <code>engine/render.py</code> to generate the voiceover and video, then checks the result. When the canvas shows <strong>Ready</strong>, play the MP4 and open the SRT or VTT subtitles.</p>
+<h2>Check your result</h2>
 <ul>
-<li>[ ] 2046 is explicitly fiction, not a promise.</li>
-<li>[ ] Viewers can distinguish lunar low gravity and orbital microgravity.</li>
-<li>[ ] All five stations, localized assets and final delivery links are accessible.</li>
+<li>[ ] Listen for your revised line. Check that coffee floats in orbit and the astronaut lands after jumping on the Moon. Which parts of the workflow could you reuse for a different story?</li>
 </ul>
-<h2>If you get stuck</h2>
-<p>Too much story? Keep one joke and six short sentences rather than extending shots. If humor conflicts with science, label fantasy instead of compromising basic facts.</p>
-<h2>Playable deliverables</h2>
-<p><a href="../media/future.en.mp4">MP4</a> · <a href="../media/future.en.srt">SRT</a> · <a href="../media/future.en.vtt">VTT</a> · <a href="../media/future.en.json">Metadata</a> · <a href="../data/plans/future.en.json">Storyboard</a></p>
+<h2>If you're stuck</h2>
+<p>If Video Studio won’t open, check that the four extension files are directly inside <code>.github/extensions/video-studio/</code> and that your worktree includes <code>engine/shotlist.py</code>. Reload the extension. If the model is missing or unavailable, use Lab 1 to choose an available model and refresh the canvas.</p>
+<p>If you can’t render the video, watch the example below. Its opening and closing lines differ from your request.</p>
+<h2>Pre-rendered examples</h2>
+<p><a href="../media/future.en.mp4">MP4</a> · <a href="../media/future.en.srt">SRT</a> · <a href="../media/future.en.vtt">VTT</a> · <a href="../media/future.en.json">JSON</a> · <a href="../data/plans/future.en.json">Storyboard</a></p>
 <video controls playsinline preload="none" width="270" poster="../media/future.en.jpg" src="../media/future.en.mp4"></video>
 
 <hr />
-<p><a href="../en/index.html">Back to overview</a></p><button class="complete-button" data-complete="05" aria-pressed="false">Mark mission complete</button>
+<p><a href="../en/index.html">Workshop overview</a></p><button class="complete-button" data-complete="05" aria-pressed="false">Mark mission complete</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>Independent educational workshop. Not affiliated with or endorsed by NASA. Model availability and App controls may vary. All visuals are illustrations; time and geometry are simplified.</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

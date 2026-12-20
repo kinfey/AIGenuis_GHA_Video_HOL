@@ -1,97 +1,45 @@
-# MOONSHOT：用 GitHub Copilot App 组建 AI 视频制作团队
+# AI 视频工作室：从创意到自动化工作流
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-> 从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。
+**在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。**
 
-你是 Moonshot 视频工作室的制片。导演、科学编辑、动效设计师、配音师与质检员，今天由你和 Copilot 一起协作。目标不是学会每行代码，而是把想法变成能验收的作品。
+先用一句话提出需求，再创建两个技能，让 Copilot 根据你的反馈编写分镜脚本、录制旁白、制作动画并配上字幕。最后，用 Video Studio 制作一部以 2046 年为背景的喜剧短片。
 
-**[GitHub Pages](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/zh-CN/)** · **[GitHub](https://github.com/kinfey/AIGenuis_GHA_Video_HOL)** · **[Slides](docs/slides/README.md)** · **[Evidence](docs/evidence/production.json)**
+## 开始之前
 
-## AI Genius PowerPoint / 三語簡報 / 三语课件
+请预留 60 分钟，其中包括环境配置时间。你需要一个 GitHub 账号、Copilot 使用权限、网络连接和约 2 GB 的可用磁盘空间。在单独的浏览器中阅读 `main` 分支上的指南或工作坊网站。在实验 1 中选择 **Add from URL**，从 `production-engine` 创建一个工作树。五个实验共用这个工作树，只需安装一次依赖项。
 
-Each presentation contains 31 slides. The generated AI Genius PowerPoints are in
-[`ppt/`](ppt/README.md), with editable technical diagrams, first-party product marks,
-real experiment screenshots, presenter notes and native fade transitions.
-The original template and classification metadata are retained.
+分镜脚本会发送给你选择的模型，旁白文本会发送给 EdgeTTS。请使用公开资料。调用模型可能会消耗你套餐中的额度。如果配置环境超过 10 分钟，请对照下方的示例继续练习。
 
-每種語言 31 頁；新版 AI Genius PPTX 位於 `ppt/`，包含官方產品標誌、圖表與實驗截圖。
-每种语言 31 页；新版 AI Genius PPTX 位于 `ppt/`，包含官方产品标志、图表与实验截图。
+| # | Lab | 分钟 | 检查结果 |
+|---|---|---|---|
+| 01 | [环境检查](labs/01-environment-check/README.zh-CN.md) | 10 | 检查工具 |
+| 02 | [首次发射：试用一条提示词](labs/02-first-launch/README.zh-CN.md) | 8 | 观察 Copilot 如何工作 |
+| 03 | [太空科普：创建视频制作技能](labs/03-science-engine/README.zh-CN.md) | 20 | 审核并翻译分镜脚本 |
+| 04 | [用电影镜头讲述探月任务：选择风格](labs/04-cinematic-mission/README.zh-CN.md) | 12 | 合并两个章节 |
+| 05 | [地球之外的生活：运行 Video Studio](labs/05-space-life-2046/README.zh-CN.md) | 10 | 运行动态工作流 |
 
-| Language | Download PowerPoint | Browser presentation |
-|---|---|---|
-| English | [PPTX](ppt/moonshot.en.pptx?raw=true) | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.en.html) |
-| 简体中文 | [PPTX](ppt/moonshot.zh-CN.pptx?raw=true) | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-CN.html) |
-| 繁體中文 | [PPTX](ppt/moonshot.zh-TW.pptx?raw=true) | [31 slides](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/slides/moonshot.zh-TW.html) |
+## 你将制作什么
 
-## 开课前与一小时边界
+你将把两个各 30 秒的章节合成一部短片，介绍航天器如何抵达月球，以及假设要在月球着陆，过程会是怎样的。Artemis II 是一次飞掠月球的任务。登月情节和 2046 年的故事均为虚构。
 
-五站合计 **60 分钟（10＋8＋17＋15＋10）**。第 1 站包含安装与检查；首次下载系统工具、慢速网络或账号审批无法保证十分钟完成。讲师应准备已下载的安装程序及仓库压缩包；未就绪者在第 10 分钟切换“观摩预制成品”，不把安装等待偷偷移到课外。
+Copilot 帮你编写脚本。项目用代码绘制场景，并将旁白与原创配乐混音。技能保存在 `.github/skills/`，视频保存在 `work/`。下方的示例已提前渲染好。
 
-**需要**：GitHub 账号、可用 Copilot 方案或已批准模型供应商、Gemini 4 Neon 权限、Git、Python 3.11+、Node.js 22.19+、ffmpeg/ffprobe、Chrome/Chromium、网络及约 2 GB 空间。App 与 CLI/SDK 可能需要分别确认 GitHub 登录；Microsoft 365 不是视频实验的前提。模型调用消耗方案额度，可用性因账号而异。
+## 预渲染示例
 
-**学员全程使用 GitHub Copilot App**：打开仓库／文件夹、选模型、贴 Prompt、检查文件、批准经审查的命令、在内置浏览器播放。文中的命令交给 App 代理执行，不要求另开外部终端。Python、ffmpeg 和 Hyperframes 是本机工具，不是 App 内置视频模型。
+[在浏览器中播放示例](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/zh-CN/#screening)
 
-
-| # | Lab | min | Role |
-|---|---|---:|---|
-| 01 | [任务控制室：准备工作](labs/01-mission-control/README.zh-CN.md) | 10 | 制片／环境管理 |
-| 02 | [第一次发射：一个 Prompt](labs/02-first-launch/README.zh-CN.md) | 8 | 导演／模型协作 |
-| 03 | [让科学上船：三语视频引擎](labs/03-science-engine/README.zh-CN.md) | 17 | 科学编辑／工程师／配音 |
-| 04 | [电影感任务：借鉴 NASA](labs/04-cinematic-mission/README.zh-CN.md) | 15 | 美术指导／音乐／剪辑 |
-| 05 | [2046：太空生活脑洞](labs/05-space-life-2046/README.zh-CN.md) | 10 | 编剧／总验收 |
-
-## 交付与能力边界
-
-- 四种剪辑 × 三种语言：12 支 30 秒、540×960、24 fps MP4，含真实 EdgeTTS 语音、烧录字幕及 SRT/VTT。
-- 可编辑分镜、真实 Gemini SDK 草稿、原创程序插画动画、原创程序配乐、检查报告与三语课件。
-- Gemini 4 Neon 负责规划、代码和分镜；不能将“返回代码”称为原生文生视频。必须实际执行工具才能交付 MP4。
-- 参考片是 **Artemis II 绕月而非登月**。本实验为虚构登月，数天压缩为 30 秒，距离不按比例。真空不传声，旁白和音乐是非场景音。
-- NASA 影片仅供链接参考，不下载其配乐，不逐镜复制，不用 NASA 标志，不代表官方背书。NASA 频道中的第三方音乐不自动属于公有领域。
-
-
-## 可播放交付物
-
-[直接打开示范，不需要本机工具](https://kinfey.github.io/AIGenuis_GHA_Video_HOL/zh-CN/#screening)
-
-| Cut | English | zh-CN | zh-TW |
+| MP4 | English | 简体中文 | 繁體中文 |
 |---|---|---|---|
 | baseline | [MP4](docs/media/baseline.en.mp4) | [MP4](docs/media/baseline.zh-CN.mp4) | [MP4](docs/media/baseline.zh-TW.mp4) |
 | science | [MP4](docs/media/science.en.mp4) | [MP4](docs/media/science.zh-CN.mp4) | [MP4](docs/media/science.zh-TW.mp4) |
 | cinematic | [MP4](docs/media/cinematic.en.mp4) | [MP4](docs/media/cinematic.zh-CN.mp4) | [MP4](docs/media/cinematic.zh-TW.mp4) |
 | future | [MP4](docs/media/future.en.mp4) | [MP4](docs/media/future.zh-CN.mp4) | [MP4](docs/media/future.zh-TW.mp4) |
 
-## Rebuild
-
-```bash
-npm ci
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python engine/render.py --project all --lang all
-.venv/bin/python tools/build_curriculum.py
-.venv/bin/python tools/build_site.py
-npm test
-npm run check
-npm run serve
-```
-
-Windows: `python3` → `py -3`; `.venv/bin/python` → `.venv\Scripts\python.exe`.
-
-## Sources / 简体中文
-
-- [GitHub Copilot App quickstart](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app)
-- [GitHub Copilot SDK](https://github.com/github/copilot-sdk)
-- [Hyperframes](https://github.com/heygen-com/hyperframes)
-- [EdgeTTS](https://github.com/rany2/edge-tts)
-- [NASA Moon facts](https://science.nasa.gov/moon/facts/)
-- [NASA Artemis II mission](https://www.nasa.gov/mission/artemis-ii/)
-- [NASA media usage guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/)
-- [NASA reference film](https://www.youtube.com/watch?v=Ke6XX8FHOHM)
-
-
 ## License
 
 Original code, teaching text, illustrations and procedural score: [MIT](LICENSE).
-Noto subset: SIL OFL, see `engine/assets/OFL.txt`. Dependencies retain their own licenses.
+Noto subset: SIL OFL, see [OFL.txt](engine/assets/OFL.txt). Dependencies retain their own licenses.
 NASA and GitHub names identify referenced products/agencies; no endorsement is implied.
 Official product marks retain their owners' rights; see [product-mark sources](docs/assets/brands/SOURCES.md).

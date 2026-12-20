@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="From one prompt to a reproducible, explainable multimedia application.">
-<meta name="theme-color" content="#070b10"><title>Mission control: get ready · MOONSHOT</title>
+<meta name="description" content="Build a 60-second lunar science recap in GitHub Copilot App.">
+<meta name="theme-color" content="#070b10"><title>Environment check · MOONSHOT</title>
 <link rel="icon" href="../assets/moon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
@@ -12,43 +12,36 @@
 <nav class="navlinks" aria-label="Main"><a href="index.html#missions">The missions</a><a href="index.html#screening">Screening room</a>
 <a href="index.html#resources">Resources</a><div class="language" aria-label="Language"><a href="../en/lab-01.html" lang="en" aria-current="page" >EN</a><a href="../zh-CN/lab-01.html" lang="zh-CN" >简</a><a href="../zh-TW/lab-01.html" lang="zh-TW" >繁</a></div></nav></div></header>
 <main id="main" class="wrap lesson-grid">
-<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" aria-current=page>01 / Mission control: get ready</a><a href="lab-02.html" >02 / First launch: one prompt</a><a href="lab-03.html" >03 / Science aboard: the video engine</a><a href="lab-04.html" >04 / A cinematic mission: learning from NASA</a><a href="lab-05.html" >05 / 2046: life beyond Earth</a></aside>
-<article class="prose"><h1>01 · Mission control: get ready</h1>
-<p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../en/index.html">Back to overview</a></p>
-<p><strong>10 minutes · Producer / environment</strong></p>
-<h2>Mission objective</h2>
-<p>Create a working production folder, understand App/model/tool responsibilities, and check prerequisites.</p>
-<h2>Step by step</h2>
+<aside class="lesson-sidebar"><div class="tag">MISSION LOG / 60 MIN</div><a href="index.html">Mission overview ↗</a><a href="lab-01.html" aria-current=page>01 / Environment check</a><a href="lab-02.html" >02 / First launch: try one prompt</a><a href="lab-03.html" >03 / Science aboard: create a production skill</a><a href="lab-04.html" >04 / A cinematic mission: choose a style</a><a href="lab-05.html" >05 / Life beyond Earth: run Video Studio</a></aside>
+<article class="prose"><h1>01 · Environment check</h1>
+<p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
+<p><strong>10 minutes · Find out what’s installed and choose a model before you start making videos.</strong></p>
+<p><strong>Session 1: create your workshop worktree.</strong> Keep this guide open in a separate browser. The <code>main</code> branch contains the guides and examples. You’ll work from <code>production-engine</code>, which contains the tools without the walkthrough.</p>
 <ol>
-<li><strong>Minutes 0–2 | Sign in.</strong> Install GitHub Copilot App from the <a href="https://github.com/features/ai/github-app">official download page</a>. Open it and choose <strong>Sign in to GitHub</strong>. Complete browser authorization; never paste tokens into chat. Already installed? Continue.</li>
-<li><strong>Minutes 2–4 | Connect the project.</strong> Start a session using <strong>Add GitHub repository</strong>, or use <strong>Open local folder</strong> for the extracted archive. Start at the repository root, not just this lab's subfolder.</li>
-<li><strong>Minutes 4–7 | Inventory tools.</strong> Paste the prompt below. Review proposed commands before approving. macOS can use Homebrew, Windows winget, and Linux its package manager; the agent must detect the actual OS instead of copying another platform's commands.</li>
-<li><strong>Minutes 7–9 | Install project dependencies.</strong> Have the App run the recipe below. On Windows use <code>py -3</code> and <code>.venv\Scripts\python.exe</code>; on macOS/Linux use <code>.venv/bin/python</code>. Shell activation is unnecessary. Microsoft package proxy routes are already configured.</li>
-<li><strong>Minutes 9–10 | Find the controls.</strong> Locate chat, the model picker, permission prompts, files/changes, and the built-in browser. Confirm <code>gemini-4-neon</code> using the SDK model list. If unavailable, record that and use the examples; do not silently relabel another model.</li>
+<li>Sign in to <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>. Below the prompt box, select <strong>Computer</strong>, then open the <strong>Chat</strong> or repository menu.</li>
+<li>Choose <strong>Add from URL</strong>, paste <code>https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git</code> and wait for the repository to open. If you’ve already added it, select <code>AIGenuis_GHA_Video_HOL</code> instead.</li>
+<li>Open <strong>Worktree</strong> below the prompt box. Under <strong>Where to work</strong>, turn on <strong>New worktree</strong>. Select <strong>Branch</strong>, search for <code>production-engine</code> and select it instead of <code>main</code>. If it’s missing, check the repository URL and ask the workshop host before continuing.</li>
+<li>Check that the selector shows <strong>Worktree production-engine</strong> before sending the prompt below. The App creates your own branch from this starting point, so its name may change. Review <code>.github/github-app.yml</code> and the <code>environment-check</code> skill before deciding whether to trust them.</li>
 </ol>
-<pre><code class="language-bash">npm ci
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python engine/doctor.py
-node engine/director.mjs --list
+<p>Keep this worktree open for all five labs. When a lab asks for a fresh session, save your notes outside the worktree and send <a href="https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands"><code>/clear</code></a> on its own. It clears the conversation, not your installed tools or files. Don’t create another worktree, fork the chat or use <code>/spawn</code>.</p>
+<h2>Send this in Copilot</h2>
+<pre><code class="language-text">Run the environment-check skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.
 </code></pre>
-<p>Do not grant unrestricted approval to the entire computer. Dependency installation contacts package services; the SDK sends public storyboard text; EdgeTTS sends narration text. Do not include private media, secrets, or unauthorized voices.</p>
-<h2>Paste into Copilot App</h2>
-<pre><code class="language-text">Act as our video studio's production assistant. First inspect the OS, Python, Node.js, Git, ffmpeg/ffprobe, Chrome and Copilot CLI without changing anything. Propose the minimum installation plan. At the repository root, use the Microsoft sources in .npmrc and requirements.txt, create .venv and install dependencies. Explain system installation and network transfers before execution; never expose credentials. Run doctor and the SDK model list and report whether Gemini 4 Neon is truly available. Do not claim checks passed without evidence.
-</code></pre>
-<h2>Key-step screenshot</h2>
-<p><img alt="Mission control: get ready" src="../assets/screenshots/lab-01.en.png" /></p>
-<p>This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.</p>
-<h2>Acceptance checklist</h2>
+<ol>
+<li>Read the report. <strong>Missing</strong> means a tool wasn't found. <strong>Needs attention</strong> means a check failed or a version is incompatible. <strong>Not checked</strong> means you still need to verify access.</li>
+<li>Review the proposed commands. Approve only the changes you want, then ask Copilot to refresh the report.</li>
+<li>Allow the model check if you're ready to connect to Copilot. Choose Gemini 4 Neon if available, or pick another model from the SDK list. The App's model picker is separate.</li>
+<li>To test narration, let Copilot send “The Moon orbits Earth.” to EdgeTTS. Check <strong>EdgeTTS connectivity</strong> in the refreshed report. <strong>Ready</strong> means FFmpeg detected audible audio, not just that the package is installed.</li>
+</ol>
+<h2>Check your result</h2>
 <ul>
-<li>[ ] All local doctor checks are true, or observation mode is explicitly recorded.</li>
-<li>[ ] Locate model selection, files, permissions, and browser.</li>
-<li>[ ] Explain: humans define and accept; models plan; tools execute.</li>
+<li>[ ] Open <code>work/model.txt</code> and confirm it contains the model ID you chose.</li>
+<li>[ ] Run <code>/skills</code>. The only project skill should be <code>environment-check</code>. If you see <code>produce-video</code>, the workshop README or a <code>labs/</code> folder, check that you started from the clean <code>production-engine</code> branch.</li>
 </ul>
-<h2>If you get stuck</h2>
-<p>ffmpeg missing from PATH: restart the App after installation. npm 404: the registry route ends in <code>/npm/</code>; PyPI uses <code>/pypi/simple</code>. SDK authentication: inspect App GitHub sign-in and CLI/SDK status. Not ready at minute 10? Use the website examples.</p>
+<h2>If you're stuck</h2>
+<p>If the model list is empty, check your Copilot CLI sign-in. If you’re still blocked at minute 10, follow along with the pre-rendered examples in the remaining labs.</p>
 <hr />
-<p><a href="lab-02.html">Next mission</a></p><button class="complete-button" data-complete="01" aria-pressed="false">Mark mission complete</button>
+<p><a href="../en/lab-02.html">Next lab</a></p><button class="complete-button" data-complete="01" aria-pressed="false">Mark mission complete</button>
 <p id="progress-count" aria-live="polite"></p></article></main>
 <footer class="site-footer"><div class="wrap footer-row"><p>Independent educational workshop. Not affiliated with or endorsed by NASA. Model availability and App controls may vary. All visuals are illustrations; time and geometry are simplified.</p><a class="mono" href="https://github.com/kinfey/AIGenuis_GHA_Video_HOL">GITHUB ↗</a></div></footer>
 </body></html>

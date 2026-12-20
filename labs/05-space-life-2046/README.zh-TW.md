@@ -1,59 +1,75 @@
-# 05 · 2046：太空生活腦洞
+# 05 · 地球以外的生活：執行 Video Studio
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [返回總覽](../../README.zh-TW.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [工作坊總覽](../../README.zh-TW.md)
 
-**10 分鐘 · 編劇／總驗收**
+**10 分鐘 · 使用 Video Studio 的動態工作流程預覽、修改並算繪一部 30 秒的短片。**
 
-## 任務目標
+繼續使用 **production-engine** 工作樹。Video Studio 使用你在實作 1 選取的 SDK 模型（`work/model.txt`）。本實作用 Video Studio 取代 `produce-video`，不需要實作 3 和 4 的技能。
 
-用同一引擎講述 2046 年的幽默太空日常，保留科學約束並完成總交付。
+## 開啟 Video Studio
 
-## 逐步操作
-
-1. **0–2 分鐘｜編劇室開門。** 以 2026 年為故事基準，二十年後是 **2046**。貼下方 Prompt，把目標觀眾設定為一般家庭，採用「咖啡不准逃跑」的生活喜劇，而非技術預言。
-2. **2–4 分鐘｜標記事實與想像。** 開啟 `content/plans/future.*.json`：月面低重力仍會落地；軌道站的微重力是另一個場景。地月光程約 1.3 秒是單程、不含網路處理；基地、溫室和生活方式是假想。不要說二十年後必然實現。
-3. **4–7 分鐘｜完成最後一片。** 讓 SDK 生成 future 草稿、審稿，再渲染你選的語言。三語成品可直接比較；時間允許再現場重製全部語言。回看旁白、低重力跳躍與太空咖啡的場景切換。
-4. **7–9 分鐘｜製片人交付。** 執行 `npm run check`；確認 12 支 MP4、字幕、分鏡、來源與簡報連結可開啟。開啟網站，檢查手機直式畫面與語言切換。若是個人分支作品，應另存，不覆寫課程示範。
-5. **9–10 分鐘｜一句話回顧。** 每隊說明：「我們不只叫模型做影片，而是建立了＿＿可驗收的製作流程。」給作品一個標題，並列一個仍需真人審核的風險。將勾選進度清單保存於瀏覽器；它是本機紀錄，不會上傳。
-
-```bash
-npm run plan -- --project future --lang zh-TW
-.venv/bin/python engine/render.py --project future --lang zh-TW
-npm run check
-```
-
-課後延伸（不計入 60 分鐘）：加入真實授權素材、改寫場景、替換聲音供應商、以 CI 批次渲染。不能把這些延伸列為一小時必做要求。
-
-
-## 貼到 Copilot App 的 Prompt
+下載 [Video Studio](../../docs/assets/video-studio.zip)，不必解壓縮。將下方的 `PATH_TO_ZIP` 替換為下載檔案的完整路徑，然後在 Copilot 中傳送提示。
 
 ```text
-你是科幻喜劇編劇。以 2026 年為起點，為 2046 年太空生活製作 30 秒 9:16 三語短片，使用現有 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 流程。六鏡各五秒，包含密封咖啡、月球跳躍、溫室、地月通話延遲與地球晚安。明確區分軌道微重力與月面低重力，將假想技術標成科幻，旁白與字幕同源，音樂使用原創。真正輸出影片並檢查，不只寫企劃。
+開啟本機 ZIP 檔案 "PATH_TO_ZIP"。確認 video-studio 中只有 extension.mjs、workflow.mjs、server.mjs 和 index.html。說明每個檔案的用途，等我檢閱並核准後再安裝或執行。
+
+我核准後，將這四個檔案直接解壓縮到目前工作樹的 .github/extensions/video-studio/ 下。若已有的版本不同，請先徵得我的同意，將原版本備份到 work/ 後再取代。不要修改引擎。
+
+重新載入擴充功能。確認 video-studio 畫布和 video-production 動態工作流程已註冊，然後在目前的工作階段中開啟 Video Studio。不要開始製作影片。
 ```
 
-## 關鍵步驟截圖
+只有在你信任此擴充功能時才核准安裝。
 
-![2046：太空生活腦洞](../../docs/assets/screenshots/lab-05.zh-TW.png)
+## 找出動態工作流程
 
-下圖是本工作坊實際產物與檢查頁的瀏覽器截圖，不是模擬的 Copilot App 介面。App 的按鈕位置會隨版本變動；以官方入門文件與本機介面為準。
+Copilot 動態工作流程就在Copilot 剛安裝的擴充功能中。開啟 `.github/extensions/video-studio/extension.mjs`，找到 `defineWorkflow()`。它定義了 `video-production` 工作流程。檔案結尾的 `joinSession()` 會向 Copilot 註冊工作流程和畫布。
 
-## 驗收清單
+開啟同一個目錄下的 `workflow.mjs`，找到 `produce()`。它呼叫 `engine/director.mjs` 撰寫分鏡腳本，用 `engine/shotlist.py` 產生預覽，等你核准後才呼叫 `engine/render.py`。
 
-- [ ] 2046 被標記為科幻，不是未來保證。
-- [ ] 觀眾能分清月球低重力與軌道微重力。
-- [ ] 五站學習成果、三語素材與總交付清單都能開啟。
+你透過畫布與工作流程互動。`index.html` 顯示分鏡腳本和操作按鈕。`server.mjs` 將你的要求、修改意見和審閱決定傳給工作流程。
 
-## 卡關時
+選擇語言。若要沿用實作 4 的風格，請在**風格檔案**輸入 `work/style.md`，選取**載入風格**。也可以輸入其他 `.md` 或 `.txt` 檔案相對於專案根目錄的路徑，或留空。啟動前請核對內容。Copilot 會收到故事、參考資料和載入的風格指示。
 
-故事塞不進 30 秒：縮成一個笑點、六個短句，不延長鏡頭掩蓋問題。科學與幽默衝突時，保留笑點但標記幻想；不要犧牲基本科學事實。
+本例請在**動畫**選取 `future`，將下方提示貼到**你的故事**。若使用自己的故事，請選取**自動比對**，並在**參考資料**補充腳本需要的事實。
 
-## 可播放交付物
+## 在 Video Studio 中輸入
 
-[MP4](../../docs/media/future.zh-TW.mp4) · [SRT](../../docs/media/future.zh-TW.srt) · [VTT](../../docs/media/future.zh-TW.vtt) · [Metadata](../../docs/media/future.zh-TW.json) · [Storyboard](../../content/plans/future.zh-TW.json)
+```text
+製作一支 30 秒的喜劇短片，描述 2046 年的生活。開場是一杯在軌道上漂浮的密封咖啡，接著依序呈現在月球上跳躍、溫室，以及和地球通話時的延遲。用「晚安，地球。」收尾。請清楚說明故事純屬虛構。
+```
+
+選取**啟動工作流程**。在 Copilot 撰寫分鏡腳本初稿時，跟著反白顯示的步驟查看進度。也可以選取對話方塊上方的 **Workflows** 查看執行情況。
+
+如果沒有符合的動畫，選取**取消**後修改故事，或選取**請 Copilot 加入動畫**，允許它修改 `engine/player.js`、`engine/director.mjs` 和 `engine/render.py` 以支援新動畫。等 Copilot 確認已在 `engine/animations.json` 中註冊後，選取**重新整理動畫清單**，選取新的 ID 並重新啟動。這不代表核准算繪。
+
+在**審閱**時播放無聲預覽，對照六個鏡頭的時間、標題、旁白和字幕。只有選取**確認並算繪**後，工作流程才會將最新版旁白傳給 EdgeTTS 配音。
+
+讀完六個鏡頭，在**你想修改什麼？**中輸入：
+
+```text
+請把開場白改成一個笑話，講我還沒喝上一口，咖啡就飄走了。其他五個鏡頭保持不變。
+```
+
+選取**送出修改意見**，比較兩個版本。選取**確認並算繪**來製作影片，或選取**取消**來停止執行，不算繪影片。
+
+核准後，工作流程會執行 `engine/render.py` 產生旁白和影片，然後檢查成品。畫布顯示**完成**時，播放 MP4 並開啟 SRT 或 VTT 字幕檔。
+
+## 檢查結果
+
+- [ ] 聽聽修改後的台詞。確認咖啡在軌道上漂浮，太空人在月球上跳起來後會落回月面。如果換個故事，工作流程中的哪些部分還能重複使用？
+
+## 遇到問題時
+
+如果無法開啟 Video Studio，請確認四個擴充功能檔案直接位於 `.github/extensions/video-studio/` 下，且工作樹中有 `engine/shotlist.py`。重新載入擴充功能。若模型遺失或無法使用，請依實作 1 的步驟選取可用模型，再重新整理畫布。
+
+如果無法算繪，請觀看下方範例。它的開場和結尾與這次的要求不同。
+
+## 預先算繪的範例
+
+[MP4](../../docs/media/future.zh-TW.mp4) · [SRT](../../docs/media/future.zh-TW.srt) · [VTT](../../docs/media/future.zh-TW.vtt) · [JSON](../../docs/media/future.zh-TW.json) · [Storyboard](../../content/plans/future.zh-TW.json)
 
 <video controls playsinline preload="none" width="270" poster="../../docs/media/future.zh-TW.jpg" src="../../docs/media/future.zh-TW.mp4"></video>
 
-
 ---
 
-[返回總覽](../../README.zh-TW.md)
+[工作坊總覽](../../README.zh-TW.md)

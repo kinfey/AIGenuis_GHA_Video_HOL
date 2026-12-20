@@ -1,59 +1,75 @@
-# 05 · 2046: life beyond Earth
+# 05 · Life beyond Earth: run Video Studio
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Back to overview](../../README.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Workshop overview](../../README.md)
 
-**10 minutes · Writer / final acceptance**
+**10 minutes · Use Video Studio to preview, revise and render a 30-second story with a dynamic workflow.**
 
-## Mission objective
+Continue in your **production-engine** worktree. Video Studio uses the SDK model you chose in Lab 1 (`work/model.txt`). It replaces `produce-video` for this lab and doesn’t require either skill from Labs 3 and 4.
 
-Tell an amusing story about 2046 while preserving science boundaries and completing acceptance.
+## Open Video Studio
 
-## Step by step
-
-1. **Minutes 0–2 | Writers' room.** The story baseline is 2026; twenty years later is **2046**. Paste the prompt and choose a family-friendly “coffee, stay in your cup” comedy, not a technology forecast.
-2. **Minutes 2–4 | Fact versus fiction.** Inspect the future storyboards. Lunar low gravity still makes you land; orbital microgravity belongs to a different scene. About 1.3 seconds is one-way Earth–Moon light time, excluding network processing. The base, greenhouse and lifestyle are speculative.
-3. **Minutes 4–7 | Final cut.** Generate/review a future SDK draft, then render your selected language. Compare the three completed examples; rebuild all if time allows. Inspect the coffee/low-gravity scene transitions.
-4. **Minutes 7–9 | Producer acceptance.** Run `npm run check`. Open 12 MP4s, subtitles, storyboards, provenance and teaching-deck links. Check the mobile portrait layout and language switches. Save personal edits separately from the course baseline.
-5. **Minutes 9–10 | One-sentence debrief.** Each team completes “We did not just ask for video; we built a ___ production process.” Name the film and one remaining human-review risk. Browser checklist progress stays local; it is not uploaded.
-
-```bash
-npm run plan -- --project future --lang en
-.venv/bin/python engine/render.py --project future --lang en
-npm run check
-```
-
-After-class extensions are not part of the 60-minute requirement: licensed footage, new scenes, a different speech service, or CI batch rendering.
-
-
-## Paste into Copilot App
+Download [Video Studio](../../docs/assets/video-studio.zip). Leave the ZIP file compressed. Replace `PATH_TO_ZIP` below with the full path to the downloaded file and send the prompt in Copilot.
 
 ```text
-Act as a science-fiction comedy writer. Starting from 2026, create a 30-second, three-language 9:16 story about space life in 2046 with our Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK engine. Six five-second scenes: sealed coffee, lunar hopping, greenhouse, communication delay, goodnight Earth. Distinguish orbital microgravity from lunar low gravity, label speculative technology as fiction, keep captions/narration aligned, and use original music. Actually render and inspect the output, not just a proposal.
+Open the local ZIP at "PATH_TO_ZIP". Check that video-studio contains only extension.mjs, workflow.mjs, server.mjs and index.html. Show me what the files do and ask me to review and approve them before installing or running anything.
+
+After I approve, extract those files directly into .github/extensions/video-studio/ in this worktree. If an existing version differs, ask before replacing it and back it up under work/ first. Leave the engine unchanged.
+
+Reload extensions. Confirm that the video-studio canvas and the video-production dynamic workflow are registered, then open Video Studio in this session. Don’t start a video.
 ```
 
-## Key-step screenshot
+Only approve installation if you trust the extension.
 
-![2046: life beyond Earth](../../docs/assets/screenshots/lab-05.en.png)
+## Find the dynamic workflow
 
-This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.
+The Copilot dynamic workflow is part of the extension Copilot just installed. Open `.github/extensions/video-studio/extension.mjs` and find `defineWorkflow()`. It defines `video-production`. At the bottom of the file, `joinSession()` registers the workflow and the canvas with Copilot.
 
-## Acceptance checklist
+Open `workflow.mjs` in the same folder and find `produce()`. It calls `engine/director.mjs` to draft the storyboard and `engine/shotlist.py` to preview it. It waits for your approval before calling `engine/render.py`.
 
-- [ ] 2046 is explicitly fiction, not a promise.
-- [ ] Viewers can distinguish lunar low gravity and orbital microgravity.
-- [ ] All five stations, localized assets and final delivery links are accessible.
+The canvas is the part you interact with. `index.html` displays the storyboard and controls. `server.mjs` passes your request, revisions and approval to the workflow.
 
-## If you get stuck
+Choose your language. To reuse Lab 4’s style, enter `work/style.md` in **Style file** and select **Load style**. You can use another `.md` or `.txt` path relative to the project root or leave it blank. Check the text before starting. Copilot receives the story, any source notes and the loaded style.
 
-Too much story? Keep one joke and six short sentences rather than extending shots. If humor conflicts with science, label fantasy instead of compromising basic facts.
+For this example, select `future` under **Animation** and paste the prompt below into **Your story**. For your own story, choose **Find a match** and add any facts you want the script to use under **Source notes**.
 
-## Playable deliverables
+## Enter this in Video Studio
 
-[MP4](../../docs/media/future.en.mp4) · [SRT](../../docs/media/future.en.srt) · [VTT](../../docs/media/future.en.vtt) · [Metadata](../../docs/media/future.en.json) · [Storyboard](../../content/plans/future.en.json)
+```text
+Create a 30-second comedy about life in 2046. Start with a sealed coffee cup in orbit, then show a lunar hop, a greenhouse and a delay in calling Earth. End with “Goodnight, Earth.” Make it clear this is fiction.
+```
+
+Select **Start workflow**. Follow the highlighted steps as Copilot drafts the storyboard. You can also select **Workflows** above the chat box to follow the run.
+
+If no animation matches, choose **Cancel** to change your brief or **Ask Copilot to add animation** to let Copilot extend `engine/player.js`, `engine/director.mjs` and `engine/render.py` for a new programmed animation. Once Copilot confirms it’s registered in `engine/animations.json`, select **Refresh animations**, choose the new ID and start again. This doesn’t approve the video.
+
+During **Review**, play the silent preview and compare the animation with the six shots. Each shot shows its timing, title, narration and caption. Only **Approve and render** sends the latest narration to EdgeTTS for voiceover.
+
+Read all six shots. Enter the following prompt in **What would you change?**
+
+```text
+Make the opening line a joke about my coffee floating away before I can drink it. Keep the other five shots the same.
+```
+
+Select **Request revision** and compare the two versions. Choose **Approve and render** to make the video or **Cancel** to stop without rendering.
+
+After you approve, the workflow runs `engine/render.py` to generate the voiceover and video, then checks the result. When the canvas shows **Ready**, play the MP4 and open the SRT or VTT subtitles.
+
+## Check your result
+
+- [ ] Listen for your revised line. Check that coffee floats in orbit and the astronaut lands after jumping on the Moon. Which parts of the workflow could you reuse for a different story?
+
+## If you're stuck
+
+If Video Studio won’t open, check that the four extension files are directly inside `.github/extensions/video-studio/` and that your worktree includes `engine/shotlist.py`. Reload the extension. If the model is missing or unavailable, use Lab 1 to choose an available model and refresh the canvas.
+
+If you can’t render the video, watch the example below. Its opening and closing lines differ from your request.
+
+## Pre-rendered examples
+
+[MP4](../../docs/media/future.en.mp4) · [SRT](../../docs/media/future.en.srt) · [VTT](../../docs/media/future.en.vtt) · [JSON](../../docs/media/future.en.json) · [Storyboard](../../content/plans/future.en.json)
 
 <video controls playsinline preload="none" width="270" poster="../../docs/media/future.en.jpg" src="../../docs/media/future.en.mp4"></video>
 
-
 ---
 
-[Back to overview](../../README.md)
+[Workshop overview](../../README.md)

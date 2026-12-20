@@ -109,7 +109,17 @@ def verify(static=False):
                 check(cues.startswith("WEBVTT") and cues.count(" --> ") == 6
                       and "00:00:30.000" in cues, f"{name} has six VTT cues ending at 30 seconds")
 
+    with ZipFile(DOCS / "assets/video-studio.zip") as bundle:
+        for file in ("extension.mjs", "server.mjs", "workflow.mjs", "index.html"):
+            path = f"video-studio/{file}"
+            check(bundle.read(path) == (ROOT / ".github/extensions" / path).read_bytes(),
+                  f"Lab 5 download matches {path}")
     for lang in LANGS:
+        copy = json.loads((ROOT / f"content/{lang}.json").read_text())
+        request = copy["labs"][1]["prompt"]
+        for number, prompt in ((2, request), (3, f"{copy['comparison']['prefix']} {request}")):
+            check(f">{prompt}\n</code>" in (DOCS / lang / f"lab-{number:02}.html").read_text(),
+                  f"{lang} lab {number} uses the comparison request")
         for index in range(1, 6):
             check((DOCS / lang / f"lab-{index:02}.html").exists(), f"{lang} lab {index} is published")
             shot = DOCS / "assets/screenshots" / f"lab-{index:02}.{lang}.png"
@@ -132,6 +142,13 @@ def verify(static=False):
             check(local.is_relative_to(DOCS.resolve()) and local.exists(),
                   f"Local link resolves: {path.relative_to(DOCS)} → {url}")
     for lang, filename in (("en","README.md"),("zh-CN","README.zh-CN.md"),("zh-TW","README.zh-TW.md")):
+        for number, path in ((3, "03-science-engine/produce-video"), (4, "04-cinematic-mission/reference-style")):
+            folder, name = path.split("/")
+            lab = ROOT / "labs" / folder
+            prompt = (lab / f"prompt.{lang}.txt").read_text()
+            guide = (lab / filename).read_text()
+            check(prompt.endswith((ROOT / "content/skills" / f"{name}.md").read_text()) and f"```text\n{prompt}```" in guide,
+                  f"{lang} lab {number} includes the complete {name} skill")
         check((ROOT / filename).exists(), f"{lang} root README exists")
         for folder in (ROOT / "labs").iterdir():
             if folder.is_dir():
@@ -144,7 +161,8 @@ def verify(static=False):
         if folder.is_dir():
             check((folder / "README.md").read_text() == (folder / "README.en.md").read_text(),
                   f"Default guide in {folder.name} is English")
-    check(sum((10, 8, 17, 15, 10)) == 60, "Five documented timeboxes sum to sixty minutes")
+    minutes = json.loads((ROOT / "content/workshop.json").read_text())["minutes"]
+    check(len(minutes) == 5 and sum(minutes) == 60, "Five documented timeboxes sum to sixty minutes")
     report["passed"] = not failures
     report["failures"] = failures
     evidence = DOCS / "evidence"

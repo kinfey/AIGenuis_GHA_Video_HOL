@@ -2,281 +2,314 @@
   "languages": {
     "en": {
       "name": "English",
-      "title": "MOONSHOT: Build an AI video team with GitHub Copilot App",
-      "tagline": "From one prompt to a reproducible, explainable multimedia application.",
-      "intro": "You are the producer of Moonshot Studio. Work with Copilot as director, science editor, motion designer, voice producer, and quality engineer. You do not need to understand every line of code: you do need to define and inspect a real deliverable.",
+      "title": "AI Video Studio: From Creative Ideas to Automated Workflows",
+      "tagline": "Build a 60-second lunar science recap in GitHub Copilot App.",
+      "intro": "Start with a one-line request. Then create two skills that turn your feedback into a storyboard, voiceover, animation and subtitles. Use Video Studio to make a comedy set in 2046.",
       "titles": [
-        "Mission control: get ready",
-        "First launch: one prompt",
-        "Science aboard: the video engine",
-        "A cinematic mission: learning from NASA",
-        "2046: life beyond Earth"
+        "Environment check",
+        "First launch: try one prompt",
+        "Science aboard: create a production skill",
+        "A cinematic mission: choose a style",
+        "Life beyond Earth: run Video Studio"
       ],
       "roles": [
-        "Producer / environment",
-        "Director / model collaboration",
-        "Science editor / engineer / voice",
-        "Art director / score / editing",
-        "Writer / final acceptance"
+        "Check your tools",
+        "Watch Copilot work",
+        "Approve and translate a storyboard",
+        "Join two chapters",
+        "Run a dynamic workflow"
       ],
-      "goal": "Mission objective",
-      "steps": "Step by step",
-      "prompt": "Paste into Copilot App",
-      "check": "Acceptance checklist",
-      "trouble": "If you get stuck",
-      "shot": "Key-step screenshot",
-      "shotnote": "This is a real browser capture of this workshop's outputs and inspection page, not a mock Copilot App interface. App controls can move between releases; use the official quickstart and the interface on your machine.",
-      "outputs": "Playable deliverables",
-      "next": "Next mission",
-      "home": "Back to overview",
+      "setup": "## Before you start\n\nAllow 60 minutes, including setup. Use a local GitHub Copilot App session with a GitHub account, Copilot access, an internet connection and about 2 GB of free space. Read the guides on `main` or the workshop website in a separate browser. In Lab 1, choose **Add from URL** and create one worktree from `production-engine`. Use that worktree for all five labs so you only install dependencies once.\n\nYour storyboard goes to the selected model and your narration goes to EdgeTTS. Use public material. Model calls can use your plan allowance. If setup takes more than ten minutes, follow along with the examples below.",
+      "overview": "## What you'll make\n\nJoin two 30-second chapters to explain how a spacecraft reaches the Moon and how a hypothetical landing would work. Artemis II is a flyby. The landing and the 2046 story are fictional.\n\nCopilot helps you write the script. The project draws programmed scenes and mixes the voiceover with the original score. Save your skills in `.github/skills/` and your videos in `work/`. The examples below are pre-rendered.",
+      "outputs": "Pre-rendered examples",
+      "browse": "Play the examples in your browser",
+      "next": "Next lab",
+      "home": "Workshop overview",
       "time": "minutes",
-      "browse": "Open the completed example without local tools",
-      "setup": "## Before class and the one-hour boundary\n\nThe five stations total **60 minutes (10 + 8 + 17 + 15 + 10)**. Station 1 includes installation/checking. First-time operating-system downloads, slow networks, and account approvals cannot be guaranteed to finish in ten minutes. Instructors should provide downloaded installers and a repository archive. At minute 10, unready participants switch to the completed examples; do not hide installation time outside the schedule.\n\n**Required**: a GitHub account, an eligible Copilot plan or approved provider, access to Gemini 4 Neon, Git, Python 3.11+, Node.js 22.19+, ffmpeg/ffprobe, Chrome/Chromium, network access, and about 2 GB of free space. App and CLI/SDK sign-in may need separate confirmation. Microsoft 365 is not required for the video labs. Model requests use plan allowance; availability and cost depend on the account.\n\n**Everything learners do stays in GitHub Copilot App**: connect a repository/folder, choose a model, paste prompts, inspect files, approve reviewed commands, and play results in the built-in browser. The commands below are transparent recipes for the App's agent, not a requirement to use an external terminal. Python, ffmpeg, and Hyperframes are local tools, not a built-in App video model.\n",
-      "overview": "## Deliverables and capability boundaries\n\n- Four cuts × three languages: 12 real 30-second, 540×960, 24 fps MP4s, with EdgeTTS speech, burned-in captions, SRT, and VTT.\n- Editable storyboards, genuine Gemini SDK drafts, original illustrated programmatic animation, an original procedural score, inspection evidence, and three-language teaching decks.\n- Gemini 4 Neon plans, writes code, and edits storyboards here. Returning code is not native text-to-video generation. Tools must actually execute before an MP4 exists.\n- The reference is **Artemis II, a lunar flyby, not a landing**. Our landing is fictional; days are compressed into 30 seconds and distances are not to scale. Vacuum carries no sound; narration and music are non-diegetic.\n- The NASA film is linked for reference only. We do not download its score, copy its shot sequence, use NASA insignia, or imply endorsement. Third-party music does not become public domain by appearing on a NASA channel.\n",
+      "prompt": "Send this in Copilot",
+      "check": "Check your result",
+      "trouble": "If you're stuck",
+      "comparison": {
+        "prefix": "Use produce-video:",
+        "review": "Review the saved skill. Send `/skills reload`, then `/skills` separately. Confirm `produce-video` is listed. Reloading doesn’t require a commit or a new session.\n\n**Session 4: repeat the request.** Send `/clear` in the same worktree so the conversation about writing the skill isn’t included. Check `/skills`, use the same settings as Lab 2 and start the timer. Only the skill invocation changes.",
+        "measure": "Select a time in the browser canvas to preview that shot. Read the caption under **Shot** and the narration under **Voice**. Ask for changes, approve the latest version or cancel in chat. The preview is silent until you approve production.\n\nStop timing at the first result or failure. Fill in both columns outside the checkout. Count required approvals separately from help you gave when Copilot got stuck. One pair of runs shows what happened this time, not a guaranteed improvement.",
+        "header": "What happened?",
+        "plain": "Plain prompt",
+        "rows": [
+          "Tools used, in order",
+          "Asked for storyboard approval?",
+          "Narration and subtitles present?",
+          "Playable 30-second portrait MP4?",
+          "What did Copilot verify?",
+          "Extra interventions",
+          "Elapsed time"
+        ],
+        "reuse": "Reuse the skill for a science video"
+      },
       "labs": [
         {
-          "objective": "Create a working production folder, understand App/model/tool responsibilities, and check prerequisites.",
-          "body": "1. **Minutes 0–2 | Sign in.** Install GitHub Copilot App from the [official download page](https://github.com/features/ai/github-app). Open it and choose **Sign in to GitHub**. Complete browser authorization; never paste tokens into chat. Already installed? Continue.\n2. **Minutes 2–4 | Connect the project.** Start a session using **Add GitHub repository**, or use **Open local folder** for the extracted archive. Start at the repository root, not just this lab's subfolder.\n3. **Minutes 4–7 | Inventory tools.** Paste the prompt below. Review proposed commands before approving. macOS can use Homebrew, Windows winget, and Linux its package manager; the agent must detect the actual OS instead of copying another platform's commands.\n4. **Minutes 7–9 | Install project dependencies.** Have the App run the recipe below. On Windows use `py -3` and `.venv\\Scripts\\python.exe`; on macOS/Linux use `.venv/bin/python`. Shell activation is unnecessary. Microsoft package proxy routes are already configured.\n5. **Minutes 9–10 | Find the controls.** Locate chat, the model picker, permission prompts, files/changes, and the built-in browser. Confirm `gemini-4-neon` using the SDK model list. If unavailable, record that and use the examples; do not silently relabel another model.\n\n```bash\nnpm ci\npython3 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt\n.venv/bin/python engine/doctor.py\nnode engine/director.mjs --list\n```\n\nDo not grant unrestricted approval to the entire computer. Dependency installation contacts package services; the SDK sends public storyboard text; EdgeTTS sends narration text. Do not include private media, secrets, or unauthorized voices.\n",
-          "prompt": "Act as our video studio's production assistant. First inspect the OS, Python, Node.js, Git, ffmpeg/ffprobe, Chrome and Copilot CLI without changing anything. Propose the minimum installation plan. At the repository root, use the Microsoft sources in .npmrc and requirements.txt, create .venv and install dependencies. Explain system installation and network transfers before execution; never expose credentials. Run doctor and the SDK model list and report whether Gemini 4 Neon is truly available. Do not claim checks passed without evidence.",
+          "objective": "Find out what’s installed and choose a model before you start making videos.",
+          "before": "**Session 1: create your workshop worktree.** Keep this guide open in a separate browser. The `main` branch contains the guides and examples. You’ll work from `production-engine`, which contains the tools without the walkthrough.\n\n1. Sign in to [GitHub Copilot App](https://github.com/features/ai/github-app). Below the prompt box, select **Computer**, then open the **Chat** or repository menu.\n2. Choose **Add from URL**, paste `https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git` and wait for the repository to open. If you’ve already added it, select `AIGenuis_GHA_Video_HOL` instead.\n3. Open **Worktree** below the prompt box. Under **Where to work**, turn on **New worktree**. Select **Branch**, search for `production-engine` and select it instead of `main`. If it’s missing, check the repository URL and ask the workshop host before continuing.\n4. Check that the selector shows **Worktree production-engine** before sending the prompt below. The App creates your own branch from this starting point, so its name may change. Review `.github/github-app.yml` and the `environment-check` skill before deciding whether to trust them.\n\nKeep this worktree open for all five labs. When a lab asks for a fresh session, save your notes outside the worktree and send [`/clear`](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) on its own. It clears the conversation, not your installed tools or files. Don’t create another worktree, fork the chat or use `/spawn`.",
+          "prompt": "Run the environment-check skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.",
+          "body": "1. Read the report. **Missing** means a tool wasn't found. **Needs attention** means a check failed or a version is incompatible. **Not checked** means you still need to verify access.\n2. Review the proposed commands. Approve only the changes you want, then ask Copilot to refresh the report.\n3. Allow the model check if you're ready to connect to Copilot. Choose Gemini 4 Neon if available, or pick another model from the SDK list. The App's model picker is separate.\n4. To test narration, let Copilot send “The Moon orbits Earth.” to EdgeTTS. Check **EdgeTTS connectivity** in the refreshed report. **Ready** means FFmpeg detected audible audio, not just that the package is installed.",
           "checks": [
-            "All local doctor checks are true, or observation mode is explicitly recorded.",
-            "Locate model selection, files, permissions, and browser.",
-            "Explain: humans define and accept; models plan; tools execute."
+            "Open `work/model.txt` and confirm it contains the model ID you chose.",
+            "Run `/skills`. The only project skill should be `environment-check`. If you see `produce-video`, the workshop README or a `labs/` folder, check that you started from the clean `production-engine` branch."
           ],
-          "troubles": "ffmpeg missing from PATH: restart the App after installation. npm 404: the registry route ends in `/npm/`; PyPI uses `/pypi/simple`. SDK authentication: inspect App GitHub sign-in and CLI/SDK status. Not ready at minute 10? Use the website examples."
+          "troubles": "If the model list is empty, check your Copilot CLI sign-in. If you’re still blocked at minute 10, follow along with the pre-rendered examples in the remaining labs."
         },
         {
-          "objective": "Preserve a low-constraint first attempt and distinguish a real video from code or advice.",
-          "body": "1. **Minutes 0–1 | Choose the director.** Select **Gemini 4 Neon** in the App model picker. If the account lacks access, stop that model request and record the reason.\n2. **Minutes 1–3 | Give only the idea.** Paste the exact original prompt below, without adding science, captions, or music constraints. Observe whether you receive code, advice, or an executable plan. Only an existing, playable MP4 counts as video.\n3. **Minutes 3–5 | Make it real.** If the agent has not executed anything, say: “Actually create an MP4 in this project, not just code. Local programmatic animation is acceptable. Save to work/first-attempt and do not call it native video generation.” If time is short, use the deterministic baseline recipe. The website baseline comes from that recipe; it is not misrepresented as native video from the raw prompt.\n4. **Minutes 5–7 | Keep evidence.** Play the output inside the App. Check 30 seconds, 9:16, and the first-person cockpit window. Preserve the actual response/model name. Record sound, journey time, orbit and landing issues under “observed / assumed / to verify.”\n5. **Minutes 7–8 | Review the cut.** Compare with the science example. Specify the next production brief: accurate public science, voice, captions, three languages, reproducibility. “Make it better” is not an acceptance criterion.\n\n```bash\n.venv/bin/python engine/render.py --project baseline --lang en\n```\n\nUse `zh-CN` or `zh-TW` for other languages. The original Chinese prompt is preserved verbatim as requested. English equivalent: “Create a 30-second, first-person animated rocket journey to a lunar landing in 9:16.”\n",
-          "prompt": "生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻",
+          "objective": "See how Copilot interprets a request when you don't tell it which tools to use.",
+          "before": "**Session 2: try the plain prompt.** Send `/clear` in the Lab 1 worktree. Confirm `work/model.txt` is still there before continuing. Keep the same App model, mode and permissions for both attempts. Leave the guide, examples and previous chats out of the session. Start a timer and send only this request.",
+          "prompt": "Create a 30-second, first-person animated rocket journey to a lunar landing in 9:16.",
+          "body": "Read Copilot's explanation and watch the tool calls. Which tools does it look for? Where does it hesitate or ask for help? Compare the command it ran with the file it opens. Did it make a video, write code or find a sample?\n\nRecord the time, tools, storyboard approval, narration, subtitles, playback, validation and number of times you helped. Stop timing before any follow-up. Record a failed attempt too. Keep your notes outside the checkout.",
           "checks": [
-            "Identify the real MP4 path, not only a success message.",
-            "Verify 30 seconds, 9:16, first person, and an honest generation label.",
-            "Identify at least two scientific or storytelling improvements."
+            "Play the new MP4. Look for a cockpit view, a portrait frame and a 30-second running time.",
+            "Note one decision you'd like Copilot to remember in Lab 3."
           ],
-          "troubles": "Only code? Ask the agent to execute rendering and inspect with ffprobe. Model unavailable or waiting over two minutes? Play the baseline, label the live attempt incomplete, and never fabricate a model record."
+          "troubles": "If you don’t get a playable video, try this after recording the first result:\n\n> Use engine/director.mjs with the original request, --project baseline, --lang en and my chosen model. Show me the storyboard. After approval, use engine/render.py --plan with --output-dir work/first-attempt. Check the MP4 and subtitles.\n\nIf that fails, play the example below in your browser. Don’t count the follow-up or example as the first result."
         },
         {
-          "objective": "Build a reproducible engine: storyboard → science review → voice → motion → localization.",
-          "body": "1. **Minutes 0–3 | Science edit.** Open `content/plans/science.*.json`: six five-second shots. Verify momentum, sideways orbital speed, coasting, average distance 384,400 km, silence in vacuum, and lunar gravity about 1/6 Earth. The lunar surface is not zero gravity. Sources are linked from the overview.\n2. **Minutes 3–6 | SDK orchestration.** Have the App run `npm run plan -- --project science --lang en`. Inspect the actual draft and provenance under `work/plans/`, line by line. The SDK makes storyboard editing callable; it does not generate pixels. The draft session has tools disabled and cannot operate the machine.\n3. **Minutes 6–9 | Trace production.** Open `director.mjs`, `render.py`, and `player.js`. Trace JSON → HTML Canvas → Hyperframes time seeking → per-shot EdgeTTS → FFmpeg five-second alignment/mixing. No line-by-line coding lecture is needed. Narration and captions share one text source.\n4. **Minutes 9–14 | Render/localize.** Run one language, then all three. Voices: Xiaoxiao for Simplified, HsiaoChen for Traditional, Aria for English. To use your new draft, review it and pass `--plan work/plans/science.en.json`; other languages need their own generated/reviewed drafts.\n5. **Minutes 14–17 | Quality check.** Play the beginning/end in every language. Inspect missing glyphs, caption safe area, cut-off speech, and long English. Run `npm run check`; inspect the same-name JSON for actual render/audio provenance. If full localization exceeds the timebox, render one language and inspect the three cached examples, explicitly noting what was not rebuilt live.\n\n```bash\n.venv/bin/python engine/render.py --project science --lang en\n.venv/bin/python engine/render.py --project science --lang all\n```\n\n**Responsibilities**: App = human workspace; SDK = repeatable model orchestration; Gemini = storyboard/code collaboration; Hyperframes = frames; EdgeTTS = synthetic voice; FFmpeg = timing, encoding and mixing. A free online speech endpoint is not a production service with an SLA.\n",
-          "prompt": "Act as science editor and video engineer. Use the existing Hyperframes + EdgeTTS + GitHub Copilot SDK engine to review the three science storyboards: six five-second shots, accurate astronomy for everyone, matched narration/captions, explicit time compression and non-scale geometry. Report your review, then use gemini-4-neon via SDK to make an English draft, review it and render it. Artemis II is not a landing; orbit and the lunar surface are not free of gravity. Actually deliver three-language MP4, SRT, VTT and provenance metadata.",
+          "objective": "Create a skill that always waits for your approval before turning a storyboard into a video.",
+          "before": "**Session 3: create the skill.** Finish the plain run and start a new session in the same `production-engine` worktree. Keep your Lab 1 setup and move the files from your first attempt outside the worktree.\n\nSend the entire block below as one message. Copilot creates only `SKILL.md`. The storyboard viewer, `engine/shotlist.py`, is already in the project alongside `engine/director.mjs`.",
+          "try": "Try the same request with the skill",
+          "prompt": "Create only .github/skills/produce-video/SKILL.md. Save everything from the first --- line to the end of this message exactly as written. Don’t run the skill. Explain each input and what happens if I leave it out.",
+          "body": "A storyboard lists what you'll see and hear in each scene. Read [NASA's Moon facts](https://science.nasa.gov/moon/facts/) and pick a fact to check in the draft.\n\n1. Send **Use produce-video to explain how a rocket reaches the Moon in English. Include this NASA fact: [paste your fact].** Check that Copilot chose `science`. Its six programmed scenes each last five seconds. Changing a caption won't change the animation.\n2. Ask for a clearer line about coasting with the engine off. Check the revision against your source and the visuals. Approve it, then listen for the new line and check its subtitle.\n3. Send **Use produce-video again. Explain orbit in everyday language. Keep the first cut and make English, Simplified Chinese and Traditional Chinese versions from the revised English copy.** Review all three storyboards before approving them.",
           "checks": [
-            "All three cuts are 30 seconds, 540×960, H.264 video plus AAC speech.",
-            "Captions match narration; translations are correct and equivalent.",
-            "Explain six science concepts and six component responsibilities."
+            "Compare the same scene in all three videos. Check for clipped speech and unreadable captions. Keep the revised English MP4 and its SRT and VTT files for Lab 4."
           ],
-          "troubles": "EdgeTTS 403: confirm the verified 7.4.2 dependency and connectivity; do not bypass access restrictions. If still blocked, use cached examples and record it. Long speech fails explicitly: shorten it, never truncate or substitute fake silence. Missing CJK: check the bundled Noto subset."
+          "troubles": "If rendering is still running at minute 38, use the examples below for comparison. If the skill isn't listed, check its folder name and the `name` and `description` at the top of `SKILL.md`. Save and reload again. If a line is too long, shorten it and review the new draft."
         },
         {
-          "objective": "Translate a reference into an actionable style brief and create an original cinematic cut.",
-          "body": "1. **Minutes 0–3 | Inspect the reference.** Open the [NASA film](https://www.youtube.com/watch?v=Ke6XX8FHOHM) in the App browser. Its title is *Artemis II to the Moon: Launch to Splashdown (NASA Mission Animation)*. It concerns a lunar flyby and return, not a landing. If playback is unavailable, discuss only verified metadata/mission facts, not imagined shots or music.\n2. **Minutes 3–5 | Art direction.** After personally watching, record timecodes, shot scale, mission chapters, caption space, and musical intensity. Record only observed details. This workshop independently chooses “chapter cards / cool HUD / quiet coasting / space at arrival”; it does not claim an exact reconstruction.\n3. **Minutes 5–8 | Rights review.** Paste the prompt. Keep fictional-landing and unofficial labels. `engine/render.py::score` synthesizes an original sine-wave chord/arpeggio cue. No original soundtrack is downloaded or melody copied. For external music, record title, author, license and source before publishing.\n4. **Minutes 8–12 | Rebuild.** Generate/review a cinematic SDK draft, then render three languages. The original music recedes at 10–15 seconds; narration remains intelligible. This is narrative sound, not sound travelling through space.\n5. **Minutes 12–15 | A/B review.** Compare science and cinematic in one language. Identify specific differences in chapters, pacing, framing, copy and sound. Save a style brief and record whether the reference was actually watched.\n\n```bash\nnpm run plan -- --project cinematic --lang en\n.venv/bin/python engine/render.py --project cinematic --lang all\n```\n\n**Evidence boundary**: this repository's production verified NASA oEmbed title/author and official media guidance. It does not claim a shot-by-shot or auditory analysis of the source. No source video/audio copy is included.\n",
-          "prompt": "Use NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM as a mission-animation reference for a three-language fictional 9:16 landing using Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK. First state whether you can actually watch/listen; if not, do not invent analysis. Translate observed chapters, pacing, framing and negative space into an independent style brief, not a shot-for-shot copy. Use this project's original score; never extract or copy the reference soundtrack. Artemis II is a flyby, not a landing. Deliver real videos and music provenance.",
+          "objective": "Turn a creative choice into reusable instructions, then join two chapters into a one-minute recap.",
+          "before": "In Lab 3, you chose what the narrator would say. Now you’ll decide how to phrase it and how much time to leave for music. You’ll reuse those choices in Lab 5.\n\n## Create a style skill\n\nCreate a new session on the **production-engine** branch. Leave **New worktree** off so you can use the files you made in Lab 3.\n\nWatch part of [NASA’s Artemis II animation](https://www.youtube.com/watch?v=Ke6XX8FHOHM). Note a timestamp and a detail you like. If you can’t play the video, use your own idea and tell Copilot it’s yours.\n\n[Artemis II](https://www.nasa.gov/mission/artemis-ii/) is a lunar flyby. The landing in your second chapter is fictional.\n\nSend the entire block below as one message. Copilot creates only `SKILL.md`.",
+          "prompt": "Create only .github/skills/reference-style/SKILL.md. Save everything from the first --- line to the end of this message exactly as written. Don’t run the skill. Explain each input and what happens if I leave it out.",
+          "body": "Review the saved file. Send these commands one at a time:\n\n```text\n/skills reload\n```\n\n```text\n/skills\n```\n\nCheck that both `reference-style` and `produce-video` appear in the list.\n\n## Choose your style\n\n```text\nUse reference-style with https://www.youtube.com/watch?v=Ke6XX8FHOHM. Ask me what I liked and what I’d change.\n```\n\nShare the moment you noted and explain why you liked it. For example, you might want a shorter line before arrival so you can hear the music. Review the instructions and ask for changes. Once you approve them, check that Copilot saved them in `work/style.md`.\n\n## Make the second chapter\n\n```text\nUse produce-video with the cinematic project and work/style.md. Continue my revised science chapter without repeating the introduction. Explain how the spacecraft slows down, imagine a lunar descent and show how lunar gravity affects an astronaut’s jump. Make English, Simplified Chinese and Traditional Chinese versions.\n```\n\nReview each storyboard before you approve it. Play the same shot in each video. Can you hear the difference your style choice made?\n\n## Join the two English chapters\n\nCheck that each English MP4 has matching SRT and VTT files. If either chapter is missing at minute 48, see **If you're stuck** below.\n\n```text\nRun engine/recap.py with my revised English science MP4 first and the new English cinematic MP4 second. If you find more than one version, ask me which to use. Use --output-dir work/recap. Open work/recap/recap.mp4.\n```",
           "checks": [
-            "No copied NASA footage, soundtrack, insignia, or implied endorsement.",
-            "Three cinematic cuts contain original music and clear narration.",
-            "The style brief separates observations, verified metadata, and original choices."
+            "Play across 00:30. Check that the story continues, the subtitles stay in sync and the music doesn't cover the voice. The recap should end at 01:00."
           ],
-          "troubles": "YouTube unavailable? Use verified metadata, official mission facts and independent art direction only. Music masking speech? Lower the music gain and remix, not just overall volume. Use cached A/B cuts while rendering."
+          "troubles": "If a chapter is missing, download the English MP4, SRT and VTT from [Lab 3](../03-science-engine/README.md) or the English Lab 4 examples below. Keep matching filenames together under `work/examples/` and tell Copilot which file to use. The examples repeat the launch. Label the recap as a timing example."
         },
         {
-          "objective": "Tell an amusing story about 2046 while preserving science boundaries and completing acceptance.",
-          "body": "1. **Minutes 0–2 | Writers' room.** The story baseline is 2026; twenty years later is **2046**. Paste the prompt and choose a family-friendly “coffee, stay in your cup” comedy, not a technology forecast.\n2. **Minutes 2–4 | Fact versus fiction.** Inspect the future storyboards. Lunar low gravity still makes you land; orbital microgravity belongs to a different scene. About 1.3 seconds is one-way Earth–Moon light time, excluding network processing. The base, greenhouse and lifestyle are speculative.\n3. **Minutes 4–7 | Final cut.** Generate/review a future SDK draft, then render your selected language. Compare the three completed examples; rebuild all if time allows. Inspect the coffee/low-gravity scene transitions.\n4. **Minutes 7–9 | Producer acceptance.** Run `npm run check`. Open 12 MP4s, subtitles, storyboards, provenance and teaching-deck links. Check the mobile portrait layout and language switches. Save personal edits separately from the course baseline.\n5. **Minutes 9–10 | One-sentence debrief.** Each team completes “We did not just ask for video; we built a ___ production process.” Name the film and one remaining human-review risk. Browser checklist progress stays local; it is not uploaded.\n\n```bash\nnpm run plan -- --project future --lang en\n.venv/bin/python engine/render.py --project future --lang en\nnpm run check\n```\n\nAfter-class extensions are not part of the 60-minute requirement: licensed footage, new scenes, a different speech service, or CI batch rendering.\n",
-          "prompt": "Act as a science-fiction comedy writer. Starting from 2026, create a 30-second, three-language 9:16 story about space life in 2046 with our Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK engine. Six five-second scenes: sealed coffee, lunar hopping, greenhouse, communication delay, goodnight Earth. Distinguish orbital microgravity from lunar low gravity, label speculative technology as fiction, keep captions/narration aligned, and use original music. Actually render and inspect the output, not just a proposal.",
+          "objective": "Use Video Studio to preview, revise and render a 30-second story with a dynamic workflow.",
+          "before": "Continue in your **production-engine** worktree. Video Studio uses the SDK model you chose in Lab 1 (`work/model.txt`). It replaces `produce-video` for this lab and doesn’t require either skill from Labs 3 and 4.\n\n## Open Video Studio\n\nDownload [Video Studio](../../docs/assets/video-studio.zip). Leave the ZIP file compressed. Replace `PATH_TO_ZIP` below with the full path to the downloaded file and send the prompt in Copilot.\n\n```text\nOpen the local ZIP at \"PATH_TO_ZIP\". Check that video-studio contains only extension.mjs, workflow.mjs, server.mjs and index.html. Show me what the files do and ask me to review and approve them before installing or running anything.\n\nAfter I approve, extract those files directly into .github/extensions/video-studio/ in this worktree. If an existing version differs, ask before replacing it and back it up under work/ first. Leave the engine unchanged.\n\nReload extensions. Confirm that the video-studio canvas and the video-production dynamic workflow are registered, then open Video Studio in this session. Don’t start a video.\n```\n\nOnly approve installation if you trust the extension.\n\n## Find the dynamic workflow\n\nThe Copilot dynamic workflow is part of the extension Copilot just installed. Open `.github/extensions/video-studio/extension.mjs` and find `defineWorkflow()`. It defines `video-production`. At the bottom of the file, `joinSession()` registers the workflow and the canvas with Copilot.\n\nOpen `workflow.mjs` in the same folder and find `produce()`. It calls `engine/director.mjs` to draft the storyboard and `engine/shotlist.py` to preview it. It waits for your approval before calling `engine/render.py`.\n\nThe canvas is the part you interact with. `index.html` displays the storyboard and controls. `server.mjs` passes your request, revisions and approval to the workflow.\n\nChoose your language. To reuse Lab 4’s style, enter `work/style.md` in **Style file** and select **Load style**. You can use another `.md` or `.txt` path relative to the project root or leave it blank. Check the text before starting. Copilot receives the story, any source notes and the loaded style.\n\nFor this example, select `future` under **Animation** and paste the prompt below into **Your story**. For your own story, choose **Find a match** and add any facts you want the script to use under **Source notes**.",
+          "prompt": "Create a 30-second comedy about life in 2046. Start with a sealed coffee cup in orbit, then show a lunar hop, a greenhouse and a delay in calling Earth. End with “Goodnight, Earth.” Make it clear this is fiction.",
+          "body": "Select **Start workflow**. Follow the highlighted steps as Copilot drafts the storyboard. You can also select **Workflows** above the chat box to follow the run.\n\nIf no animation matches, choose **Cancel** to change your brief or **Ask Copilot to add animation** to let Copilot extend `engine/player.js`, `engine/director.mjs` and `engine/render.py` for a new programmed animation. Once Copilot confirms it’s registered in `engine/animations.json`, select **Refresh animations**, choose the new ID and start again. This doesn’t approve the video.\n\nDuring **Review**, play the silent preview and compare the animation with the six shots. Each shot shows its timing, title, narration and caption. Only **Approve and render** sends the latest narration to EdgeTTS for voiceover.\n\nRead all six shots. Enter the following prompt in **What would you change?**\n\n```text\nMake the opening line a joke about my coffee floating away before I can drink it. Keep the other five shots the same.\n```\n\nSelect **Request revision** and compare the two versions. Choose **Approve and render** to make the video or **Cancel** to stop without rendering.\n\nAfter you approve, the workflow runs `engine/render.py` to generate the voiceover and video, then checks the result. When the canvas shows **Ready**, play the MP4 and open the SRT or VTT subtitles.",
           "checks": [
-            "2046 is explicitly fiction, not a promise.",
-            "Viewers can distinguish lunar low gravity and orbital microgravity.",
-            "All five stations, localized assets and final delivery links are accessible."
+            "Listen for your revised line. Check that coffee floats in orbit and the astronaut lands after jumping on the Moon. Which parts of the workflow could you reuse for a different story?"
           ],
-          "troubles": "Too much story? Keep one joke and six short sentences rather than extending shots. If humor conflicts with science, label fantasy instead of compromising basic facts."
+          "troubles": "If Video Studio won’t open, check that the four extension files are directly inside `.github/extensions/video-studio/` and that your worktree includes `engine/shotlist.py`. Reload the extension. If the model is missing or unavailable, use Lab 1 to choose an available model and refresh the canvas.\n\nIf you can’t render the video, watch the example below. Its opening and closing lines differ from your request."
         }
       ]
     },
     "zh-CN": {
       "name": "简体中文",
-      "title": "MOONSHOT：用 GitHub Copilot App 组建 AI 视频制作团队",
-      "tagline": "从一个 Prompt，到一个可复现、可解释、可交付的多媒体应用。",
-      "intro": "你是 Moonshot 视频工作室的制片。导演、科学编辑、动效设计师、配音师与质检员，今天由你和 Copilot 一起协作。目标不是学会每行代码，而是把想法变成能验收的作品。",
+      "title": "AI 视频工作室：从创意到自动化工作流",
+      "tagline": "在 GitHub Copilot App 中制作一部 60 秒的探月科普短片。",
+      "intro": "先用一句话提出需求，再创建两个技能，让 Copilot 根据你的反馈编写分镜脚本、录制旁白、制作动画并配上字幕。最后，用 Video Studio 制作一部以 2046 年为背景的喜剧短片。",
       "titles": [
-        "任务控制室：准备工作",
-        "第一次发射：一个 Prompt",
-        "让科学上船：三语视频引擎",
-        "电影感任务：借鉴 NASA",
-        "2046：太空生活脑洞"
+        "环境检查",
+        "首次发射：试用一条提示词",
+        "太空科普：创建视频制作技能",
+        "用电影镜头讲述探月任务：选择风格",
+        "地球之外的生活：运行 Video Studio"
       ],
       "roles": [
-        "制片／环境管理",
-        "导演／模型协作",
-        "科学编辑／工程师／配音",
-        "美术指导／音乐／剪辑",
-        "编剧／总验收"
+        "检查工具",
+        "观察 Copilot 如何工作",
+        "审核并翻译分镜脚本",
+        "合并两个章节",
+        "运行动态工作流"
       ],
-      "goal": "任务目标",
-      "steps": "逐步操作",
-      "prompt": "粘贴到 Copilot App 的 Prompt",
-      "check": "验收清单",
-      "trouble": "遇到问题",
-      "shot": "关键步骤截图",
-      "shotnote": "下图是本工作坊真实产物与检查页的浏览器截图，不是模拟的 Copilot App 界面。App 按钮位置随版本变化；以官方入门文档和本机界面为准。",
-      "outputs": "可播放交付物",
+      "setup": "## 开始之前\n\n请预留 60 分钟，其中包括环境配置时间。你需要一个 GitHub 账号、Copilot 使用权限、网络连接和约 2 GB 的可用磁盘空间。在单独的浏览器中阅读 `main` 分支上的指南或工作坊网站。在实验 1 中选择 **Add from URL**，从 `production-engine` 创建一个工作树。五个实验共用这个工作树，只需安装一次依赖项。\n\n分镜脚本会发送给你选择的模型，旁白文本会发送给 EdgeTTS。请使用公开资料。调用模型可能会消耗你套餐中的额度。如果配置环境超过 10 分钟，请对照下方的示例继续练习。",
+      "overview": "## 你将制作什么\n\n你将把两个各 30 秒的章节合成一部短片，介绍航天器如何抵达月球，以及假设要在月球着陆，过程会是怎样的。Artemis II 是一次飞掠月球的任务。登月情节和 2046 年的故事均为虚构。\n\nCopilot 帮你编写脚本。项目用代码绘制场景，并将旁白与原创配乐混音。技能保存在 `.github/skills/`，视频保存在 `work/`。下方的示例已提前渲染好。",
+      "outputs": "预渲染示例",
+      "browse": "在浏览器中播放示例",
       "next": "下一个实验",
-      "home": "返回总览",
+      "home": "工作坊概览",
       "time": "分钟",
-      "browse": "直接打开示范，不需要本机工具",
-      "setup": "## 开课前与一小时边界\n\n五站合计 **60 分钟（10＋8＋17＋15＋10）**。第 1 站包含安装与检查；首次下载系统工具、慢速网络或账号审批无法保证十分钟完成。讲师应准备已下载的安装程序及仓库压缩包；未就绪者在第 10 分钟切换“观摩预制成品”，不把安装等待偷偷移到课外。\n\n**需要**：GitHub 账号、可用 Copilot 方案或已批准模型供应商、Gemini 4 Neon 权限、Git、Python 3.11+、Node.js 22.19+、ffmpeg/ffprobe、Chrome/Chromium、网络及约 2 GB 空间。App 与 CLI/SDK 可能需要分别确认 GitHub 登录；Microsoft 365 不是视频实验的前提。模型调用消耗方案额度，可用性因账号而异。\n\n**学员全程使用 GitHub Copilot App**：打开仓库／文件夹、选模型、贴 Prompt、检查文件、批准经审查的命令、在内置浏览器播放。文中的命令交给 App 代理执行，不要求另开外部终端。Python、ffmpeg 和 Hyperframes 是本机工具，不是 App 内置视频模型。\n",
-      "overview": "## 交付与能力边界\n\n- 四种剪辑 × 三种语言：12 支 30 秒、540×960、24 fps MP4，含真实 EdgeTTS 语音、烧录字幕及 SRT/VTT。\n- 可编辑分镜、真实 Gemini SDK 草稿、原创程序插画动画、原创程序配乐、检查报告与三语课件。\n- Gemini 4 Neon 负责规划、代码和分镜；不能将“返回代码”称为原生文生视频。必须实际执行工具才能交付 MP4。\n- 参考片是 **Artemis II 绕月而非登月**。本实验为虚构登月，数天压缩为 30 秒，距离不按比例。真空不传声，旁白和音乐是非场景音。\n- NASA 影片仅供链接参考，不下载其配乐，不逐镜复制，不用 NASA 标志，不代表官方背书。NASA 频道中的第三方音乐不自动属于公有领域。\n",
+      "prompt": "在 Copilot 中发送以下提示词",
+      "check": "检查结果",
+      "trouble": "遇到问题时",
+      "comparison": {
+        "prefix": "请使用 produce-video：",
+        "review": "查看保存的技能。依次单独发送 `/skills reload` 和 `/skills`，确认列表中有 `produce-video`。重新加载无需提交或新建会话。\n\n**会话 4：重复请求。** 在同一工作树中发送 `/clear`，避免带入创建技能时的对话。用 `/skills` 检查技能，沿用实验 2 的设置并开始计时。只有调用技能的前缀不同。",
+        "measure": "在浏览器画布中选择时间，预览对应的镜头。查看“镜头”下的画面文字和“旁白”中的台词。在聊天中提出修改意见、批准最新版本或取消。批准制作前，预览没有声音。\n\n首次得到结果或失败时停止计时。在工作副本之外填写两列。正常审批与卡住时提供的帮助分开记录。一次对比只能说明这次的情况。",
+        "header": "观察项",
+        "plain": "只用提示词",
+        "rows": [
+          "工具和调用顺序",
+          "是否要求审核分镜脚本？",
+          "是否有旁白和字幕？",
+          "能否播放 30 秒竖屏 MP4？",
+          "Copilot 验证了什么？",
+          "额外干预次数",
+          "耗时"
+        ],
+        "reuse": "复用技能制作科普视频"
+      },
       "labs": [
         {
-          "objective": "建立可用的视频工作区，理解 App、模型和本机工具的分工，完成环境检查。",
-          "body": "1. **0–2 分钟｜登录。** 从 [官方下载页](https://github.com/features/ai/github-app) 安装 GitHub Copilot App，选择 **Sign in to GitHub** 完成浏览器授权，不把 Token 粘贴到对话。已安装则直接继续。\n2. **2–4 分钟｜连接仓库。** 在侧栏新增会话，通过 **Add GitHub repository** 获取本仓库，或用 **Open local folder** 打开解压的文件夹。必须从仓库根目录开始，不能仅打开本实验子目录。\n3. **4–7 分钟｜盘点工具。** 粘贴下面 Prompt，先审查命令再批准。macOS 可用 Homebrew，Windows 可用 winget，Linux 使用系统包管理器；代理必须按真实系统提出方案，不可照搬其他系统命令。\n4. **7–9 分钟｜安装项目依赖。** 让 App 执行以下配方。Windows 用 `py -3` 和 `.venv\\Scripts\\python.exe`；macOS/Linux 用 `.venv/bin/python`。无需激活 shell 虚拟环境。npm 和 PyPI 已配置 Microsoft 包代理。\n5. **9–10 分钟｜认识工作台。** 找到聊天区、模型选择、权限确认、文件／变更及内置浏览器。通过 SDK 模型列表确认 `gemini-4-neon`。不可用就明确记录并播放预制成品，不暗中替换模型。\n\n```bash\nnpm ci\npython3 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt\n.venv/bin/python engine/doctor.py\nnode engine/director.mjs --list\n```\n\n不要自动批准整台电脑的全部操作。下载依赖会连接包服务，SDK 会发送公开分镜，EdgeTTS 会发送旁白文字；不输入私人素材、密钥或未经授权的声音。\n",
-          "prompt": "你是视频工作室的制作助理。先只读检查系统、Python、Node.js、Git、ffmpeg/ffprobe、Chrome 和 Copilot CLI，再提出最小安装方案。从项目根目录使用 .npmrc 与 requirements.txt 的 Microsoft 源建立 .venv 并安装依赖。系统安装和网络传输前说明，不显示凭证。执行 doctor 和 SDK 模型列表，报告 Gemini 4 Neon 是否真实可用，不假装通过。",
+          "objective": "开始制作视频前，先检查已安装的工具并选择模型。",
+          "before": "**会话 1：创建工作树。** 在单独的浏览器中阅读指南。`main` 包含指南和示例。你将从 `production-engine` 开始，这个分支包含工具，不含教程。\n\n1. 登录 [GitHub Copilot App](https://github.com/features/ai/github-app)。在输入框下方选择 **Computer**，打开 **Chat** 或仓库菜单。\n2. 选择 **Add from URL**，粘贴 `https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git`，等待仓库打开。如果已添加，请直接选择 `AIGenuis_GHA_Video_HOL`。\n3. 打开输入框下方的 **Worktree**。在 **Where to work** 中开启 **New worktree**。选择 **Branch**，搜索并选择 `production-engine`，不要选 `main`。如果找不到，请核对仓库网址并联系主持人，确认后再继续。\n4. 发送下方提示词之前，确认选择器显示 **Worktree production-engine**。App 会从这个分支创建你的工作分支，因此分支名可能会变化。先查看 `.github/github-app.yml` 和 `environment-check` 技能，再决定是否信任它们。\n\n五个实验都使用这个工作树。需要新会话时，先把笔记保存在工作树之外，再单独发送 [`/clear`](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands)。这会清空对话，保留已安装的工具和文件。不要另建工作树、派生对话或使用 `/spawn`。",
+          "prompt": "运行 environment-check 技能。安装任何东西之前，先在 HTML 查看器中打开 work/setup.html 给我看。问我想安装哪些缺失的工具或组件。",
+          "body": "1. 阅读报告。**Missing** 表示未找到相应工具。**Needs attention** 表示检查失败或版本不兼容。**Not checked** 表示你还需要验证访问权限。\n2. 查看建议执行的命令。只批准你想做的更改，然后让 Copilot 刷新报告。\n3. 如果你准备好连接 Copilot，就允许运行模型检查。优先选择 Gemini 4 Neon；如果不可用，请从 SDK 列表中选择其他模型。App 中的模型选择器是独立的。\n4. 如需测试旁白，请允许 Copilot 将“The Moon orbits Earth.”发送到 EdgeTTS。在刷新后的报告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 检测到了可听的音频，而不仅是安装了软件包。",
           "checks": [
-            "doctor 本机项目全部 true，或明确标注观摩模式。",
-            "找到模型、文件、权限确认和浏览器。",
-            "理解人定目标并验收、模型规划、工具执行。"
+            "打开 `work/model.txt`，确认其中的模型 ID 与你选择的一致。",
+            "发送 `/skills`，确认项目技能只有 `environment-check`。如果看到 `produce-video`、工作坊 README 或 `labs/` 文件夹，请检查是否从干净的 `production-engine` 分支开始。"
           ],
-          "troubles": "ffmpeg 不可见：重启 App 加载 PATH。npm 404：源路径应以 `/npm/` 结尾；PyPI 用 `/pypi/simple`。SDK 登录失败：检查 App GitHub 登录和 CLI/SDK 状态。十分钟未就绪则观摩网站成品。"
+          "troubles": "如果模型列表为空，请检查你是否已登录 Copilot CLI。如果到了第 10 分钟仍无法继续，请在余下的实验中对照预渲染示例练习。"
         },
         {
-          "objective": "保留第一次低约束尝试，区分真实视频、代码与文字建议。",
-          "body": "1. **0–1 分钟｜选导演。** 在模型选择器选 **Gemini 4 Neon**。账号未授权时停止调用并保留原因。\n2. **1–3 分钟｜只给创意。** 原样粘贴下面 Prompt，不提前加入科学、字幕或配乐限制。观察模型给的是代码、建议还是可执行计划；只有存在且能播放的 MP4 才是视频。\n3. **3–5 分钟｜真正落地。** 若未执行，追问：“请在本项目实际制作 MP4，不只给代码；允许本机程序动画，保存到 work/first-attempt，不声称原生视频生成。”时间不足时执行下方确定性基准。网站 baseline 是该配方产物，不冒充原始 Prompt 的原生生成。\n4. **5–7 分钟｜保留证据。** 在 App 打开影片，检查 30 秒、9:16 与第一人称舷窗。保存真实回复和模型名称，用“观察／假设／待核实”记录声音、航程、轨道及降落问题。\n5. **7–8 分钟｜评片。** 与 science 预制片对比，提出下一版可验收要求：可信科普、旁白、字幕、三语、可复现。不只说“更好看”。\n\n```bash\n.venv/bin/python engine/render.py --project baseline --lang zh-CN\n```\n\n其他语言使用 `en` 或 `zh-TW`。第一次 Prompt 按需求保留原文；其余操作和后续 Prompt 已本地化。\n",
-          "prompt": "生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻",
+          "objective": "不指定工具，看看 Copilot 会如何理解你的需求。",
+          "before": "**会话 2：只用提示词。** 在实验 1 的工作树中发送 `/clear`。确认 `work/model.txt` 仍在，再继续。两次尝试使用相同的 App 模型、模式和权限。不要附加指南、示例或之前的对话。开始计时，只发送下面的请求。",
+          "prompt": "生成一段 30 秒的竖屏动画视频，画面比例为 9:16，以第一人称视角展现火箭从发射到登月的全过程。",
+          "body": "阅读 Copilot 的说明，观察它如何调用工具。它在找哪些工具？在哪些地方犹豫或向你求助？对照它执行的命令和打开的文件，看看它是制作了视频、编写了代码，还是找到了一个示例。\n\n在工作副本之外记录耗时、工具、分镜审批、旁白、字幕、播放情况、验证步骤和你提供帮助的次数。在追问前停止计时。失败也要记录。",
           "checks": [
-            "能指出真实 MP4 路径，不只依赖聊天成功描述。",
-            "30 秒、9:16、第一人称，标注生成方式。",
-            "提出至少两个科学或叙事修正。"
+            "播放新生成的 MP4。检查画面是否采用驾驶舱视角、是否为竖屏，时长是否为 30 秒。",
+            "记下一项你希望 Copilot 在实验 3 中记住的决定。"
           ],
-          "troubles": "只有代码：要求代理执行并用 ffprobe 检查。模型不可用或等待超过两分钟：看预制 baseline 并标记此次尝试未完成，不伪造调用记录。"
+          "troubles": "如果没有能播放的视频，记录首次结果后再发送：\n\n> 请用原始请求、--project baseline、--lang zh-CN 和我选定的模型运行 engine/director.mjs。先让我审核分镜脚本。我批准后，用 engine/render.py --plan 和 --output-dir work/first-attempt 渲染并检查 MP4 和字幕。\n\n如果仍然失败，请在浏览器中播放下方示例。不要把追问或示例计入首次结果。"
         },
         {
-          "objective": "建立分镜、科学审稿、语音、动画与三语输出的可复现引擎。",
-          "body": "1. **0–3 分钟｜科学审稿。** 打开 `content/plans/science.*.json`，六镜各五秒。核对动量守恒、横向入轨、熄火滑行、平均 384,400 km、真空不传声、月球重力约 1/6。月面不是零重力，来源见总览。\n2. **3–6 分钟｜SDK 编排。** 让 App 执行 `npm run plan -- --project science --lang zh-CN`，打开 `work/plans/` 的真实草稿与 provenance，逐句审核。SDK 是可调用的分镜编辑，不生成影像；草稿会话禁用工具，不能擅自操作电脑。\n3. **6–9 分钟｜查看流水线。** 打开 `director.mjs`、`render.py`、`player.js`，说明 JSON → HTML Canvas → Hyperframes 时间 seek → EdgeTTS 逐镜配音 → FFmpeg 五秒对齐与混音。不必逐行学代码；旁白和字幕使用同一文本源。\n4. **9–14 分钟｜渲染和本地化。** 先单语，再执行下方三语配方。简中 Xiaoxiao、繁中 HsiaoChen、英文 Aria。若使用新草稿，审核后执行 `--plan work/plans/science.zh-CN.json`；其他语言须分别生成并审稿。\n5. **14–17 分钟｜质检。** 每种语言播放开头和结尾，检查缺字、安全区、旁白截断、英文过长。执行 `npm run check`，查看影片同名 JSON 的引擎和声音来源。三语渲染超时则单语现场制作加三语预制片验收，明确哪些没有现场重制。\n\n```bash\n.venv/bin/python engine/render.py --project science --lang zh-CN\n.venv/bin/python engine/render.py --project science --lang all\n```\n\n**责任分工**：App 是人的工作台；SDK 是模型编排；Gemini 负责分镜与代码协作；Hyperframes 负责画面；EdgeTTS 负责合成语音；FFmpeg 负责时长、编码和混音。免费语音网络端点不等于有 SLA 的商业服务。\n",
-          "prompt": "你是科学编辑与视频工程师。使用现有 Hyperframes + EdgeTTS + GitHub Copilot SDK 引擎审核 science 三语分镜：六镜各五秒，可信天文科普，匹配旁白字幕，保留时间压缩与非比例标示。先列审核结果，再通过 SDK 使用 gemini-4-neon 生成简中草稿，审核后渲染。不能把 Artemis II 写成登月，不能说月面或轨道没有引力。实际交付三语 MP4、SRT、VTT 和来源 metadata。",
+          "objective": "创建一个技能，让 Copilot 等你批准分镜脚本后再制作视频。",
+          "before": "**会话 3：创建技能。** 完成只用提示词的尝试后，在同一个 `production-engine` 工作树中启动新会话。保留实验 1 的环境，把首次尝试生成的文件移到工作树之外。\n\n将下方整段内容作为一条消息发送。Copilot 只需创建 `SKILL.md`。项目中已有分镜预览工具 `engine/shotlist.py`，它与 `engine/director.mjs` 位于同一目录。",
+          "try": "使用技能重复请求",
+          "prompt": "只创建 .github/skills/produce-video/SKILL.md。从第一个单独占一行的 --- 开始，将直到消息末尾的内容原样保存。不要运行技能。说明每个输入项的用途以及省略时会怎样。",
+          "body": "分镜脚本列出每个场景中你会看到和听到的内容。阅读 [NASA 的月球知识介绍](https://science.nasa.gov/moon/facts/)，选一条事实，稍后用来核对初稿。\n\n1. 发送：**请使用 produce-video，用英语讲解火箭如何抵达月球。请加入这条 NASA 资料：[粘贴你选的事实]。** 确认 Copilot 选择了 `science`。这个项目用代码预设了六个场景，每个场景持续 5 秒。修改字幕不会改变动画。\n2. 请 Copilot 把发动机关闭后靠惯性滑行的那句旁白讲得更清楚。对照参考资料和画面检查修改稿。批准后，听听修改后的旁白，并核对相应的字幕。\n3. 发送：**请再次使用 produce-video，用日常用语解释什么是轨道。保留第一版成片，并根据修改后的英文文稿制作英语、简体中文和繁体中文三个版本。** 先审阅三个版本的分镜脚本，再批准制作。",
           "checks": [
-            "三语均为 30 秒、540×960、H.264 与 AAC。",
-            "旁白字幕同源，三语正确且等价。",
-            "说清六个科学概念和六个组件分工。"
+            "对比三部视频中的同一个场景。检查旁白是否被截断、字幕是否清晰易读。保留修改后的英语版 MP4 及对应的 SRT 和 VTT 字幕文件，供实验 4 使用。"
           ],
-          "troubles": "EdgeTTS 403：确认安装已验证的 7.4.2 并检查网络，不绕过权限；仍失败就用预制片并记录。旁白太长会明确失败，应缩短文字，不截断或伪造静音。中文方框：检查 engine/assets 的 Noto 字体。"
+          "troubles": "如果到第 38 分钟仍在渲染，请用下方示例进行比较。如果列表中没有这个技能，请检查技能文件夹的名称，以及 `SKILL.md` 顶部的 `name` 和 `description`。保存后重新加载。如果某句旁白太长，请缩短它并审阅新稿。"
         },
         {
-          "objective": "用可操作的美术语言借鉴参考，制作原创配乐与电影感登月短片。",
-          "body": "1. **0–3 分钟｜看参考。** 在 App 浏览器打开 [NASA 参考片](https://www.youtube.com/watch?v=Ke6XX8FHOHM)。标题是 *Artemis II to the Moon: Launch to Splashdown (NASA Mission Animation)*，内容主题是绕月与返航，不是登月。不能播放时只根据核实的标题和任务资料讨论，不假装看过镜头或听过音乐。\n2. **3–5 分钟｜写风格简报。** 学员实际观看后记录时间码、镜头尺度、任务章节、字幕留白和音乐强弱。只写真实观察。本项目独立选择“任务章节／冷色 HUD／安静滑行／抵达留白”，不声称精确重现原片。\n3. **5–8 分钟｜权利检查。** 粘贴 Prompt，保留“虚构登月／非 NASA 官方”。配乐由 `engine/render.py::score` 自行合成正弦波、和弦与琶音，不下载原音轨，不复制旋律。外部音乐须先记录作品、作者、许可和来源。\n4. **8–12 分钟｜重新制作。** 先用 SDK 生成 cinematic 草稿、审稿，再执行三语命令。电影版在 10–15 秒降低原创配乐，旁白保持清晰。音乐是叙事声音，不是真空中的现场声。\n5. **12–15 分钟｜A/B 评片。** 同语言对比 science 和 cinematic，从章节、节奏、镜头、文字、音乐五项说具体差异。保存 style brief，并记录参考片是否真正观看。\n\n```bash\nnpm run plan -- --project cinematic --lang zh-CN\n.venv/bin/python engine/render.py --project cinematic --lang all\n```\n\n**证据边界**：本仓库制作时核实了 NASA oEmbed 标题、作者及官方媒体规范，未声称逐镜或听觉分析原片；仓库没有原片影音副本。\n",
-          "prompt": "参考 NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM 的任务动画方向，用 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 制作三语 9:16 虚构登月片。先确认能否实际观看和聆听，不能就明说，不编造分析。把实际可观察的章节、节奏、镜头、留白写成独立 style brief，不逐镜复制。用项目原创配乐，不提取或复制原片音乐。Artemis II 是绕月不是登月。实际输出影片和音乐来源。",
+          "objective": "将你的创作偏好写成可复用的说明，再把两个章节合成一部一分钟的短片。",
+          "before": "在实验 3 中，你决定了旁白要说什么。现在，你要决定怎么说，以及给配乐留多少时间。实验 5 还会用到这些偏好。\n\n## 创建风格技能\n\n在 **production-engine** 分支上新建会话。保持 **New worktree** 关闭，这样就能继续使用实验 3 的文件。\n\n观看一段 [NASA 的 Artemis II 动画](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，记下你喜欢的一个细节和它出现的时间。如果无法播放，可以告诉 Copilot 你自己的想法，并说明这不是视频里的内容。\n\n[Artemis II](https://www.nasa.gov/mission/artemis-ii/) 是一次飞掠月球的任务。第二章中的登月情节是虚构的。\n\n将下方整段内容作为一条消息发送。Copilot 只需创建 `SKILL.md`。",
+          "prompt": "只创建 .github/skills/reference-style/SKILL.md。从第一个单独占一行的 --- 开始，将直到消息末尾的内容原样保存。不要运行技能。说明每个输入项的用途以及省略时会怎样。",
+          "body": "查看保存的文件。依次单独发送以下命令：\n\n```text\n/skills reload\n```\n\n```text\n/skills\n```\n\n确认列表中有 `reference-style` 和 `produce-video`。\n\n## 选择风格\n\n```text\n请使用 reference-style，参考 https://www.youtube.com/watch?v=Ke6XX8FHOHM 。问我喜欢哪些细节，想改哪些地方。\n```\n\n告诉 Copilot 你记下的时间和喜欢那个片段的原因。例如，你可以要求在抵达前缩短旁白，留出时间听配乐。审阅风格说明，提出修改意见。批准后，确认 Copilot 已将说明保存到 `work/style.md`。\n\n## 制作第二章\n\n```text\n请使用 produce-video，选择 cinematic 项目，按照 work/style.md 中的说明继续修改后的科普故事，不要重复开场白。解释飞船如何减速，设想一次月球着陆，并展示月球引力如何影响宇航员跳跃。制作英语、简体中文和繁体中文三个版本。\n```\n\n逐一审阅分镜脚本，再决定是否批准。播放三个版本中的同一个镜头。你能听出所选风格带来的变化吗？\n\n## 合并两个英语章节\n\n检查每个英语 MP4 是否都有配套的 SRT 和 VTT 文件。如果到第 48 分钟还缺少章节，请查看下方的解决方法。\n\n```text\n请运行 engine/recap.py，先用修改后的英语版 science MP4，再用新制作的英语版 cinematic MP4。如果找到多个版本，先问我用哪一个。使用 --output-dir work/recap。打开 work/recap/recap.mp4。\n```",
           "checks": [
-            "未使用原片音轨、画面、标志或暗示官方背书。",
-            "三语均有原创配乐且旁白清晰。",
-            "风格简报区分观察、已确认资料和原创设计。"
+            "从 00:30 前开始播放，看看两个章节如何衔接。检查故事是否连贯、字幕是否同步、配乐是否盖过旁白。短片应在 01:00 结束。"
           ],
-          "troubles": "YouTube 不可用：仅依标题、官方任务资料和独立创作方向继续。音乐盖旁白：降低配乐增益重新混音，不仅提高总音量。等待渲染时可用预制片评片。"
+          "troubles": "如果缺少章节，请从[实验 3 英语版](../03-science-engine/README.md)或[实验 4 英语版](../04-cinematic-mission/README.md)下载对应的 MP4、SRT 和 VTT。保留配套文件名，放在 `work/examples/`，告诉 Copilot 使用哪个文件。示例会重复发射场景，请标为时长测试示例。"
         },
         {
-          "objective": "用同一引擎讲述 2046 年太空日常，保持科学边界并完成总交付。",
-          "body": "1. **0–2 分钟｜开编剧会。** 故事以 2026 为基准，二十年后为 **2046**。粘贴 Prompt，面向家庭做“咖啡不准逃跑”的生活喜剧，不把它当技术预言。\n2. **2–4 分钟｜标事实与想象。** 打开 future 三语分镜：月面低重力仍会落地；轨道微重力是另一个场景。地月光程约 1.3 秒为单程、不含网络处理；基地、温室和生活方式为虚构。\n3. **4–7 分钟｜最后一片。** SDK 生成 future 草稿、审核后渲染所选语言。对比三语预制片，时间允许再全部重制；回看咖啡、跳跃及场景切换。\n4. **7–9 分钟｜制片交付。** 执行 `npm run check`，确认 12 支 MP4、字幕、分镜、来源和课件可打开。检查网站手机竖屏和语言切换。个人改作另存，不覆盖课程基准。\n5. **9–10 分钟｜一句话总结。** 每队说“我们不只叫模型做视频，而是建立了＿＿可验收的流程”，给作品命名，列一个仍需真人审核的风险。网页进度只存在本机，不上传。\n\n```bash\nnpm run plan -- --project future --lang zh-CN\n.venv/bin/python engine/render.py --project future --lang zh-CN\nnpm run check\n```\n\n课后延伸不计入一小时：授权素材、改场景、换声音服务、CI 批量渲染。这些不是课堂必做要求。\n",
-          "prompt": "你是科幻喜剧编剧。以 2026 为起点，为 2046 年太空生活制作 30 秒 9:16 三语短片，用现有 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 流程。六镜各五秒，包含密封咖啡、月球跳跃、温室、通话延迟和地球晚安。明确区分轨道微重力与月面低重力，假想科技标记为科幻，旁白字幕同源，音乐原创。真正输出并检查，不只写方案。",
+          "objective": "使用 Video Studio 的动态工作流预览、修改并渲染一部 30 秒的短片。",
+          "before": "继续使用 **production-engine** 工作树。Video Studio 使用你在实验 1 中选择的 SDK 模型（`work/model.txt`）。本实验用 Video Studio 代替 `produce-video`，不需要实验 3 和 4 的技能。\n\n## 打开 Video Studio\n\n下载 [Video Studio](../../docs/assets/video-studio.zip)，无需解压。将下方的 `PATH_TO_ZIP` 替换为下载文件的完整路径，然后在 Copilot 中发送提示。\n\n```text\n打开本地 ZIP 文件 \"PATH_TO_ZIP\"。确认 video-studio 中只有 extension.mjs、workflow.mjs、server.mjs 和 index.html。说明每个文件的用途，等我查看并批准后再安装或运行。\n\n我批准后，将这四个文件直接解压到当前工作树的 .github/extensions/video-studio/ 下。如果已有版本不同，请先征得我的同意，将原版本备份到 work/ 后再替换。不要修改引擎。\n\n重新加载扩展。确认 video-studio 画布和 video-production 动态工作流已注册，然后在当前会话中打开 Video Studio。不要开始制作视频。\n```\n\n只有在你信任此扩展时才批准安装。\n\n## 找到动态工作流\n\nCopilot 动态工作流就在Copilot 刚安装的扩展中。打开 `.github/extensions/video-studio/extension.mjs`，找到 `defineWorkflow()`。它定义了 `video-production` 工作流。文件末尾的 `joinSession()` 会向 Copilot 注册工作流和画布。\n\n打开同一目录下的 `workflow.mjs`，找到 `produce()`。它调用 `engine/director.mjs` 起草分镜脚本，用 `engine/shotlist.py` 生成预览，等你批准后才调用 `engine/render.py`。\n\n你通过画布与工作流交互。`index.html` 显示分镜脚本和操作按钮。`server.mjs` 将你的请求、修改意见和审批决定传给工作流。\n\n选择语言。要复用实验 4 的风格，请在**风格文件**中输入 `work/style.md`，选择**加载风格**。也可以输入其他 `.md` 或 `.txt` 文件相对于项目根目录的路径，或留空。启动前请核对内容。Copilot 会收到故事、参考资料和加载的风格说明。\n\n本例请在**动画**中选择 `future`，将下方提示粘贴到**你的故事**。如果使用自己的故事，请选择**自动匹配**，并在**参考资料**中补充脚本需要的事实。",
+          "prompt": "制作一部 30 秒的喜剧短片，讲述 2046 年的生活。开场是一杯在轨道上漂浮的密封咖啡，接着依次展示在月球上跳跃、温室和与地球通话时的延迟。用“晚安，地球。”收尾。请明确说明故事纯属虚构。",
+          "body": "选择**启动工作流**。在 Copilot 起草分镜脚本时，跟随高亮显示的步骤查看进度。也可以选择聊天框上方的 **Workflows** 查看运行情况。\n\n如果没有匹配的动画，选择**取消**后修改故事，或选择**请 Copilot 添加动画**，允许它修改 `engine/player.js`、`engine/director.mjs` 和 `engine/render.py` 以支持新动画。等 Copilot 确认已在 `engine/animations.json` 中注册后，选择**刷新动画列表**，选中新的 ID 并重新启动。这不代表批准渲染。\n\n在**审核**时播放无声预览，对照六个镜头的时间、标题、旁白和字幕。只有选择**确认并渲染**后，工作流才会将最新版旁白发送给 EdgeTTS 配音。\n\n读完六个镜头，在**你想修改什么？**中输入：\n\n```text\n请把开场白改成一个笑话，讲我还没喝上一口，咖啡就飘走了。其他五个镜头保持不变。\n```\n\n选择**提交修改意见**，比较两个版本。选择**确认并渲染**来制作视频，或选择**取消**来停止运行，不渲染视频。\n\n批准后，工作流会运行 `engine/render.py` 生成旁白和视频，然后检查成片。画布显示**完成**时，播放 MP4 并打开 SRT 或 VTT 字幕文件。",
           "checks": [
-            "2046 明确是科幻而非保证。",
-            "清楚区分月面低重力和轨道微重力。",
-            "五站成果、三语素材与总交付清单可打开。"
+            "听听修改后的台词。确认咖啡在轨道上漂浮，宇航员在月球上跳起后会落回月面。如果换个故事，工作流中的哪些部分还可以复用？"
           ],
-          "troubles": "故事太长：缩到一个笑点和六个短句，不擅自延长镜头。笑点与科学冲突时标记幻想，不牺牲基本事实。"
+          "troubles": "如果无法打开 Video Studio，请确认四个扩展文件直接位于 `.github/extensions/video-studio/` 下，且工作树中有 `engine/shotlist.py`。重新加载扩展。如果模型缺失或不可用，请按实验 1 的步骤选择可用模型，然后刷新画布。\n\n如果无法渲染，请观看下方示例。它的开场和结尾与本次要求不同。"
         }
       ]
     },
     "zh-TW": {
       "name": "繁體中文",
-      "title": "MOONSHOT：用 GitHub Copilot App 組建 AI 影片製作團隊",
-      "tagline": "從一個 Prompt，到一個可重製、可解釋、可交付的多媒體應用。",
-      "intro": "你是 Moonshot 影片工作室的製片。導演、科學編輯、動態設計師、配音師與品質把關者，今天由你與 Copilot 一起協作。目標不是學會每一行程式，而是把想法變成能驗收的作品。",
+      "title": "AI 影片工作室：從創意到自動化工作流程",
+      "tagline": "在 GitHub Copilot App 中製作一支 60 秒的探月科普短片。",
+      "intro": "先用一句話說出你的需求，再建立兩個技能，讓 Copilot 根據你的回饋撰寫分鏡腳本、錄製旁白、製作動畫並加上字幕。最後，用 Video Studio 製作一部以 2046 年為背景的喜劇短片。",
       "titles": [
-        "任務控制室：準備工作",
-        "第一次發射：一個 Prompt",
-        "讓科學上船：三語影片引擎",
-        "電影感任務：借鑑 NASA",
-        "2046：太空生活腦洞"
+        "環境檢查",
+        "首次發射：試用一則提示詞",
+        "太空科普：建立影片製作技能",
+        "用電影鏡頭呈現探月任務：選擇風格",
+        "地球以外的生活：執行 Video Studio"
       ],
       "roles": [
-        "製片／環境管理",
-        "導演／模型協作",
-        "科學編輯／工程師／配音",
-        "美術指導／音樂／剪輯",
-        "編劇／總驗收"
+        "檢查工具",
+        "觀察 Copilot 如何工作",
+        "審核並翻譯分鏡腳本",
+        "串接兩個章節",
+        "執行動態工作流程"
       ],
-      "goal": "任務目標",
-      "steps": "逐步操作",
-      "prompt": "貼到 Copilot App 的 Prompt",
-      "check": "驗收清單",
-      "trouble": "卡關時",
-      "shot": "關鍵步驟截圖",
-      "shotnote": "下圖是本工作坊實際產物與檢查頁的瀏覽器截圖，不是模擬的 Copilot App 介面。App 的按鈕位置會隨版本變動；以官方入門文件與本機介面為準。",
-      "outputs": "可播放交付物",
-      "next": "下一個實驗",
-      "home": "返回總覽",
+      "setup": "## 開始之前\n\n請預留 60 分鐘，包含設定環境的時間。你需要 GitHub 帳號、Copilot 使用權限、網路連線，以及約 2 GB 的可用磁碟空間。在另一個瀏覽器視窗閱讀 `main` 分支上的指南或工作坊網站。在實作 1 選擇 **Add from URL**，從 `production-engine` 建立一個工作樹。五個實作共用這個工作樹，只需安裝一次相依套件。\n\n分鏡腳本會傳送給你選擇的模型，旁白文字則會傳送給 EdgeTTS。請使用公開資料。呼叫模型可能會用到訂閱方案的額度。如果設定環境超過 10 分鐘，請搭配下方的範例繼續練習。",
+      "overview": "## 你將製作什麼\n\n你將把兩個各 30 秒的章節串成一支短片，介紹太空船如何抵達月球，以及假設要在月球上著陸，過程會是什麼樣子。Artemis II 是飛掠月球的任務。登月情節和 2046 年的故事都是虛構的。\n\nCopilot 會協助你撰寫腳本。專案會用程式繪製場景，並將旁白與原創配樂混音。技能儲存在 `.github/skills/`，影片則儲存在 `work/`。下方的範例都已事先算繪完成。",
+      "outputs": "預先算繪的範例",
+      "browse": "在瀏覽器中播放範例",
+      "next": "下一個實作",
+      "home": "工作坊總覽",
       "time": "分鐘",
-      "browse": "直接開啟示範，不需要本機工具",
-      "setup": "## 開課前與一小時界線\n\n正式五站共 **60 分鐘（10＋8＋17＋15＋10）**。第 1 站包含安裝／檢查；慢速網路、首次下載作業系統套件或帳號審批不能保證十分鐘完成。講師應提供已下載的安裝程式及本倉庫壓縮檔；未就緒者在第 10 分鐘切換「觀摩預製成品」，不要把安裝等待藏到課外。\n\n**需要**：GitHub 帳號、可用 Copilot 方案或已核准模型供應商、Gemini 4 Neon 權限、Git、Python 3.11+、Node.js 22.19+、ffmpeg/ffprobe、Chrome/Chromium、網路與約 2 GB 可用空間。App、CLI/SDK 可能需要各自確認 GitHub 登入；Microsoft 365 帳號不是影片實驗的前提。SDK 模型呼叫會消耗方案額度，配額與供應情況依帳號而異。\n\n**所有學員操作都在 GitHub Copilot App**：開啟倉庫／資料夾、選擇模型、貼 Prompt、檢視檔案、允許經審查的命令、在內建瀏覽器播放。以下命令是讓 App 的代理執行的透明配方，不要求另開外部終端。Python/ffmpeg/Hyperframes 是 App 使用的本機工具，不是 App 內建的影片模型。\n",
-      "overview": "## 交付與能力邊界\n\n- 四種剪輯 × 三種語言：12 支 30 秒、540×960、24 fps 的 MP4，含真正 EdgeTTS 語音、燒錄字幕，以及 SRT/VTT。\n- 可編輯分鏡 JSON、Gemini SDK 真實草稿、原創插畫程式動畫、原創程序配樂、檢查報告與三語簡報。\n- Gemini 4 Neon 在本實驗擔任規劃／程式／分鏡模型；沒有把「回覆程式碼」假稱為原生文字生成影片。App 能執行工具，才會得到 MP4。\n- 參考影片是 **Artemis II 繞月而非登月**；本實驗是虛構登月，數天縮成 30 秒、距離非比例。真空不傳聲，旁白與音樂是非場景音。\n- NASA 影片僅供連結參考；不下載其配樂、不逐鏡複製，不使用 NASA 標誌，不代表 NASA 背書。第三方音樂不能因出現在 NASA 頻道就視為公有領域。\n",
+      "prompt": "在 Copilot 中傳送以下提示詞",
+      "check": "檢查結果",
+      "trouble": "遇到問題時",
+      "comparison": {
+        "prefix": "請使用 produce-video：",
+        "review": "檢閱儲存的技能。依序分別傳送 `/skills reload` 和 `/skills`，確認清單中有 `produce-video`。重新載入不必提交或另開工作階段。\n\n**工作階段 4：重複要求。** 在同一個工作樹中傳送 `/clear`，避免帶入建立技能時的對話。用 `/skills` 檢查技能，沿用實作 2 的設定並開始計時。只有呼叫技能的前綴不同。",
+        "measure": "在瀏覽器畫布中選取時間，預覽對應的鏡頭。查看「鏡頭」下的畫面文字和「旁白」中的台詞。在對話中提出修改意見、核准最新版本或取消。核准製作前，預覽沒有聲音。\n\n首次得到結果或失敗時停止計時。在工作副本之外填寫兩欄。正常核准與卡住時提供的協助分開記錄。一次比較只能說明這次的情況。",
+        "header": "觀察項目",
+        "plain": "只用提示詞",
+        "rows": [
+          "工具與呼叫順序",
+          "是否要求檢閱分鏡腳本？",
+          "是否有旁白和字幕？",
+          "能否播放 30 秒直式 MP4？",
+          "Copilot 驗證了什麼？",
+          "額外介入次數",
+          "耗時"
+        ],
+        "reuse": "重用技能製作科普影片"
+      },
       "labs": [
         {
-          "objective": "建立可用的影片工作區，認識 App 與模型／本機工具的分工，完成環境檢查。",
-          "body": "1. **0–2 分鐘｜登入與工作區。** 從 [官方下載頁](https://github.com/features/ai/github-app) 安裝 GitHub Copilot App，開啟並選 **Sign in to GitHub**。完成瀏覽器授權，不把 Token 貼進聊天。已安裝者直接進入下一步。\n2. **2–4 分鐘｜連接素材。** 在側欄新增工作階段，選 **Add GitHub repository** 取得本倉庫，或選 **Open local folder** 開啟下載後解壓的資料夾。從倉庫根目錄開始，不能只開 `labs/01-mission-control`。\n3. **4–7 分鐘｜讓製作助理盤點。** 貼下方 Prompt。先讀取命令，再批准安裝。macOS 可用 Homebrew，Windows 可用 winget，Linux 可用系統套件管理器；App 必須依偵測到的系統提出方案，不能直接把 macOS 命令貼到 Windows。\n4. **7–9 分鐘｜安裝專案依賴。** 讓 App 執行下方配方。Windows 的 Python 請用 `py -3`，虛擬環境直呼 `.venv\\Scripts\\python.exe`；macOS/Linux 用 `.venv/bin/python`。不需要啟用 shell 的虛擬環境。npm 與 PyPI 已配置 Microsoft 套件代理來源。\n5. **9–10 分鐘｜認識團隊控制台。** 辨認聊天區、模型選擇器、權限確認、檔案／變更檢視及內建瀏覽器。用 `node engine/director.mjs --list` 確認 `gemini-4-neon`；沒有權限時明確記錄，改觀摩預製片，不能偷偷換模型卻沿用 Gemini 標籤。\n\n```bash\nnpm ci\npython3 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt\n.venv/bin/python engine/doctor.py\nnode engine/director.mjs --list\n```\n\n不要讓代理直接自動批准整台電腦的所有操作。下載依賴會連線套件服務，SDK 會送出公開分鏡文字，EdgeTTS 會送出旁白文字；不要輸入私人素材、密鑰或未授權聲音。\n",
-          "prompt": "你是我們影片工作室的製作助理。請先唯讀檢查目前系統、Python、Node.js、Git、ffmpeg/ffprobe、Chrome 與 Copilot CLI，再提出最少安裝方案。從專案根目錄使用 .npmrc 和 requirements.txt 的 Microsoft 套件源，建立 .venv 並安裝依賴。系統安裝與網路傳輸前先說明，不要顯示憑證。執行 doctor 與 SDK 模型清單，回報 Gemini 4 Neon 是否真的可用；不要假裝通過。",
+          "objective": "開始製作影片前，先確認已安裝哪些工具，並選擇模型。",
+          "before": "**工作階段 1：建立工作樹。** 在另一個瀏覽器視窗閱讀指南。`main` 包含指南和範例。你將從 `production-engine` 開始，這個分支包含工具，不含教學。\n\n1. 登入 [GitHub Copilot App](https://github.com/features/ai/github-app)。在輸入框下方選擇 **Computer**，開啟 **Chat** 或存放庫選單。\n2. 選擇 **Add from URL**，貼上 `https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git`，等候存放庫開啟。如果已加入，請直接選擇 `AIGenuis_GHA_Video_HOL`。\n3. 開啟輸入框下方的 **Worktree**。在 **Where to work** 中開啟 **New worktree**。選擇 **Branch**，搜尋並選擇 `production-engine`，不要選 `main`。如果找不到，請核對存放庫網址並聯絡主持人，確認後再繼續。\n4. 傳送下方提示詞之前，確認選擇器顯示 **Worktree production-engine**。App 會從這個分支建立你的工作分支，因此分支名稱可能會改變。先檢閱 `.github/github-app.yml` 和 `environment-check` 技能，再決定是否信任。\n\n五個實作都使用這個工作樹。需要新工作階段時，先把筆記儲存在工作樹之外，再單獨傳送 [`/clear`](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands)。這會清除對話，保留已安裝的工具和檔案。不要另建工作樹、從對話分支或使用 `/spawn`。",
+          "prompt": "執行 environment-check 技能。安裝任何項目之前，先在 HTML 檢視器中開啟 work/setup.html 給我看。問我想安裝哪些缺少的項目。",
+          "body": "1. 閱讀報告。**Missing** 表示找不到該工具。**Needs attention** 表示檢查失敗或版本不相容。**Not checked** 表示你還需要確認存取權限。\n2. 檢視建議執行的命令。只核准你想做的變更，再請 Copilot 更新報告。\n3. 如果你準備好連線到 Copilot，就允許執行模型檢查。請優先選擇 Gemini 4 Neon；如果無法使用，請從 SDK 清單中選擇其他模型。App 內的模型選擇器是獨立的。\n4. 若要測試旁白，請允許 Copilot 將「The Moon orbits Earth.」傳送至 EdgeTTS。在更新後的報告中查看 **EdgeTTS connectivity**。**Ready** 表示 FFmpeg 偵測到了可聽見的音訊，而不只是安裝了套件。",
           "checks": [
-            "doctor 所有本機項目為 true，或清楚標示觀摩模式。",
-            "找得到模型選擇器、檔案、權限確認與瀏覽器。",
-            "團隊知道：人負責目標與驗收，模型規劃，工具執行。"
+            "開啟 `work/model.txt`，確認裡面的模型 ID 與你選擇的一致。",
+            "傳送 `/skills`，確認專案技能只有 `environment-check`。如果看到 `produce-video`、工作坊 README 或 `labs/` 資料夾，請檢查是否從乾淨的 `production-engine` 分支開始。"
           ],
-          "troubles": "找不到 ffmpeg：先重新啟動 App 以載入 PATH。npm 404：確認 registry 結尾為 `/npm/`；PyPI 是 `/pypi/simple`。SDK 未登入：在 App 檢查 GitHub 登入，並讓代理確認 CLI/SDK 的登入狀態。十分鐘仍未就緒就改用網站成品。"
+          "troubles": "如果模型清單是空的，請確認你是否已登入 Copilot CLI。如果到了第 10 分鐘還是無法繼續，接下來的實作請搭配預先算繪的範例進行。"
         },
         {
-          "objective": "保留第一次低約束嘗試，判斷模型到底交付了影片、程式碼，還是只給出文字。",
-          "body": "1. **0–1 分鐘｜選導演。** 在 App 的模型選擇器選 **Gemini 4 Neon**；有些帳號需先開啟模型權限。找不到時停止本次模型呼叫，保留原因。\n2. **1–3 分鐘｜只給創意。** 逐字貼下方原始 Prompt，不先加入科學、字幕或音樂限制。觀察回覆：模型可能產生程式碼、建議或可執行計畫；只有實際存在且能播放的 MP4 才算影片。\n3. **3–5 分鐘｜讓第一版落地。** 若模型沒有執行，追問：「請在本專案實際製作 MP4，不要只給程式碼；允許使用本機程式動畫，儲存到 work/first-attempt，不要聲稱是原生影片模型。」若時間不足，讓 App 執行下方確定性基準配方；網站的 baseline 是此配方產物，不冒充原始 Prompt 的原生生成結果。\n4. **5–7 分鐘｜留證據。** 在 App 內開啟輸出影片，檢查 30 秒、9:16、第一人稱舷窗視角。保留實際回覆與模型名稱；用「觀察／假設／待查證」三欄記下聲音、飛行時間、軌道、登月問題。\n5. **7–8 分鐘｜導演評片。** 比較第一版與 science 預製片。提出下一版製作需求：可信科普、旁白、字幕、三語、可重製。不是只說「更好看」。\n\n```bash\n.venv/bin/python engine/render.py --project baseline --lang zh-TW\n```\n\n英文或簡中學員將 `--lang` 換成 `en` 或 `zh-CN`。第一次原始 Prompt 依要求保留原文；本頁其餘指示與後續改寫 Prompt 已本地化。\n",
+          "objective": "不指定工具，看看 Copilot 會如何解讀你的需求。",
+          "before": "**工作階段 2：只用提示詞。** 在實作 1 的工作樹中傳送 `/clear`。確認 `work/model.txt` 仍在，再繼續。兩次嘗試使用相同的 App 模型、模式和權限。不要附加指南、範例或先前的對話。開始計時，只傳送下方的要求。",
           "prompt": "生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻",
+          "body": "閱讀 Copilot 的說明，觀察它如何呼叫工具。它在找哪些工具？在哪些地方猶豫或向你求助？比對它執行的命令和開啟的檔案，看看它是製作了影片、撰寫了程式碼，還是找到一個範例。\n\n在工作副本之外記錄耗時、工具、分鏡核准、旁白、字幕、播放情況、驗證步驟和你提供協助的次數。在追問前停止計時。失敗也要記錄。",
           "checks": [
-            "能指出 MP4 的真實路徑，而非只看聊天裡的成功描述。",
-            "確實是 30 秒、9:16、第一人稱；保留生成方式標籤。",
-            "列出至少兩個要修正的科學／敘事問題。"
+            "播放新產生的 MP4。確認畫面是否採用駕駛艙視角、是否為直式，片長是否為 30 秒。",
+            "記下一項你希望 Copilot 在實作 3 中記住的決定。"
           ],
-          "troubles": "沒有影片輸出：要求代理實際執行渲染並用 ffprobe 驗證。模型不可用或等待超過兩分鐘：播放 baseline 預製版，將此次嘗試註記為未完成，不捏造模型生成紀錄。"
+          "troubles": "如果沒有可播放的影片，請記錄首次結果後再傳送：\n\n> 請用原始要求、--project baseline、--lang zh-TW 和我選定的模型執行 engine/director.mjs。先讓我檢閱分鏡腳本。核准後，用 engine/render.py --plan 和 --output-dir work/first-attempt 算繪並檢查 MP4 和字幕。\n\n如果仍然失敗，請在瀏覽器中播放下方範例。不要將追問或範例計入首次結果。"
         },
         {
-          "objective": "把臨時影片變成可重製引擎：分鏡 → 科學審稿 → 語音 → 動態畫面 → 三語輸出。",
-          "body": "1. **0–3 分鐘｜科學編輯開工。** 貼下方 Prompt，開啟 `content/plans/science.*.json`。每支六鏡、每鏡五秒。核對動量守恆、橫向入軌、熄火滑行、384,400 km、真空不傳聲、月球重力約 1/6；來源見總覽。月球表面不是零重力。\n2. **3–6 分鐘｜SDK 是製作協調層。** 讓 App 執行 `npm run plan -- --project science --lang zh-TW`。打開 `work/plans/` 的草稿與 provenance，逐句審稿。SDK 不直接生成影像，它把模型變成程式可調用的分鏡編輯。沒有工具權限的 SDK 草稿工作階段不能擅自操作電腦。\n3. **6–9 分鐘｜檢視製作管線。** 開啟 `engine/director.mjs`、`render.py`、`player.js`。指出 JSON 如何進入 HTML Canvas、Hyperframes 如何依時間 seek、EdgeTTS 如何逐鏡配音、FFmpeg 如何補齊每鏡五秒與混音。不需要逐行閱讀。字幕使用同一份 narration，避免翻譯與聲音不一致。\n4. **9–14 分鐘｜製作並本地化。** 先執行下方單語命令，再產生三語；簡中 Xiaoxiao、繁中 HsiaoChen、英文 Aria。若要使用新草稿，先審完，再執行 `--plan work/plans/science.zh-TW.json`。此命令只渲染該草稿語言；其餘語言需分別生成和審稿。\n5. **14–17 分鐘｜品質工程師驗收。** 逐語播放開頭與結尾；檢查中文缺字、字幕安全區、旁白被切斷、英語過長。執行 `npm run check`，查閱每支影片同名 JSON 的真實引擎與音軌來源。若三語全量超時，單語現做加三語預製片驗收仍可完成學習任務，但應標記哪些沒有現場重製。\n\n```bash\n.venv/bin/python engine/render.py --project science --lang zh-TW\n.venv/bin/python engine/render.py --project science --lang all\n```\n\n**架構責任**：App 是人的工作台；SDK 是可重複的模型編排；Gemini 負責分鏡／程式協作；Hyperframes 負責畫面；EdgeTTS 負責合成語音；FFmpeg 負責時長、編碼與混音。請勿把免費網路語音端點當作有 SLA 的正式商業服務。\n",
-          "prompt": "你是科學編輯與影片工程師。請使用現有 Hyperframes + EdgeTTS + GitHub Copilot SDK 引擎，審查 science 三語分鏡。六鏡各五秒，加入可信天文科普、匹配旁白與字幕，保留時間壓縮和非比例標示。先列科學審查結果，再透過 SDK 用 gemini-4-neon 生成一份繁中草稿，審核後渲染。不得把 Artemis II 寫成登月，不得把軌道或月面說成沒有重力。實際產生三語 MP4、SRT、VTT 與來源 metadata。",
+          "objective": "建立一個技能，讓 Copilot 等你核准分鏡腳本後再製作影片。",
+          "before": "**工作階段 3：建立技能。** 完成只用提示詞的嘗試後，在同一個 `production-engine` 工作樹中啟動新的工作階段。保留實作 1 的環境，將首次嘗試產生的檔案移到工作樹之外。\n\n將下方整段內容當作一則訊息傳送。Copilot 只需建立 `SKILL.md`。專案中已有分鏡預覽工具 `engine/shotlist.py`，它與 `engine/director.mjs` 位於同一個目錄。",
+          "try": "使用技能重複要求",
+          "prompt": "只建立 .github/skills/produce-video/SKILL.md。從第一個單獨占一行的 --- 開始，將直到訊息結尾的內容原樣儲存。不要執行技能。說明每個輸入項目的用途以及省略時會怎樣。",
+          "body": "分鏡腳本會列出每個場景中你會看到和聽到的內容。閱讀 [NASA 的月球知識介紹](https://science.nasa.gov/moon/facts/)，挑一項事實，稍後用來核對初稿。\n\n1. 傳送：**請使用 produce-video，用英語說明火箭如何抵達月球。請加入這項 NASA 資料：[貼上你選的事實]。** 確認 Copilot 選擇了 `science`。這個專案用程式預先設定了六個場景，每個場景長 5 秒。修改字幕不會改變動畫。\n2. 請 Copilot 把引擎關閉後靠慣性滑行的那句旁白說得更清楚。對照參考資料和畫面檢查修訂稿。核准後，聽聽修改過的旁白，並核對相應的字幕。\n3. 傳送：**請再次使用 produce-video，用日常用語解釋什麼是軌道。保留第一版影片，並根據修訂後的英文文稿製作英語、簡體中文和繁體中文三個版本。** 先檢閱三個版本的分鏡腳本，再核准製作。",
           "checks": [
-            "三語影片各 30 秒、540×960，含 H.264 畫面與 AAC 語音。",
-            "字幕跟旁白同源；三語字符正確、內容等價。",
-            "能解釋六個科學觀念與六個元件的責任。"
+            "比較三支影片中的同一個場景。檢查旁白是否遭截斷、字幕是否清楚易讀。保留修訂後的英語版 MP4 和對應的 SRT 與 VTT 字幕檔，供實作 4 使用。"
           ],
-          "troubles": "EdgeTTS 403：確認使用 requirements.txt 中已驗證的 7.4.2，檢查網路，不繞過服務權限；仍失敗就用預製片並記錄。旁白過長會明確失敗，縮短文字再做，不截句、不塞靜音假裝完成。中文字變方框：確認 engine/assets 的 Noto 子集字型存在。"
+          "troubles": "如果到第 38 分鐘還在算繪，請用下方範例比較。如果清單中沒有這個技能，請檢查技能資料夾的名稱，以及 `SKILL.md` 開頭的 `name` 和 `description`。儲存後重新載入。如果某句旁白太長，請縮短後再檢閱新稿。"
         },
         {
-          "objective": "做有節奏與音樂的原創登月短片，學會把參考影片拆成可操作的美術語言。",
-          "body": "1. **0–3 分鐘｜看懂參考。** 在 App 內建瀏覽器開啟 [NASA 參考片](https://www.youtube.com/watch?v=Ke6XX8FHOHM)。其標題是 *Artemis II to the Moon: Launch to Splashdown (NASA Mission Animation)*；它呈現繞月與返航，不是登月。若無法播放，僅根據已核對標題與官方任務資料討論，不能聲稱看過鏡頭或聽過配樂。\n2. **3–5 分鐘｜建立風格簡報。** 由學員觀看後填：時間碼、鏡頭尺度、任務章節、字幕留白、音樂強弱。只能記錄實際觀察。接著選用本工作坊的「任務章節／冷色 HUD／安靜滑行／抵達留白」作為獨立創作方向，不宣稱精確還原 NASA 原片。\n3. **5–8 分鐘｜明確權利與範圍。** 貼下方 Prompt。保留「虛構登月」與「非 NASA 官方」標籤。配樂由 `engine/render.py::score` 以正弦波、和弦與琶音自行合成，不下載 NASA 音軌，不複製其旋律。若改用外部音樂，先記錄作品、作者、授權及來源，未授權不得發佈。\n4. **8–12 分鐘｜重新製作。** 先讓 SDK 生成 cinematic 草稿並審稿；再執行下方三語配方。電影版在 10–15 秒降低原創配樂音量，旁白保持清晰；這是敘事配樂，不是宇宙中的聲音。檢視旁白與配樂的混音圖，不用全片最大音量。\n5. **12–15 分鐘｜A/B 評片。** 在同一語言依序播放 science 與 cinematic。從章節、節奏、鏡頭、文字、音樂五項說出具體差異，而不是給「更有感覺」的空泛評語。保存 style brief，記錄參考片是否真的看過。\n\n```bash\nnpm run plan -- --project cinematic --lang zh-TW\n.venv/bin/python engine/render.py --project cinematic --lang all\n```\n\n**已確認與未確認**：製作本倉庫時已核對 NASA oEmbed 標題與作者及官方媒體規範；未聲稱完成原片逐鏡或聽覺分析。本倉庫沒有其影像或音訊副本。\n",
-          "prompt": "參考 NASA https://www.youtube.com/watch?v=Ke6XX8FHOHM 的任務動畫方向，使用 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 重新製作三語 9:16 假想登月影片。先確認能否實際觀看並聆聽；不能就明說，不要編造分析。將可觀察的章節、節奏、鏡頭、留白轉成獨立的 style brief，別逐鏡複製。使用本專案原創配樂，不能擷取或複製原片音樂。Artemis II 是繞月，不是登月。輸出三語影片及音樂來源。",
+          "objective": "將你的創作偏好寫成可重複使用的指示，再把兩個章節串成一支一分鐘的短片。",
+          "before": "在實作 3 中，你決定了旁白要說什麼。現在，你要決定怎麼說，以及給配樂留多少時間。實作 5 還會用到這些偏好。\n\n## 建立風格技能\n\n在 **production-engine** 分支上建立新的工作階段。讓 **New worktree** 保持關閉，這樣就能繼續使用實作 3 的檔案。\n\n觀看一段 [NASA 的 Artemis II 動畫](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，記下你喜歡的一個細節和它出現的時間。若無法播放，可以告訴 Copilot 你自己的想法，並說明這不是影片中的內容。\n\n[Artemis II](https://www.nasa.gov/mission/artemis-ii/) 是一次飛掠月球的任務。第二章中的登月情節是虛構的。\n\n將下方整段內容當作一則訊息傳送。Copilot 只需建立 `SKILL.md`。",
+          "prompt": "只建立 .github/skills/reference-style/SKILL.md。從第一個單獨占一行的 --- 開始，將直到訊息結尾的內容原樣儲存。不要執行技能。說明每個輸入項目的用途以及省略時會怎樣。",
+          "body": "檢閱儲存的檔案。依序分別傳送以下命令：\n\n```text\n/skills reload\n```\n\n```text\n/skills\n```\n\n確認清單中有 `reference-style` 和 `produce-video`。\n\n## 選擇風格\n\n```text\n請使用 reference-style，參考 https://www.youtube.com/watch?v=Ke6XX8FHOHM 。問我喜歡哪些細節，想改哪些地方。\n```\n\n告訴 Copilot 你記下的時間和喜歡那個片段的原因。例如，你可以要求在抵達前縮短旁白，留點時間聽配樂。檢閱風格指示，提出修改意見。核准後，確認 Copilot 已將指示儲存到 `work/style.md`。\n\n## 製作第二章\n\n```text\n請使用 produce-video，選擇 cinematic 專案，依照 work/style.md 的指示接續修訂後的科普故事，不要重複開場白。解釋太空船如何減速，想像一次月球著陸，並呈現月球引力如何影響太空人跳躍。製作英語、簡體中文和繁體中文三個版本。\n```\n\n逐一檢閱分鏡腳本，再決定是否核准。播放三個版本中的同一個鏡頭。你能聽出所選風格帶來的變化嗎？\n\n## 串接兩個英語章節\n\n檢查每個英語 MP4 是否都有配套的 SRT 和 VTT 檔案。如果到了第 48 分鐘還缺少章節，請查看下方的解決方法。\n\n```text\n請執行 engine/recap.py，先用修訂後的英語版 science MP4，再用新製作的英語版 cinematic MP4。如果找到多個版本，先問我用哪一個。使用 --output-dir work/recap。開啟 work/recap/recap.mp4。\n```",
           "checks": [
-            "沒有 NASA 原片音軌、畫面、標誌或誤導背書。",
-            "三語電影版都有原創配樂，旁白仍清楚。",
-            "style brief 區分實際觀察、已確認資料及原創設計。"
+            "從 00:30 前開始播放，看看兩個章節如何銜接。確認故事是否連貫、字幕是否同步、配樂是否蓋過旁白。短片應在 01:00 結束。"
           ],
-          "troubles": "YouTube 不可用：只使用標題、官方任務資料與本專案獨立風格，不假裝看過。音樂蓋過旁白：降低 score 混音增益後重製；不可只提高總音量。渲染等候時用 A/B 預製片做評片。"
+          "troubles": "如果缺少章節，請從[實作 3 英語版](../03-science-engine/README.md)或[實作 4 英語版](../04-cinematic-mission/README.md)下載對應的 MP4、SRT 和 VTT。保留配套檔名，放在 `work/examples/`，告訴 Copilot 使用哪個檔案。範例會重複發射場景，請標為片長測試範例。"
         },
         {
-          "objective": "用同一引擎講述 2046 年的幽默太空日常，保留科學約束並完成總交付。",
-          "body": "1. **0–2 分鐘｜編劇室開門。** 以 2026 年為故事基準，二十年後是 **2046**。貼下方 Prompt，把目標觀眾設定為一般家庭，採用「咖啡不准逃跑」的生活喜劇，而非技術預言。\n2. **2–4 分鐘｜標記事實與想像。** 開啟 `content/plans/future.*.json`：月面低重力仍會落地；軌道站的微重力是另一個場景。地月光程約 1.3 秒是單程、不含網路處理；基地、溫室和生活方式是假想。不要說二十年後必然實現。\n3. **4–7 分鐘｜完成最後一片。** 讓 SDK 生成 future 草稿、審稿，再渲染你選的語言。三語成品可直接比較；時間允許再現場重製全部語言。回看旁白、低重力跳躍與太空咖啡的場景切換。\n4. **7–9 分鐘｜製片人交付。** 執行 `npm run check`；確認 12 支 MP4、字幕、分鏡、來源與簡報連結可開啟。開啟網站，檢查手機直式畫面與語言切換。若是個人分支作品，應另存，不覆寫課程示範。\n5. **9–10 分鐘｜一句話回顧。** 每隊說明：「我們不只叫模型做影片，而是建立了＿＿可驗收的製作流程。」給作品一個標題，並列一個仍需真人審核的風險。將勾選進度清單保存於瀏覽器；它是本機紀錄，不會上傳。\n\n```bash\nnpm run plan -- --project future --lang zh-TW\n.venv/bin/python engine/render.py --project future --lang zh-TW\nnpm run check\n```\n\n課後延伸（不計入 60 分鐘）：加入真實授權素材、改寫場景、替換聲音供應商、以 CI 批次渲染。不能把這些延伸列為一小時必做要求。\n",
-          "prompt": "你是科幻喜劇編劇。以 2026 年為起點，為 2046 年太空生活製作 30 秒 9:16 三語短片，使用現有 Gemini 4 Neon + Hyperframes + EdgeTTS + GitHub Copilot SDK 流程。六鏡各五秒，包含密封咖啡、月球跳躍、溫室、地月通話延遲與地球晚安。明確區分軌道微重力與月面低重力，將假想技術標成科幻，旁白與字幕同源，音樂使用原創。真正輸出影片並檢查，不只寫企劃。",
+          "objective": "使用 Video Studio 的動態工作流程預覽、修改並算繪一部 30 秒的短片。",
+          "before": "繼續使用 **production-engine** 工作樹。Video Studio 使用你在實作 1 選取的 SDK 模型（`work/model.txt`）。本實作用 Video Studio 取代 `produce-video`，不需要實作 3 和 4 的技能。\n\n## 開啟 Video Studio\n\n下載 [Video Studio](../../docs/assets/video-studio.zip)，不必解壓縮。將下方的 `PATH_TO_ZIP` 替換為下載檔案的完整路徑，然後在 Copilot 中傳送提示。\n\n```text\n開啟本機 ZIP 檔案 \"PATH_TO_ZIP\"。確認 video-studio 中只有 extension.mjs、workflow.mjs、server.mjs 和 index.html。說明每個檔案的用途，等我檢閱並核准後再安裝或執行。\n\n我核准後，將這四個檔案直接解壓縮到目前工作樹的 .github/extensions/video-studio/ 下。若已有的版本不同，請先徵得我的同意，將原版本備份到 work/ 後再取代。不要修改引擎。\n\n重新載入擴充功能。確認 video-studio 畫布和 video-production 動態工作流程已註冊，然後在目前的工作階段中開啟 Video Studio。不要開始製作影片。\n```\n\n只有在你信任此擴充功能時才核准安裝。\n\n## 找出動態工作流程\n\nCopilot 動態工作流程就在Copilot 剛安裝的擴充功能中。開啟 `.github/extensions/video-studio/extension.mjs`，找到 `defineWorkflow()`。它定義了 `video-production` 工作流程。檔案結尾的 `joinSession()` 會向 Copilot 註冊工作流程和畫布。\n\n開啟同一個目錄下的 `workflow.mjs`，找到 `produce()`。它呼叫 `engine/director.mjs` 撰寫分鏡腳本，用 `engine/shotlist.py` 產生預覽，等你核准後才呼叫 `engine/render.py`。\n\n你透過畫布與工作流程互動。`index.html` 顯示分鏡腳本和操作按鈕。`server.mjs` 將你的要求、修改意見和審閱決定傳給工作流程。\n\n選擇語言。若要沿用實作 4 的風格，請在**風格檔案**輸入 `work/style.md`，選取**載入風格**。也可以輸入其他 `.md` 或 `.txt` 檔案相對於專案根目錄的路徑，或留空。啟動前請核對內容。Copilot 會收到故事、參考資料和載入的風格指示。\n\n本例請在**動畫**選取 `future`，將下方提示貼到**你的故事**。若使用自己的故事，請選取**自動比對**，並在**參考資料**補充腳本需要的事實。",
+          "prompt": "製作一支 30 秒的喜劇短片，描述 2046 年的生活。開場是一杯在軌道上漂浮的密封咖啡，接著依序呈現在月球上跳躍、溫室，以及和地球通話時的延遲。用「晚安，地球。」收尾。請清楚說明故事純屬虛構。",
+          "body": "選取**啟動工作流程**。在 Copilot 撰寫分鏡腳本初稿時，跟著反白顯示的步驟查看進度。也可以選取對話方塊上方的 **Workflows** 查看執行情況。\n\n如果沒有符合的動畫，選取**取消**後修改故事，或選取**請 Copilot 加入動畫**，允許它修改 `engine/player.js`、`engine/director.mjs` 和 `engine/render.py` 以支援新動畫。等 Copilot 確認已在 `engine/animations.json` 中註冊後，選取**重新整理動畫清單**，選取新的 ID 並重新啟動。這不代表核准算繪。\n\n在**審閱**時播放無聲預覽，對照六個鏡頭的時間、標題、旁白和字幕。只有選取**確認並算繪**後，工作流程才會將最新版旁白傳給 EdgeTTS 配音。\n\n讀完六個鏡頭，在**你想修改什麼？**中輸入：\n\n```text\n請把開場白改成一個笑話，講我還沒喝上一口，咖啡就飄走了。其他五個鏡頭保持不變。\n```\n\n選取**送出修改意見**，比較兩個版本。選取**確認並算繪**來製作影片，或選取**取消**來停止執行，不算繪影片。\n\n核准後，工作流程會執行 `engine/render.py` 產生旁白和影片，然後檢查成品。畫布顯示**完成**時，播放 MP4 並開啟 SRT 或 VTT 字幕檔。",
           "checks": [
-            "2046 被標記為科幻，不是未來保證。",
-            "觀眾能分清月球低重力與軌道微重力。",
-            "五站學習成果、三語素材與總交付清單都能開啟。"
+            "聽聽修改後的台詞。確認咖啡在軌道上漂浮，太空人在月球上跳起來後會落回月面。如果換個故事，工作流程中的哪些部分還能重複使用？"
           ],
-          "troubles": "故事塞不進 30 秒：縮成一個笑點、六個短句，不延長鏡頭掩蓋問題。科學與幽默衝突時，保留笑點但標記幻想；不要犧牲基本科學事實。"
+          "troubles": "如果無法開啟 Video Studio，請確認四個擴充功能檔案直接位於 `.github/extensions/video-studio/` 下，且工作樹中有 `engine/shotlist.py`。重新載入擴充功能。若模型遺失或無法使用，請依實作 1 的步驟選取可用模型，再重新整理畫布。\n\n如果無法算繪，請觀看下方範例。它的開場和結尾與這次的要求不同。"
         }
       ]
     }
   },
   "defaultLanguage": "en",
   "folders": [
-    "01-mission-control",
+    "01-environment-check",
     "02-first-launch",
     "03-science-engine",
     "04-cinematic-mission",
@@ -285,8 +318,8 @@
   "minutes": [
     10,
     8,
-    17,
-    15,
+    20,
+    12,
     10
   ],
   "projects": [
