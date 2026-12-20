@@ -8,7 +8,7 @@ Start with a one-line request. Then create two skills that turn your feedback in
 
 ## Before you start
 
-Allow 60 minutes, including setup. Use a local GitHub Copilot App session with a GitHub account, Copilot access, an internet connection and about 2 GB of free space. Read the guides on `main` or the workshop website in a separate browser. In Lab 1, clone only `production-engine`. Start each session manually in the same **Current checkout** so you install dependencies once.
+Allow 60 minutes, including setup. Use a local GitHub Copilot App session with a GitHub account, Copilot access, an internet connection and about 2 GB of free space. Read the guides on `main` or the workshop website in a separate browser. In Lab 1, choose **Add from URL** and create one worktree from `production-engine`. Use that worktree for all five labs so you only install dependencies once.
 
 Your storyboard goes to the selected model and your narration goes to EdgeTTS. Use public material. Model calls can use your plan allowance. If setup takes more than ten minutes, follow along with the examples below.
 

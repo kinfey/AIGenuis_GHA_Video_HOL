@@ -16,15 +16,15 @@
 <article class="prose"><h1>03 · 太空科普：建立影片製作技能</h1>
 <p><a href="../en/lab-03.html">English</a> · <a href="../zh-CN/lab-03.html">简体中文</a> · <a href="../zh-TW/lab-03.html">繁體中文</a> · <a href="../zh-TW/index.html">工作坊總覽</a></p>
 <p><strong>20 分鐘 · 建立一個技能，讓 Copilot 等你核准分鏡腳本後再製作影片。</strong></p>
-<p><strong>工作階段 3：建立技能。</strong> 等首次嘗試結束，用檔案管理員將這次產生的檔案、草稿和快取移到 <code>video-lab</code> 之外。保留 <code>.venv</code>、<code>node_modules</code>、<code>work/model.txt</code> 和 <code>work/setup.html</code>。檢查其他變更，包括新增的指令碼。先在資料夾外保存要保留的工作，只復原這次嘗試造成的變更。如果無法恢復相同的初始條件，請記下差異。</p>
-<p>在同一個資料夾選擇 <strong>Current checkout</strong>，建立工作階段並傳送以下要求。</p>
+<p><strong>工作階段 3：建立技能。</strong> 等首次嘗試結束，用檔案管理員將這次產生的檔案、草稿和快取移到 工作樹之外。保留 <code>.venv</code>、<code>node_modules</code>、<code>work/model.txt</code> 和 <code>work/setup.html</code>。檢查其他變更，包括新增的指令碼。先在資料夾外保存要保留的工作，只復原這次嘗試造成的變更。如果無法恢復相同的初始條件，請記下差異。</p>
+<p>在同一個工作樹中單獨傳送 <code>/clear</code>，再傳送以下要求。</p>
 <h2>在 Copilot 中傳送以下提示詞</h2>
 <pre><code class="language-text">建立 .github/skills/produce-video/SKILL.md，填寫 name 和 description。只要求我提供製作需求。參考資料、專案、語言和風格指示都可省略。如果沒有指定專案，就選擇最符合需求的現有專案。如果支援我的語言，就使用我的語言，否則用英語。只有在我明確要求時才建立新專案。新專案需要簡介和分鏡腳本。更新導演和算繪程式以支援新專案，並在 engine/player.js 中加入動畫。
 使用我選定的模型，帶入 --model、--project、--lang、--request 和 --output 執行 engine/director.mjs。如果我提供了參考資料和風格檔案，分別用 --source-notes 和 --style 指定。向我展示專案、語言和六個場景，詢問我的意見。修訂時，用 --revision 指定前一版草稿，用 --feedback 傳入修改意見。翻譯時，用 --revision 指定修訂後的英文 JSON，用 --lang 指定目標語言。每次修訂後都要讓我看過新版，等我明確核准。如果我取消，就停止。
 使用 engine/render.py --plan 和 --output-dir 算繪每個核准的檔案，分別存到 work/runs 底下的獨立資料夾。保留先前的影片版本。檢查 MP4 和字幕，再開啟成品。現在只建立技能，不要執行。
 </code></pre>
 <p>檢閱儲存的技能。依序分別傳送 <code>/skills reload</code> 和 <code>/skills</code>，確認清單中有 <code>produce-video</code>。重新載入不必提交或另開工作階段。</p>
-<p><strong>工作階段 4：重複要求。</strong> 手動建立 <strong>Current checkout</strong> 工作階段，避免帶入建立技能時的對話。用 <code>/skills</code> 檢查技能，沿用實作 2 的設定並開始計時。只有呼叫技能的前綴不同。</p>
+<p><strong>工作階段 4：重複要求。</strong> 在同一個工作樹中傳送 <code>/clear</code>，避免帶入建立技能時的對話。用 <code>/skills</code> 檢查技能，沿用實作 2 的設定並開始計時。只有呼叫技能的前綴不同。</p>
 <pre><code class="language-text">請使用 produce-video： 生成一個火箭發射登月的 30 秒視頻，用第一視覺的方式構建一個火箭登月過程的動畫版本9: 16視頻
 </code></pre>
 <p>檢閱分鏡腳本，符合要求再核准。首次得到結果或失敗時停止計時。在工作副本之外填寫兩欄。正常核准與卡住時提供的協助分開記錄。一次比較只能說明這次的情況。</p>

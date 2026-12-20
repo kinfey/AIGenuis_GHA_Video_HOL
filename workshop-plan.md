@@ -22,7 +22,9 @@ Each time includes the slide and the hands-on activity. The first two minutes ar
 
 The Microsoft Copilot Harness uses the repository instructions in `.github/github-app.yml` after you accept the configuration. `environment-check` is the only workshop skill supplied at the start. A skill mentioned in a lab isn't available until its `.github/skills/<name>/SKILL.md` exists.
 
-**Use one checkout and five separate sessions.** Read the guides on `main` or the website in a separate browser. Clone only `production-engine` as shown in Lab 1. Choose [Workspace → Current checkout](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions) for each session. Finish each task before starting the next. Start sessions manually; `/spawn` and forks can pass along instructions.
+**Create one worktree for all five labs.** Keep the guide open in a separate browser. In GitHub Copilot App, choose **Add from URL** and paste `https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git`. Turn on **New worktree** and select **Branch → production-engine** before sending the Lab 1 prompt.
+
+Start each subsequent session by sending [`/clear`](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) in that worktree. Save notes outside the worktree first. This clears the transcript while keeping your files and dependencies. Don’t use `/spawn` or fork the conversation.
 
 | Session | Lab | What to do |
 |---|---|---|
@@ -79,7 +81,7 @@ The [Video Studio extension](.github/extensions/video-studio/extension.mjs) supp
 Checked items record completed reviews or simulations. They don't establish that every online service will work in a live session.
 
 - [x] After committing the full workshop, run `python3 tools/build_starter.py` from the full branch. It creates or updates only the local `production-engine` branch using an allowlist from `HEAD`. The initial commit has no parent, so a single-branch clone has no teaching history. Never merge the starter into `main`.
-- [ ] Rehearse in a fresh clone with `git clone --no-local --single-branch --branch production-engine . ../video-lab` from the full repository. Open the clone as a separate App project. Use the full checkout's `docs/en/index.html` in a separate browser until the website is published.
+- [ ] Confirm `production-engine` is published on GitHub. Rehearse **Add from URL → New worktree → Branch → production-engine** with a fresh local project. Check that `/clear` keeps the same worktree, dependencies and model file. The worktree excludes the guides, but the repository can still contain `main` and its history.
 
 - [x] Ask `write-like-me` to review the English guides for natural language, prompt placement and missing steps. Compare its findings with the generated pages and controls.
 - [x] Have a first-time participant subagent follow the English guides without extra coaching. It prepared local compositions and joined sample chapters. It simulated model access, skill reload, translation and approval.

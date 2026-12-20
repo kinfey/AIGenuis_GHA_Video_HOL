@@ -16,11 +16,14 @@
 <article class="prose"><h1>01 · Environment check</h1>
 <p><a href="../en/lab-01.html">English</a> · <a href="../zh-CN/lab-01.html">简体中文</a> · <a href="../zh-TW/lab-01.html">繁體中文</a> · <a href="../en/index.html">Workshop overview</a></p>
 <p><strong>10 minutes · Find out what’s installed and choose a model before you start making videos.</strong></p>
-<p><strong>Session 1: set up one checkout.</strong> Keep this guide open in a separate browser. <code>main</code> contains the walkthrough and examples. Run this command once in a terminal outside any existing repository to download just the starter into a new <code>video-lab</code> folder.</p>
-<pre><code class="language-sh">git clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab
-</code></pre>
-<p>Open <strong>video-lab</strong> as a local project in <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>. Choose <strong>Workspace → Current checkout</strong>, not <strong>New worktree</strong>. Review <code>.github/github-app.yml</code> and the <code>environment-check</code> skill before deciding whether to trust them. The Microsoft Copilot Harness uses the YAML for project rules. The skill checks your setup.</p>
-<p>Keep this folder for all five labs. Finish each session before starting the next. Don’t use <code>/spawn</code> or fork a chat: those can carry instructions into the next attempt.</p>
+<p><strong>Session 1: create your workshop worktree.</strong> Keep this guide open in a separate browser. The <code>main</code> branch contains the guides and examples. You’ll work from <code>production-engine</code>, which contains the tools without the walkthrough.</p>
+<ol>
+<li>Sign in to <a href="https://github.com/features/ai/github-app">GitHub Copilot App</a>. Below the prompt box, select <strong>Computer</strong>, then open the <strong>Chat</strong> or repository menu.</li>
+<li>Choose <strong>Add from URL</strong>, paste <code>https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git</code> and wait for the repository to open. If you’ve already added it, select <code>AIGenuis_GHA_Video_HOL</code> instead.</li>
+<li>Open <strong>Worktree</strong> below the prompt box. Under <strong>Where to work</strong>, turn on <strong>New worktree</strong>. Select <strong>Branch</strong>, search for <code>production-engine</code> and select it instead of <code>main</code>. If it’s missing, check the repository URL and ask the workshop host before continuing.</li>
+<li>Check that the selector shows <strong>Worktree production-engine</strong> before sending the prompt below. The App creates your own branch from this starting point, so its name may change. Review <code>.github/github-app.yml</code> and the <code>environment-check</code> skill before deciding whether to trust them.</li>
+</ol>
+<p>Keep this worktree open for all five labs. When a lab asks for a fresh session, save your notes outside the worktree and send <a href="https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands"><code>/clear</code></a> on its own. It clears the conversation, not your installed tools or files. Don’t create another worktree, fork the chat or use <code>/spawn</code>.</p>
 <h2>Send this in Copilot</h2>
 <pre><code class="language-text">Run the environment-check skill. Show me work/setup.html in the HTML viewer before installing anything. Ask which missing items I want to install.
 </code></pre>
@@ -33,7 +36,7 @@
 <h2>Check your result</h2>
 <ul>
 <li>[ ] Open <code>work/model.txt</code> and confirm it contains the model ID you chose.</li>
-<li>[ ] Check that the branch is <code>production-engine</code>. Run <code>/skills</code> and confirm <code>environment-check</code> is the only project skill. If you see <code>produce-video</code>, start with a clean starter checkout.</li>
+<li>[ ] Run <code>/skills</code>. The only project skill should be <code>environment-check</code>. If you see <code>produce-video</code>, the workshop README or a <code>labs/</code> folder, check that you started from the clean <code>production-engine</code> branch.</li>
 </ul>
 <h2>If you're stuck</h2>
 <p>If the model list is empty, check your Copilot CLI sign-in. If you’re still blocked at minute 10, follow along with the pre-rendered examples in the remaining labs.</p>

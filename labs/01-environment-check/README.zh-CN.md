@@ -4,15 +4,14 @@
 
 **10 分钟 · 开始制作视频前，先检查已安装的工具并选择模型。**
 
-**会话 1：配置环境。** 在单独的浏览器中阅读指南。`main` 包含完整教程和示例。在现有仓库之外打开终端，运行一次以下命令，将初始文件下载到新文件夹 `video-lab`。
+**会话 1：创建工作树。** 在单独的浏览器中阅读指南。`main` 包含指南和示例。你将从 `production-engine` 开始，这个分支包含工具，不含教程。
 
-```sh
-git clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab
-```
+1. 登录 [GitHub Copilot App](https://github.com/features/ai/github-app)。在输入框下方选择 **Computer**，打开 **Chat** 或仓库菜单。
+2. 选择 **Add from URL**，粘贴 `https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git`，等待仓库打开。如果已添加，请直接选择 `AIGenuis_GHA_Video_HOL`。
+3. 打开输入框下方的 **Worktree**。在 **Where to work** 中开启 **New worktree**。选择 **Branch**，搜索并选择 `production-engine`，不要选 `main`。如果找不到，请核对仓库网址并联系主持人，确认后再继续。
+4. 发送下方提示词之前，确认选择器显示 **Worktree production-engine**。App 会从这个分支创建你的工作分支，因此分支名可能会变化。先查看 `.github/github-app.yml` 和 `environment-check` 技能，再决定是否信任它们。
 
-在 [GitHub Copilot App](https://github.com/features/ai/github-app) 中将 **video-lab** 作为本地项目打开。选择 **Workspace → Current checkout**，不要选择 **New worktree**。先查看 `.github/github-app.yml` 和 `environment-check` 技能，再决定是否信任它们。Microsoft Copilot Harness 使用 YAML 中的项目规则，技能负责检查环境。
-
-五个实验都使用这个文件夹。等当前会话的任务结束后再手动新建会话。不要用 `/spawn` 或派生会话，以免带入之前的指令。
+五个实验都使用这个工作树。需要新会话时，先把笔记保存在工作树之外，再单独发送 [`/clear`](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands)。这会清空对话，保留已安装的工具和文件。不要另建工作树、派生对话或使用 `/spawn`。
 
 ## 在 Copilot 中发送以下提示词
 
@@ -28,7 +27,7 @@ git clone --single-branch --branch production-engine https://github.com/kinfey/A
 ## 检查结果
 
 - [ ] 打开 `work/model.txt`，确认其中的模型 ID 与你选择的一致。
-- [ ] 确认当前分支是 `production-engine`。发送 `/skills`，确认项目技能只有 `environment-check`。如果已有 `produce-video`，请使用全新的初始工作副本。
+- [ ] 发送 `/skills`，确认项目技能只有 `environment-check`。如果看到 `produce-video`、工作坊 README 或 `labs/` 文件夹，请检查是否从干净的 `production-engine` 分支开始。
 
 ## 遇到问题时
 

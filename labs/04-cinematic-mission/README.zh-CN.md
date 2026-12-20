@@ -4,7 +4,7 @@
 
 **12 分钟 · 将你的创作偏好写成可复用的说明，再把两个章节合成一部一分钟的短片。**
 
-**会话 5：选择风格。** 用 **Current checkout** 新建最后一个会话，实验 5 继续使用它。观看一段 [NASA 的 Artemis II 动画](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，记下你喜欢的一个细节及其出现的时间。如果无法播放，请说明自己的偏好，并标明这是你的想法。[实际任务](https://www.nasa.gov/mission/artemis-ii/)是飞掠月球。你的第二章将设想一次月球着陆。
+**会话 5：选择风格。** 在同一工作树中再发送一次 `/clear`，实验 5 继续使用它。观看一段 [NASA 的 Artemis II 动画](https://www.youtube.com/watch?v=Ke6XX8FHOHM)，记下你喜欢的一个细节及其出现的时间。如果无法播放，请说明自己的偏好，并标明这是你的想法。[实际任务](https://www.nasa.gov/mission/artemis-ii/)是飞掠月球。你的第二章将设想一次月球着陆。
 
 ## 在 Copilot 中发送以下提示词
 

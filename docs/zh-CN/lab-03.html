@@ -16,15 +16,15 @@
 <article class="prose"><h1>03 · 太空科普：创建视频制作技能</h1>
 <p><a href="../en/lab-03.html">English</a> · <a href="../zh-CN/lab-03.html">简体中文</a> · <a href="../zh-TW/lab-03.html">繁體中文</a> · <a href="../zh-CN/index.html">工作坊概览</a></p>
 <p><strong>20 分钟 · 创建一个技能，让 Copilot 等你批准分镜脚本后再制作视频。</strong></p>
-<p><strong>会话 3：创建技能。</strong> 等首次尝试结束，用文件管理器把这次生成的文件、草稿和缓存移到 <code>video-lab</code> 之外。保留 <code>.venv</code>、<code>node_modules</code>、<code>work/model.txt</code> 和 <code>work/setup.html</code>。检查其他改动，包括新增脚本。先在文件夹外保存想保留的工作，只撤销这次尝试产生的改动。如果无法恢复相同的初始条件，请记下差异。</p>
-<p>在同一文件夹中选择 <strong>Current checkout</strong>，新建会话并发送以下请求。</p>
+<p><strong>会话 3：创建技能。</strong> 等首次尝试结束，用文件管理器把这次生成的文件、草稿和缓存移到 工作树之外。保留 <code>.venv</code>、<code>node_modules</code>、<code>work/model.txt</code> 和 <code>work/setup.html</code>。检查其他改动，包括新增脚本。先在文件夹外保存想保留的工作，只撤销这次尝试产生的改动。如果无法恢复相同的初始条件，请记下差异。</p>
+<p>在同一工作树中单独发送 <code>/clear</code>，再发送以下请求。</p>
 <h2>在 Copilot 中发送以下提示词</h2>
 <pre><code class="language-text">创建 .github/skills/produce-video/SKILL.md，填写 name 和 description。只要求我提供制作需求。参考资料、项目、语言和风格说明均为可选项。如果没指定项目，就选择最符合需求的现有项目。如果支持我的语言，就用我的语言，否则用英语。只有我明确要求时才创建新项目。新项目需要简介和分镜脚本。更新导演和渲染程序以支持新项目，并在 engine/player.js 中添加动画。
 使用我选定的模型，带上 --model、--project、--lang、--request 和 --output 运行 engine/director.mjs。如果我提供了参考资料和风格文件，分别用 --source-notes 和 --style 指定。向我展示项目、语言和六个场景，征求我的反馈。修改时，用 --revision 指定上一稿，用 --feedback 传入修改意见。翻译时，用 --revision 指定修改后的英文 JSON，用 --lang 指定目标语言。每次修改后都要向我展示新稿，等待我明确批准。如果我取消，就停止。
 用 engine/render.py --plan 和 --output-dir 渲染每个获批的文件，分别存入 work/runs 下的独立文件夹。保留之前的版本。检查 MP4 和字幕，然后打开成片。现在只创建技能，不要运行。
 </code></pre>
 <p>查看保存的技能。依次单独发送 <code>/skills reload</code> 和 <code>/skills</code>，确认列表中有 <code>produce-video</code>。重新加载无需提交或新建会话。</p>
-<p><strong>会话 4：重复请求。</strong> 手动新建 <strong>Current checkout</strong> 会话，避免带入创建技能时的对话。用 <code>/skills</code> 检查技能，沿用实验 2 的设置并开始计时。只有调用技能的前缀不同。</p>
+<p><strong>会话 4：重复请求。</strong> 在同一工作树中发送 <code>/clear</code>，避免带入创建技能时的对话。用 <code>/skills</code> 检查技能，沿用实验 2 的设置并开始计时。只有调用技能的前缀不同。</p>
 <pre><code class="language-text">请使用 produce-video： 生成一段 30 秒的竖屏动画视频，画面比例为 9:16，以第一人称视角展现火箭从发射到登月的全过程。
 </code></pre>
 <p>审核分镜脚本，符合要求再批准。首次得到结果或失败时停止计时。在工作副本之外填写两列。正常审批与卡住时提供的帮助分开记录。一次对比只能说明这次的情况。</p>

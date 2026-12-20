@@ -4,7 +4,7 @@
 
 **12 minutes · Turn a creative choice into reusable instructions, then join two chapters into a one-minute recap.**
 
-**Session 5: choose a style.** Start one last **Current checkout** session. Keep it for Lab 5. Watch part of [NASA's Artemis II animation](https://www.youtube.com/watch?v=Ke6XX8FHOHM). Note a time and a detail you like. If playback fails, describe your own preference and label it as your idea. The [real mission](https://www.nasa.gov/mission/artemis-ii/) is a lunar flyby. Your second chapter imagines a landing.
+**Session 5: choose a style.** Send `/clear` once more in the same worktree. Keep it for Lab 5. Watch part of [NASA's Artemis II animation](https://www.youtube.com/watch?v=Ke6XX8FHOHM). Note a time and a detail you like. If playback fails, describe your own preference and label it as your idea. The [real mission](https://www.nasa.gov/mission/artemis-ii/) is a lunar flyby. Your second chapter imagines a landing.
 
 ## Send this in Copilot
 

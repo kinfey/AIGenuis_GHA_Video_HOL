@@ -4,15 +4,14 @@
 
 **10 minutes · Find out what’s installed and choose a model before you start making videos.**
 
-**Session 1: set up one checkout.** Keep this guide open in a separate browser. `main` contains the walkthrough and examples. Run this command once in a terminal outside any existing repository to download just the starter into a new `video-lab` folder.
+**Session 1: create your workshop worktree.** Keep this guide open in a separate browser. The `main` branch contains the guides and examples. You’ll work from `production-engine`, which contains the tools without the walkthrough.
 
-```sh
-git clone --single-branch --branch production-engine https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git video-lab
-```
+1. Sign in to [GitHub Copilot App](https://github.com/features/ai/github-app). Below the prompt box, select **Computer**, then open the **Chat** or repository menu.
+2. Choose **Add from URL**, paste `https://github.com/kinfey/AIGenuis_GHA_Video_HOL.git` and wait for the repository to open. If you’ve already added it, select `AIGenuis_GHA_Video_HOL` instead.
+3. Open **Worktree** below the prompt box. Under **Where to work**, turn on **New worktree**. Select **Branch**, search for `production-engine` and select it instead of `main`. If it’s missing, check the repository URL and ask the workshop host before continuing.
+4. Check that the selector shows **Worktree production-engine** before sending the prompt below. The App creates your own branch from this starting point, so its name may change. Review `.github/github-app.yml` and the `environment-check` skill before deciding whether to trust them.
 
-Open **video-lab** as a local project in [GitHub Copilot App](https://github.com/features/ai/github-app). Choose **Workspace → Current checkout**, not **New worktree**. Review `.github/github-app.yml` and the `environment-check` skill before deciding whether to trust them. The Microsoft Copilot Harness uses the YAML for project rules. The skill checks your setup.
-
-Keep this folder for all five labs. Finish each session before starting the next. Don’t use `/spawn` or fork a chat: those can carry instructions into the next attempt.
+Keep this worktree open for all five labs. When a lab asks for a fresh session, save your notes outside the worktree and send [`/clear`](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) on its own. It clears the conversation, not your installed tools or files. Don’t create another worktree, fork the chat or use `/spawn`.
 
 ## Send this in Copilot
 
@@ -28,7 +27,7 @@ Run the environment-check skill. Show me work/setup.html in the HTML viewer befo
 ## Check your result
 
 - [ ] Open `work/model.txt` and confirm it contains the model ID you chose.
-- [ ] Check that the branch is `production-engine`. Run `/skills` and confirm `environment-check` is the only project skill. If you see `produce-video`, start with a clean starter checkout.
+- [ ] Run `/skills`. The only project skill should be `environment-check`. If you see `produce-video`, the workshop README or a `labs/` folder, check that you started from the clean `production-engine` branch.
 
 ## If you're stuck
 

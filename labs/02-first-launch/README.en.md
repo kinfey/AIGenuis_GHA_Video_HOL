@@ -4,7 +4,7 @@
 
 **8 minutes · See how Copilot interprets a request when you don't tell it which tools to use.**
 
-**Session 2: try the plain prompt.** Start a new session manually in **video-lab → Current checkout**. Keep the same App model, mode and permissions for both attempts. Leave the guide, examples and previous chats out of the session. Start a timer and send only this request.
+**Session 2: try the plain prompt.** Send `/clear` in the Lab 1 worktree. Confirm `work/model.txt` is still there before continuing. Keep the same App model, mode and permissions for both attempts. Leave the guide, examples and previous chats out of the session. Start a timer and send only this request.
 
 ## Send this in Copilot
 

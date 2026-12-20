@@ -4,9 +4,9 @@
 
 **20 minutes · Create a skill that waits for your approval before turning a storyboard into a video.**
 
-**Session 3: create the skill.** Finish the plain run. Move its outputs, drafts and caches outside `video-lab` using your file manager. Keep `.venv`, `node_modules`, `work/model.txt` and `work/setup.html` in place. Check for other changes, including new scripts. Save any work you want to keep outside the folder and undo only the changes from that attempt. If you can’t restore the same starting conditions, note the difference.
+**Session 3: create the skill.** Finish the plain run. Move its outputs, drafts and caches outside the worktree using your file manager. Keep `.venv`, `node_modules`, `work/model.txt` and `work/setup.html` in place. Check for other changes, including new scripts. Save any work you want to keep outside the folder and undo only the changes from that attempt. If you can’t restore the same starting conditions, note the difference.
 
-Start a fresh **Current checkout** session in the same folder and send this request.
+Send `/clear` in the same worktree, then send this request.
 
 ## Send this in Copilot
 
@@ -18,7 +18,7 @@ Render each approved file with engine/render.py --plan and --output-dir in a sep
 
 Review the saved skill. Send `/skills reload`, then `/skills` separately. Confirm `produce-video` is listed. Reloading doesn’t require a commit or a new session.
 
-**Session 4: repeat the request.** Start another **Current checkout** session manually so the conversation about writing the skill isn’t included. Check `/skills`, use the same settings as Lab 2 and start the timer. Only the skill invocation changes.
+**Session 4: repeat the request.** Send `/clear` in the same worktree so the conversation about writing the skill isn’t included. Check `/skills`, use the same settings as Lab 2 and start the timer. Only the skill invocation changes.
 
 ```text
 Use produce-video: Create a 30-second, first-person animated rocket journey to a lunar landing in 9:16.

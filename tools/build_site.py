@@ -17,7 +17,7 @@ LABELS = {
  "en": {
   "skip":"Skip to content", "nav":["The missions","Screening room","Resources"], "eyebrow":"A HANDS-ON MISSION / GITHUB COPILOT APP",
   "start":"Start the mission", "watch":"Watch the films", "stats":["minutes, five missions","hands-on stations","languages, one story","seconds per film"],
-  "mission":"Your five labs", "missiontext":"Use one production-engine checkout and start fresh sessions for the two attempts.",
+  "mission":"Your five labs", "missiontext":"Create one worktree from production-engine in Lab 1. Keep it for all five labs.",
   "team":"Your role in production", "teamtext":"You choose the facts, approve the script and check the finished video.",
   "teamcards":[("PRODUCER","Turn a brief into a plan","Define an audience, set a timebox, choose deliverables and review permissions."),
                ("SCIENCE EDITOR","Make wonder trustworthy","Verify facts, identify compressed time, and separate a lunar flyby from a landing."),
@@ -42,7 +42,7 @@ LABELS = {
  "zh-TW": {
   "skip":"跳至主要內容", "nav":["五站任務","作品放映室","課程資源"],"eyebrow":"一場動手做的太空任務 / GITHUB COPILOT APP",
   "start":"開始你的任務", "watch":"先看成品", "stats":["分鐘完成五站","動手實驗","語言，同一個故事","秒直式短片"],
-  "mission":"五個實作", "missiontext":"使用同一份 production-engine 工作副本，兩次嘗試各開一個新工作階段。",
+  "mission":"五個實作", "missiontext":"在實作 1 從 production-engine 建立工作樹。五個實作都使用這個工作樹。",
   "team":"製作時的分工", "teamtext":"你負責挑選資料、核准腳本和檢查成品。",
   "teamcards":[("製片","把需求變成製作計畫","定義觀眾、時限與交付物，審核工具的操作權限。"),("科學編輯","讓驚奇有可信的根據","查證知識、標記時間壓縮，分清繞月與登月。"),("編劇","找到人的視角","設計開場與六個鏡頭，想像 2046 的太空日常。"),("動態設計師","做出能繼續修改的畫面","描述運動、檢查真實畫格，保留確定性的時間軸。"),("配音製作","讓故事跨越語言","翻譯字幕與合成旁白，不改變科學含義。"),("品質工程師","交付證據，不是成功宣言","核對編碼、時長、聲音、授權及素材來源。")],
   "pipeline":["人的工作台","分鏡編輯","模型編排","動態畫面","合成旁白","編碼與混音"],
@@ -62,7 +62,7 @@ LABELS = {
  "zh-CN": {
   "skip":"跳到主要内容", "nav":["五站任务","作品放映室","课程资源"],"eyebrow":"一场动手做的太空任务 / GITHUB COPILOT APP",
   "start":"开始你的任务", "watch":"先看成品", "stats":["分钟完成五站","动手实验","语言，同一个故事","秒竖屏短片"],
-  "mission":"五个实验", "missiontext":"使用同一份 production-engine 工作副本，两次尝试各开一个新会话。",
+  "mission":"五个实验", "missiontext":"在实验 1 从 production-engine 创建工作树。五个实验都使用这个工作树。",
   "team":"制作时的分工", "teamtext":"你负责挑选资料、批准脚本和检查成片。",
   "teamcards":[("制片","把需求变成制作计划","定义观众、时限、交付物，审核工具操作权限。"),("科学编辑","让惊奇有可信的根据","查证知识、标记时间压缩，分清绕月与登月。"),("编剧","找到人的视角","设计开场与六个镜头，想象 2046 太空日常。"),("动效设计师","做能继续修改的画面","描述运动、检查真实画帧，保留确定性时间轴。"),("配音制作","让故事跨越语言","翻译字幕与合成旁白，不改变科学含义。"),("质量工程师","交付证据而非成功宣言","核对编码、时长、声音、许可与素材来源。")],
   "pipeline":["人的工作台","分镜编辑","模型编排","动画画面","合成旁白","编码与混音"],
